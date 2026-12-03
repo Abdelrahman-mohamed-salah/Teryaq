@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Teryaq | ترياق</title>
 <link rel="icon" type="image/png" href="favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body data-page="admin">
@@ -20,6 +20,13 @@
         <label><span data-i18n="ad_pm_name"></span><input id="pmName"></label>
         <label><span data-i18n="ad_pm_city"></span><input id="pmCity"></label>
         <label><span data-i18n="ad_pm_area"></span><input id="pmArea"></label>
+        <label><span data-i18n="ad_pm_map"></span><input id="pmMap" dir="ltr" placeholder="https://maps.app.goo.gl/..."><small class="muted" data-i18n="ad_pm_map_h"></small></label>
+        <label><span data-i18n="ad_pm_ll"></span><input id="pmLL" dir="ltr" placeholder="31.2001, 29.9187"><small class="muted" data-i18n="ad_pm_ll_h"></small></label>
+        <p class="muted small" style="grid-column:1/-1;margin:6px 0 0"><b data-i18n="ad_pm_pay"></b></p>
+        <label><span data-i18n="pn_vf"></span><input id="pmVf" dir="ltr" inputmode="numeric" maxlength="14" placeholder="01xxxxxxxxx"></label>
+        <label><span data-i18n="pn_or"></span><input id="pmOr" dir="ltr" inputmode="numeric" maxlength="14" placeholder="01xxxxxxxxx"></label>
+        <label><span data-i18n="pn_we"></span><input id="pmWe" dir="ltr" inputmode="numeric" maxlength="14" placeholder="01xxxxxxxxx"></label>
+        <label><span data-i18n="pn_bk"></span><input id="pmBk" dir="ltr" maxlength="60" data-i18n-ph="pn_bk_ph"><small class="muted" data-i18n="ad_pm_pay_h"></small></label>
         <label><span data-i18n="ad_pm_user"></span><input id="pmUser" autocomplete="off" autocapitalize="none"></label>
         <label><span data-i18n="ad_pm_pass"></span><input id="pmPass" autocomplete="new-password"></label>
       </div><p class="err" id="pmErr"></p>

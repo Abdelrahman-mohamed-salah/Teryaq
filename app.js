@@ -2,6 +2,14 @@
 
 /* ============ texts: key: [arabic, english] ============ */
 var TX = {
+nav_health:['صحتي','My health'], map_open:['الموقع على الخريطة','Open on map'], ad_pm_map:['رابط الموقع من خرائط جوجل (اختياري)','Google Maps link (optional)'], ad_pm_map_h:['افتح الصيدلية في خرائط جوجل، اضغط مشاركة، انسخ الرابط والصقه هنا.','Open the pharmacy in Google Maps, tap Share, copy the link and paste it here.'], ad_map_bad:['الرابط لازم يبدأ بـ https://','The link must start with https://'],
+au_h_title:['اختياري: عندك مرض مزمن؟','Optional: do you have a chronic condition?'], au_h_note:['علشان نفكرك بميعاد تجديد أدويتك. بتتحفظ في حسابك بس، ومش بتظهر للصيدلي ولا للمندوب. تقدر تعدلها أو تمسحها في أي وقت.','So we can remind you to refill your medicines. It is saved on your account only and is never shown to pharmacists or couriers. You can change or delete it any time.'],
+c_dia:['سكر','Diabetes'], c_hyp:['ضغط','Hypertension'], c_asth:['ربو','Asthma'], c_oth:['حاجة تانية','Other'], au_h_consent:['أوافق إن ترياق يحفظ ده في حسابي.','I agree Teryaq saves this on my account.'], au_h_need:['علّم على الموافقة لو اخترت مرض.','Tick the consent box if you choose a condition.'],
+hl_h:['صحتي','My health'], hl_sub:['خاص بيك بس. الصيدلي والمندوب مش بيشوفوه.','Private to you. Pharmacists and couriers do not see it.'], hl_cond:['الأمراض المزمنة','Chronic conditions'], hl_save:['حفظ','Save'], hl_saved:['اتحفظ.','Saved.'], hl_del:['امسح كل بياناتي الصحية','Delete all my health data'], hl_del_ok:['اتمسحت.','Deleted.'], hl_del_q:['تمسح الحالات والأدوية المسجلة؟','Delete the saved conditions and medicines?'],
+hl_meds:['أدويتي المنتظمة','My regular medicines'], hl_med_name:['اسم الدوا','Medicine name'], hl_days:['بيكفي كام يوم','Lasts how many days'], hl_last:['آخر مرة جبته','Last refill date'], hl_add:['أضف','Add'], hl_none:['مفيش أدوية مسجلة لسه.','No medicines saved yet.'], hl_refill:['جبته النهارده','Refilled today'], hl_rm:['حذف','Remove'], hl_next:['التجديد:','Refill by:'],
+hl_over:['فات ميعاد التجديد','Refill is overdue'], hl_today:['التجديد النهارده','Refill today'], hl_in:['فاضل {n} يوم','{n} days left'], hl_bad:['اكتب اسم الدوا وعدد الأيام وتاريخ صحيح.','Enter the medicine name, days and a valid date.'],
+hl_note:['التذكير بيحسب من التاريخ اللي بتكتبه بس، وبيظهر هنا وفي صفحة البحث. مفيش جرعات ولا نصايح طبية. اسأل الصيدلي أو الدكتور.','Reminders are counted from the date you enter and show here and on the search page. No doses or medical advice. Ask your pharmacist or doctor.'],
+hb_title:['تذكير بتجديد الدوا','Refill reminder'], hb_go:['افتح صحتي','Open My health'],
 brand:['ترياق','Teryaq'], tagline:['صحتك .. أقرب إليك','Your health, closer to you'],
 safety:['معلومات فقط وليست نصيحة طبية. مفيش جرعات هنا. اسأل الصيدلي أو الدكتور قبل أي تغيير.','Information only, not medical advice. No doses here. Ask the pharmacist or doctor before any change.'],
 nav_find:['ابحث عن دواء','Find medicine'], nav_short:['النواقص','Shortages'], nav_about:['قصتنا','Our story'], nav_contact:['تواصل معنا','Contact'],
@@ -122,6 +130,23 @@ how2t:['شوف مين عنده','See who has it'], how2d:['كل صيدلية، �
 how3t:['اطلب أو روح','Order or walk in'], how3d:['اطلب توصيل لحد الباب وتابع الطلب، أو اتصل بالصيدلية وروح.','Order to your door and follow it, or call the pharmacy and go.'],
 quote:['الأسوأ إنك تلف على أربع صيدليات وتكتشف إن الدوا ناقص في كلهم.','The worst part is walking to four pharmacies and finding it missing in all of them.'],
 popular:['جرّب:','Try:']
+});
+Object.assign(TX, {
+pn_h:['أرقام الدفع بتاعتي','My payment numbers'], pn_note:['اكتب الأرقام اللي عايز العملاء يحولوا عليها. كلها اختيارية. أنت بس اللي تقدر تغيرها، والأدمن مش بيقدر. العملاء بيشوفوها وقت الدفع.','Enter the numbers you want customers to pay to. All optional. Only you can change them, the admin cannot. Customers see them when paying.'], pn_vf:['فودافون كاش','Vodafone Cash'], pn_or:['أورانج كاش','Orange Cash'], pn_we:['WE Pay','WE Pay'], pn_bk:['إنستاباي / حساب بنكي','InstaPay / bank account'], pn_bk_ph:['مثال: name@instapay أو رقم الحساب','e.g. name@instapay or account number'], pn_save:['حفظ الأرقام','Save numbers'], pn_saved:['اتحفظت.','Saved.'], pn_bad:['أرقام المحافظ لازم تكون 11 رقم وتبدأ بـ 01.','Wallet numbers must be 11 digits starting with 01.'], ph_pay_tab:['أرقام الدفع','Payment numbers'],
+ad_pm_pay:['أرقام الدفع (اختياري، ممكن تسيبها فاضية)','Payment numbers (optional, can be left empty)'], ad_pm_pay_h:['بعد الإنشاء الصيدلي بس هو اللي يقدر يعدلها من صفحته.','After creating the account only the pharmacist can edit these, from his own page.'],
+od_pay_tr:['تحويل على محفظة / إنستاباي الصيدلية','Transfer to the pharmacy wallet / InstaPay'], od_pay_tr_none:['الصيدلية دي لسه ما سجلتش أرقام دفع.','This pharmacy has not added payment numbers yet.'], od_pay_tr_h:['حوّل الإجمالي على الرقم من تطبيق المحفظة بتاعك، واكتب هنا رقم عملية التحويل أو الرقم اللي حولت منه. الصيدلي بيتأكد إن الفلوس وصلت قبل التجهيز. ترياق مش بيمسك فلوسك ومش بيتأكد من التحويل.','Send the total to the number from your wallet app, then write the transfer reference or the number you sent from. The pharmacist checks the money arrived before preparing. Teryaq does not hold your money and does not verify the transfer.'], od_ref:['رقم التحويل أو الرقم اللي حولت منه','Transfer reference or the number you sent from'], od_ref_need:['اكتب رقم التحويل.','Enter the transfer reference.'], pay_transfer:['تحويل على المحفظة','Wallet transfer'], via_vodafone:['فودافون كاش','Vodafone Cash'], via_orange:['أورانج كاش','Orange Cash'], via_we:['WE Pay','WE Pay'], via_bank:['إنستاباي / بنك','InstaPay / bank'],
+pay_wait:['في انتظار تأكيد الصيدلي إن الفلوس وصلت','Waiting for the pharmacist to confirm the money arrived'], pay_ok:['الصيدلي أكد وصول الفلوس','Pharmacist confirmed the money arrived'], pay_ref_l:['رقم التحويل','Reference'], pay_confirm:['أكد وصول الفلوس','Confirm money received'], pay_confirm_first:['أكد وصول الفلوس الأول','Confirm the money first']
+});
+Object.assign(TX, {
+loc_btn:['استخدم موقعي لأقرب صيدلية','Use my location to find the nearest'], loc_on:['مرتبة من الأقرب ليك.','Sorted from nearest to you.'], loc_deny:['مقدرناش نعرف موقعك. اسمح للمتصفح بالموقع وجرب تاني.','Could not get your location. Allow location in the browser and try again.'], loc_note:['موقعك بيفضل على جهازك ومش بيتسجل.','Your location stays on your device and is not saved.'],
+near_h:['أقرب صيدلية عندها الدوا','Nearest pharmacy that has it'], km:['{n} كم','{n} km'], eta_t:['التوصيل المتوقع حوالي {a} إلى {b} دقيقة','Expected delivery about {a} to {b} min'], eta_note:['تقدير تقريبي حسب المسافة. الصيدلية بتأكد الميعاد.','A rough estimate from distance. The pharmacy confirms the time.'], eta_short:['حوالي {a} إلى {b} دقيقة','about {a} to {b} min'],
+ad_pm_ll:['إحداثيات الصيدلية (اختياري)','Pharmacy coordinates (optional)'], ad_pm_ll_h:['علشان ميزة "الأقرب" تشتغل: في خرائط جوجل اضغط بزر الماوس اليمين على مكان الصيدلية، واضغط على الأرقام اللي فوق عشان تتنسخ، وألصقها هنا. مثال: 31.2001, 29.9187. لو رابط الخريطة طويل وفيه الإحداثيات بناخدها منه لوحدنا.','To make "nearest" work: in Google Maps right-click the pharmacy spot, click the numbers at the top to copy them, and paste here. Example: 31.2001, 29.9187. If the map link is a long one with coordinates in it, we read them from it.'], ad_ll_bad:['الإحداثيات مش مفهومة. اكتبها كده: 31.2001, 29.9187','Coordinates not understood. Write them like: 31.2001, 29.9187'],
+od_file:['صورة الروشتة (اختياري)','Prescription photo (optional)'], od_file_h:['لو دواك محتاج روشتة ارفع صورة واضحة JPG أو PNG. بتتحفظ بشكل خاص، والصيدلية اللي بتطلب منها بس هي اللي تشوفها، والصيدلي بيراجعها بنفسه. الموقع مش بيقرا الصورة لوحده.','If your medicine needs a prescription, attach a clear JPG or PNG photo. It is stored privately, only the pharmacy you order from can see it, and the pharmacist reviews it by hand. The site does not read the image itself.'], od_file_bad:['مقدرناش نقرأ الصورة. استخدم JPG أو PNG.','Could not read the image. Use JPG or PNG.'], od_file_up:['فشل رفع الصورة. الطلب ماتسجلش، جرب تاني.','Photo upload failed. The order was not placed, try again.'],
+od_pay:['طريقة الدفع','Payment method'], pay_cod:['كاش عند الاستلام','Cash on delivery'], pay_card:['كارت','Card'], od_pay_card:['كارت (قريبًا)','Card (coming soon)'], od_pay_card_h:['الدفع بالكارت محتاج حساب تاجر عند مزود دفع (زي Paymob أو Fawry) ومفاتيح سرية على سيرفر. لسه مش متوصل، فمفيش أي خصم بيحصل دلوقتي.','Card payment needs a merchant account with a payment provider (such as Paymob or Fawry) and secret keys on a server. It is not connected yet, so nothing is ever charged now.'], od_sum:['الإجمالي: {n} جنيه (شامل التوصيل)','Total: {n} EGP (delivery included)'],
+or_eta:['التوصيل المتوقع: خلال حوالي {n} دقيقة من وقت الطلب','Expected delivery: within about {n} min of ordering'], or_pay:['الدفع','Payment'],
+rx_h:['الروشتة','Prescription'], rx_view:['عرض الصورة','View photo'], rx_s_pending:['في انتظار مراجعة الصيدلي','Waiting for the pharmacist'], rx_s_approved:['الصيدلي وافق عليها','Pharmacist approved it'], rx_s_rejected:['الصيدلي رفضها','Pharmacist rejected it'], rx_ok:['قبول الروشتة','Approve'], rx_no:['رفض','Reject'], rx_reason:['سبب الرفض (هيظهر للعميل):','Reason for rejecting (the customer will see it):'], rx_review_first:['راجع الروشتة الأول','Review the prescription first'], rx_rej_stop:['الروشتة مرفوضة. اتصل بالعميل.','Prescription rejected. Call the customer.'], rx_loadfail:['مقدرناش نفتح الصورة.','Could not open the photo.'],
+ch_h:['اسأل الصيدلي','Ask the pharmacist'], ch_h_ph:['رسائل العميل','Customer messages'], ch_ph:['اكتب سؤالك...','Type your question...'], ch_send:['إرسال','Send'], ch_you:['أنت','You'], ch_pharm:['الصيدلي','Pharmacist'], ch_cust:['العميل','Customer'], ch_none:['مفيش رسايل لسه.','No messages yet.'], ch_note:['للاستفسار عن الطلب بس. مش للحالات الطارئة ولا للنصايح الطبية، اتصل بالإسعاف أو دكتور.','About this order only. Not for emergencies or medical advice: call emergency services or a doctor.'],
+nt_h:['الإشعارات','Notifications'], nt_none:['مفيش جديد.','Nothing new.'], nt_clear:['علّم الكل كمقروء','Mark all as read'], nt_status:['طلب {id}: {s}','Order {id}: {s}'], nt_rx:['طلب {id}: {s}','Order {id}: {s}'], nt_msg:['رسالة جديدة في طلب {id}','New message on order {id}'], nt_new:['طلب جديد {id}','New order {id}'], nt_newrx:['طلب جديد {id} ومعاه روشتة','New order {id} with a prescription'], nt_note:['الإشعارات بتظهر هنا وانت فاتح الموقع وبتتحدث كل نص دقيقة. مفيش رسايل على الموبايل.','Notifications show here while the site is open and refresh every 30 seconds. No phone messages.']
 });
 function t(k, v){
   var a = TX[k]; var s = a ? a[LANG === 'ar' ? 0 : 1] : k;
@@ -394,13 +419,13 @@ function signOut(){
 function loadPublic(){
   return Promise.all([
     rest('settings', 'select=key,value'),
-    restAll('pharmacies', 'select=id,owner,name,city,area&order=created_at'),
+    restAll('pharmacies', 'select=id,owner,name,city,area,map_url,lat,lng&order=created_at'),
     restAll('meds', 'select=id,name,ingredient,strength,form_label,price&order=created_at'),
     restAll('stock', 'select=pharmacy_id,med_id,qty,price,updated_at')
   ]).then(function(r){
     DBC.sample = true;
     (r[0] || []).forEach(function(x){ if (x.key === 'sample') DBC.sample = x.value !== 'off'; });
-    DBC.phs = r[1].map(function(p){ return {id:p.id, owner:p.owner, en:p.name, ar:p.name, areaEn:p.area || '', areaAr:p.area || '', city:cityKeyFor(p.city), cityLabel:p.city, h24:false, ago:0}; });
+    DBC.phs = r[1].map(function(p){ return {id:p.id, owner:p.owner, en:p.name, ar:p.name, areaEn:p.area || '', areaAr:p.area || '', city:cityKeyFor(p.city), cityLabel:p.city, map:p.map_url || '', lat:(p.lat === null || p.lat === undefined ? null : +p.lat), lng:(p.lng === null || p.lng === undefined ? null : +p.lng), h24:false, ago:0}; });
     DBC.meds = r[2].map(medObj);
     DBC.stock = {};
     r[3].forEach(function(x){ DBC.stock[x.pharmacy_id] = DBC.stock[x.pharmacy_id] || {}; DBC.stock[x.pharmacy_id][x.med_id] = {q:x.qty, p:(x.price === null ? null : +x.price), t:Date.parse(x.updated_at)}; });
@@ -409,10 +434,11 @@ function loadPublic(){
 function rowToOrder(r){
   return {id:r.id, med:r.med_id, ph:r.pharmacy_id, qty:r.qty, addr:r.address, who:r.customer_name, phone:r.customer_phone || '', price:(r.unit_price === null ? null : +r.unit_price),
     mn:{en:r.med_name, ar:r.med_name_ar || r.med_name, strength:r.med_strength || ''}, pn:{en:r.pharmacy_name, ar:r.pharmacy_name_ar || r.pharmacy_name, areaEn:r.pharmacy_area || '', areaAr:r.pharmacy_area_ar || r.pharmacy_area || ''},
-    status:r.status, times:r.times || [], t:Date.parse(r.created_at)};
+    status:r.status, times:r.times || [], t:Date.parse(r.created_at), pay:r.payment || 'cod', eta:(r.eta_min === null || r.eta_min === undefined ? null : r.eta_min), rx:r.rx_path || '', rxs:r.rx_status || '', rxn:r.rx_note || '', via:r.pay_via || '', ref:r.pay_ref || '', paid:!!r.paid};
 }
 function loadPrivate(){
   var u = user(), jobs = [restAll('orders', 'select=*&order=created_at.desc').then(function(rows){ DBC.orders = rows.map(rowToOrder); })];
+  if (u && (u.role === 'patient' || u.role === 'pharmacist')) jobs.push(restAll('order_msgs', 'select=order_id,side,body,created_at&order=created_at').then(function(rows){ DBC.chat = {}; rows.forEach(function(m){ (DBC.chat[m.order_id] = DBC.chat[m.order_id] || []).push(m); }); }).catch(function(){ DBC.chat = {}; }));
   if (u && u.role === 'admin'){
     jobs.push(restAll('messages', 'select=*&order=created_at.desc').then(function(rows){ DBC.msgs = rows; }));
     jobs.push(restAll('profiles', 'select=id,username,pharmacy_id&role=eq.pharmacist').then(function(rows){ DBC.accts = rows; }));
@@ -438,21 +464,168 @@ function gate(roles){
   return ok;
 }
 
+/* ============ delivery estimate, prescription photo, chat, notifications (v11) ============ */
+var PAY_CARD_READY = !!(window.PAYMENT && window.PAYMENT.card);
+var USERLOC = jget('ty_loc', null), RXURL = {}, CHATOPEN = {}, NOTIF = {items:[], cur:{}, prev:0};
+DBC.chat = {};
+function distKm(a, b){
+  var rad = Math.PI / 180, dl = (b.lat - a.lat) * rad, dn = (b.lng - a.lng) * rad;
+  var x = Math.pow(Math.sin(dl / 2), 2) + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.pow(Math.sin(dn / 2), 2);
+  return 2 * 6371 * Math.asin(Math.sqrt(x));
+}
+function phDist(p){ return (USERLOC && p && typeof p.lat === 'number' && typeof p.lng === 'number') ? distKm(USERLOC, p) : null; }
+function etaOf(km){ if (km === null) return null; var lo = Math.round((15 + km * 4) / 5) * 5; return {a:lo, b:lo + 15}; }
+function etaText(km){ var e = etaOf(km); return e ? t('eta_short', {a:num(e.a), b:num(e.b)}) : ''; }
+function kmText(km){ return t('km', {n:num(km < 10 ? km.toFixed(1) : Math.round(km))}); }
+function coordsFrom(link, ll){
+  var m;
+  if (ll){ m = /(-?\d{1,2}(?:\.\d+)?)\s*[,،;\s]\s*(-?\d{1,3}(?:\.\d+)?)/.exec(ll.replace(/[٠-٩]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); })); if (!m) return 'bad'; }
+  else if (link){ m = /@(-?\d+\.\d+),(-?\d+\.\d+)/.exec(link) || /!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/.exec(link) || /[?&](?:q|ll|query|destination)=(-?\d+\.\d+)(?:,|%2C)(-?\d+\.\d+)/.exec(link); if (!m) return null; }
+  else return null;
+  var a = parseFloat(m[1]), b = parseFloat(m[2]);
+  return (a >= -90 && a <= 90 && b >= -180 && b <= 180) ? {lat:a, lng:b} : 'bad';
+}
+function compressImage(file){
+  return new Promise(function(ok, bad){
+    if (!/^image\/(jpeg|png|webp)$/.test(file.type)) return bad(new Error('fmt'));
+    var img = new Image(), url = URL.createObjectURL(file);
+    img.onload = function(){
+      var k = Math.min(1, 1400 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round(img.width * k)); c.height = Math.max(1, Math.round(img.height * k));
+      var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      c.toBlob(function(b){ b ? ok(b) : bad(new Error('fmt')); }, 'image/jpeg', 0.8);
+    };
+    img.onerror = function(){ URL.revokeObjectURL(url); bad(new Error('fmt')); };
+    img.src = url;
+  });
+}
+function uploadRx(path, blob){
+  var s = sess();
+  return fetch(SUPABASE_URL + '/storage/v1/object/prescriptions/' + path, {method:'POST', headers:{apikey:SUPABASE_KEY, Authorization:'Bearer ' + s.access_token, 'Content-Type':'image/jpeg'}, body:blob}).then(function(r){ if (!r.ok) throw new Error('upload ' + r.status); });
+}
+function rxBlobUrl(path){
+  var s = sess();
+  return fetch(SUPABASE_URL + '/storage/v1/object/authenticated/prescriptions/' + path, {headers:{apikey:SUPABASE_KEY, Authorization:'Bearer ' + s.access_token}}).then(function(r){ if (!r.ok) throw new Error('rx ' + r.status); return r.blob(); }).then(function(b){ return URL.createObjectURL(b); });
+}
+function findOrder(id){ var r = null; DBC.orders.forEach(function(o){ if (o.id === id) r = o; }); return r; }
+function ordersRerender(){ var P = PAGES[document.body.getAttribute('data-page')]; if (P && P.render) P.render(); }
+function setRx(id, st, note){
+  var o = findOrder(id); if (!o) return;
+  rest('orders', 'id=eq.' + encodeURIComponent(id), {method:'PATCH', prefer:'return=minimal', body:{rx_status:st, rx_note:note || null}}).then(function(){ o.rxs = st; o.rxn = note || ''; ordersRerender(); }).catch(syncErr);
+}
+function sendChat(id){
+  var u = user(), inp = document.querySelector('[data-chi="' + id + '"]'); if (!inp || !u) return;
+  var body = cleanStr(inp.value, 500); if (!body){ inp.focus(); return; }
+  var side = u.role === 'patient' ? 'c' : 'p';
+  rest('order_msgs', '', {method:'POST', prefer:'return=minimal', body:{order_id:id, side:side, body:body}}).then(function(){
+    (DBC.chat[id] = DBC.chat[id] || []).push({order_id:id, side:side, body:body, created_at:new Date().toISOString()});
+    CHATOPEN[id] = true; ordersRerender();
+  }).catch(syncErr);
+}
+function rxBlock(o, role){
+  if (!o.rx) return '';
+  var h = '<div class="rxbox"><b>'+t('rx_h')+'</b> <span class="pill '+(o.rxs === 'approved' ? 'in' : o.rxs === 'rejected' ? 'out' : 'low')+'">'+t('rx_s_' + (o.rxs || 'pending'))+'</span>';
+  if (o.rxn) h += '<div class="small">'+esc(o.rxn)+'</div>';
+  if (role === 'pharmacist' || role === 'patient'){
+    h += ' <button type="button" class="btn small ghost" data-rxv="'+esc(o.id)+'">'+t('rx_view')+'</button>';
+    if (role === 'pharmacist' && o.rxs === 'pending') h += ' <button type="button" class="btn small" data-rxok="'+esc(o.id)+'">'+t('rx_ok')+'</button> <button type="button" class="btn small ghost" data-rxno="'+esc(o.id)+'">'+t('rx_no')+'</button>';
+    if (RXURL[o.id]) h += '<img class="rximg" src="'+RXURL[o.id]+'" alt="">';
+  }
+  return h + '</div>';
+}
+function chatBlock(o, role){
+  if (role !== 'patient' && role !== 'pharmacist') return '';
+  var mine = role === 'patient' ? 'c' : 'p', list = DBC.chat[o.id] || [];
+  var h = '<details class="chat" data-oc="'+esc(o.id)+'"'+(CHATOPEN[o.id] ? ' open' : '')+'><summary>'+t(role === 'patient' ? 'ch_h' : 'ch_h_ph')+(list.length ? ' ('+num(list.length)+')' : '')+'</summary><div class="chlist">';
+  h += list.length ? list.map(function(m){ return '<div class="cm'+(m.side === mine ? ' me' : '')+'"><small>'+t(m.side === mine ? 'ch_you' : (role === 'patient' ? 'ch_pharm' : 'ch_cust'))+' · '+fmtDate(Date.parse(m.created_at))+'</small><p>'+esc(m.body)+'</p></div>'; }).join('') : '<p class="muted small">'+t('ch_none')+'</p>';
+  return h + '</div><div class="chin"><input maxlength="500" data-chi="'+esc(o.id)+'" placeholder="'+esc(t('ch_ph'))+'"><button type="button" class="btn small" data-chsend="'+esc(o.id)+'">'+t('ch_send')+'</button></div><p class="muted small">'+t('ch_note')+'</p></details>';
+}
+document.addEventListener('click', function(e){
+  var T = function(s){ return e.target.closest ? e.target.closest(s) : null; }, b, id, o;
+  if ((b = T('[data-rxv]'))){ id = b.getAttribute('data-rxv'); o = findOrder(id); if (!o) return;
+    if (RXURL[id]){ delete RXURL[id]; ordersRerender(); } else rxBlobUrl(o.rx).then(function(u){ RXURL[id] = u; ordersRerender(); }).catch(function(){ toast(t('rx_loadfail')); }); }
+  if ((b = T('[data-rxok]'))) setRx(b.getAttribute('data-rxok'), 'approved', '');
+  if ((b = T('[data-rxno]'))){ var why = window.prompt(t('rx_reason'), ''); if (why !== null) setRx(b.getAttribute('data-rxno'), 'rejected', cleanStr(why, 200)); }
+  if ((b = T('[data-chsend]'))) sendChat(b.getAttribute('data-chsend'));
+  if ((b = T('[data-paid]'))){ id = b.getAttribute('data-paid'); o = findOrder(id); if (o) rest('orders', 'id=eq.' + encodeURIComponent(id), {method:'PATCH', prefer:'return=minimal', body:{paid:true}}).then(function(){ o.paid = true; ordersRerender(); }).catch(syncErr); }
+  if ((b = T('#bell'))){ var p = el('bellP'); if (p) p.classList.toggle('open'); }
+  else if (!T('#bellP') && el('bellP')) el('bellP').classList.remove('open');
+  if (T('#bellClear')) notifMarkAll();
+});
+document.addEventListener('keydown', function(e){ if (e.key === 'Enter' && e.target.getAttribute && e.target.getAttribute('data-chi')){ e.preventDefault(); sendChat(e.target.getAttribute('data-chi')); } });
+document.addEventListener('toggle', function(e){ var d = e.target; if (d && d.getAttribute && d.getAttribute('data-oc')) CHATOPEN[d.getAttribute('data-oc')] = d.open; }, true);
+
+var PAYNUM = {};
+var VIAS = [['vodafone','pn_vf'], ['orange','pn_or'], ['we','pn_we'], ['bank','pn_bk']];
+function loadPay(pid){
+  if (PAYNUM[pid] !== undefined) return Promise.resolve(PAYNUM[pid]);
+  return rest('pharmacy_pay', 'pharmacy_id=eq.' + encodeURIComponent(pid) + '&select=*').then(function(r){ PAYNUM[pid] = (r && r[0]) || {}; return PAYNUM[pid]; }).catch(function(){ return {}; });
+}
+function cleanWallet(v){ v = String(v || '').replace(/[٠-٩]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); }).replace(/[\s-]/g, ''); return v; }
+function walletOk(v){ return !v || /^01\d{9}$/.test(v); }
+function seenKey(){ var s = sess(); return 'ty_seen_' + (s ? s.uid : ''); }
+function notifText(it){
+  return it.k === 'status' ? t('nt_status', {id:it.id, s:t('os' + it.s)}) : it.k === 'rx' ? t('nt_rx', {id:it.id, s:t('rx_s_' + it.r)}) : it.k === 'msg' ? t('nt_msg', {id:it.id}) : it.k === 'newrx' ? t('nt_newrx', {id:it.id}) : t('nt_new', {id:it.id});
+}
+function paintBell(){
+  var n = el('bellN'), p = el('bellP'); if (!n || !p) return;
+  var c = NOTIF.items.length, u = user(), href = u && u.role === 'pharmacist' ? 'pharmacist.html#orders' : 'orders.html';
+  n.style.display = c ? '' : 'none'; n.textContent = num(c);
+  p.innerHTML = '<b>'+t('nt_h')+'</b>' + (c ? NOTIF.items.map(function(it){ return '<a href="'+href+'">'+esc(notifText(it))+'</a>'; }).join('') + '<button type="button" class="btn small ghost" id="bellClear">'+t('nt_clear')+'</button>' : '<p class="muted small">'+t('nt_none')+'</p>') + '<p class="muted small">'+t('nt_note')+'</p>';
+}
+function notifMarkAll(){ var seen = jget(seenKey(), {}); for (var k in NOTIF.cur) seen[k] = NOTIF.cur[k]; jset(seenKey(), seen); NOTIF.items = []; NOTIF.prev = 0; paintBell(); }
+function notifScan(){
+  var u = user(), s = sess(); if (!u || !s || (u.role !== 'patient' && u.role !== 'pharmacist')) return Promise.resolve();
+  var mine = u.role === 'patient' ? 'c' : 'p';
+  return Promise.all([rest('orders', 'select=id,status,rx_status&order=created_at.desc&limit=200'), rest('order_msgs', 'select=order_id,side&limit=2000').catch(function(){ return []; })]).then(function(r){
+    var seen = jget(seenKey(), {}), items = [], cnt = {};
+    r[1].forEach(function(m){ if (m.side !== mine) cnt[m.order_id] = (cnt[m.order_id] || 0) + 1; });
+    NOTIF.cur = {};
+    r[0].forEach(function(o){
+      var cur = {s:o.status, r:o.rx_status || '', m:cnt[o.id] || 0}, was = seen[o.id];
+      NOTIF.cur[o.id] = cur;
+      if (!was){
+        if (u.role === 'pharmacist' && cur.s === 0) items.push({k:cur.r ? 'newrx' : 'new', id:o.id});
+        else seen[o.id] = cur;
+        return;
+      }
+      if (u.role === 'patient' && cur.s !== was.s) items.push({k:'status', id:o.id, s:cur.s});
+      if (u.role === 'patient' && cur.r !== was.r && cur.r && cur.r !== 'pending') items.push({k:'rx', id:o.id, r:cur.r});
+      if (cur.m > was.m) items.push({k:'msg', id:o.id});
+    });
+    jset(seenKey(), seen);
+    NOTIF.items = items; paintBell();
+    if (items.length > NOTIF.prev) toast(notifText(items[0]));
+    NOTIF.prev = items.length;
+  }).catch(function(){});
+}
+
 /* ============ orders ============ */
 var STEPS = 5, FEE = 20;
 function orders(){ return DBC.orders; }
-function createOrder(mid, pid, qty, addr){
+function createOrder(mid, pid, qty, addr, opt){
+  opt = opt || {};
   var u = user(), m = medById(mid), p = phById(pid), s = sess();
   var id = 'TY-' + (100000 + Math.floor(Math.random() * 899999)), price = priceAt(pid, mid), now = Date.now();
+  var e = etaOf(phDist(p));
   var row = {id:id, customer:s.uid, customer_name:u.name, customer_phone:u.phone || null, pharmacy_id:pid, med_id:mid, qty:qty, address:addr, unit_price:price,
-    med_name:m.en, med_name_ar:m.ar, med_strength:m.strength || '', pharmacy_name:p.en, pharmacy_name_ar:p.ar, pharmacy_area:p.areaEn || '', pharmacy_area_ar:p.areaAr || '', status:0, times:[now]};
-  return rest('orders', '', {method:'POST', prefer:'return=minimal', body:row}).then(function(){
+    med_name:m.en, med_name_ar:m.ar, med_strength:m.strength || '', pharmacy_name:p.en, pharmacy_name_ar:p.ar, pharmacy_area:p.areaEn || '', pharmacy_area_ar:p.areaAr || '', status:0, times:[now],
+    payment:opt.pay === 'transfer' ? 'transfer' : 'cod', eta_min:e ? e.b : null};
+  if (opt.pay === 'transfer'){ row.pay_via = opt.via; row.pay_ref = cleanStr(opt.ref, 60); row.paid = false; }
+  if (opt.pay === 'card' && !PAY_CARD_READY) return Promise.reject(new Error(t('od_pay_card_h')));
+  var up = Promise.resolve();
+  if (opt.file){
+    var path = s.uid + '/' + id + '.jpg';
+    up = compressImage(opt.file).catch(function(){ throw new Error(t('od_file_bad')); }).then(function(b){ return uploadRx(path, b).catch(function(){ throw new Error(t('od_file_up')); }); }).then(function(){ row.rx_path = path; row.rx_status = 'pending'; });
+  }
+  return up.then(function(){ return rest('orders', '', {method:'POST', prefer:'return=minimal', body:row}); }).then(function(){
     row.created_at = new Date(now).toISOString(); DBC.orders.unshift(rowToOrder(row)); return id;
   });
 }
 function advanceOrder(id){
   DBC.orders.forEach(function(o){
-    if (o.id === id && o.status < STEPS - 1){
+    if (o.id === id && o.status < STEPS - 1 && o.rxs !== 'pending' && o.rxs !== 'rejected' && !(o.pay === 'transfer' && !o.paid)){
       o.status++; o.times[o.status] = Date.now();
       rest('orders', 'id=eq.' + encodeURIComponent(id), {method:'PATCH', prefer:'return=minimal', body:{status:o.status, times:o.times}}).catch(syncErr);
     }
@@ -460,6 +633,7 @@ function advanceOrder(id){
 }
 
 function ordMed(o){ return o.mn || medById(o.med) || {en:'?', ar:'?', strength:''}; }
+function mapLink(u){ return (u && /^https:\/\//.test(u)) ? ' <a class="maplink" href="'+esc(u)+'" target="_blank" rel="noopener"><svg width="13" height="15" viewBox="0 0 13 15" aria-hidden="true"><path d="M6.5 0A5.5 5.5 0 0 0 1 5.5C1 9.4 6.5 15 6.5 15S12 9.4 12 5.5A5.5 5.5 0 0 0 6.5 0zm0 7.6a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2z" fill="currentColor"/></svg> '+t('map_open')+'</a>' : ''; }
 function ordPh(o){ return o.pn || phById(o.ph) || {en:'?', ar:'?', areaEn:'', areaAr:''}; }
 function unitPrice(o){ var m = medById(o.med); return (o.price !== null && o.price !== undefined) ? o.price : (m && m.price ? m.price : 0); }
 function orderTotal(o){ return unitPrice(o) * o.qty + FEE; }
@@ -474,14 +648,16 @@ function timeline(o){
   return h + '</div></div>';
 }
 function orderCard(o, withAdvance){
-  var m = ordMed(o), p = ordPh(o);
-  var h = '<div class="card ord"><div class="ord-top"><div><b>'+nm(m)+' × '+num(o.qty)+'</b><div class="muted small">'+nm(p)+' · '+nm(p,'area')+'</div></div>'+
+  var m = ordMed(o), p = ordPh(o), role = (user() || {}).role, blocked = o.rxs === 'pending' || o.rxs === 'rejected', unpaid = o.pay === 'transfer' && !o.paid;
+  var h = '<div class="card ord"><div class="ord-top"><div><b>'+nm(m)+' × '+num(o.qty)+'</b><div class="muted small">'+nm(p)+' · '+nm(p,'area')+mapLink((phById(o.ph) || {}).map)+'</div></div>'+
     '<div class="ord-r"><span class="muted small">'+t('od_id')+'</span> <b>'+esc(o.id)+'</b><div class="muted small">'+esc(o.who)+'</div>'+(o.phone ? '<div class="small"><a href="tel:'+esc(o.phone)+'" dir="ltr"><b>'+esc(o.phone)+'</b></a></div>' : '')+'</div></div>'+timeline(o)+
+    (o.eta && o.status < STEPS - 1 ? '<p class="muted small">'+t('or_eta', {n:num(o.eta)})+'</p>' : '')+
+    '<p class="muted small">'+t('or_pay')+': '+t('pay_' + (o.pay || 'cod'))+(o.pay === 'transfer' ? ' ('+t('via_' + o.via)+(o.ref ? ', '+t('pay_ref_l')+': <b dir="ltr">'+esc(o.ref)+'</b>' : '')+') · <b>'+t(o.paid ? 'pay_ok' : 'pay_wait')+'</b>' : '')+(unpaid && role === 'pharmacist' ? ' <button type="button" class="btn small" data-paid="'+esc(o.id)+'">'+t('pay_confirm')+'</button>' : '')+'</p>'+rxBlock(o, role)+
     '<div class="ord-foot"><span>'+t('od_total')+': <b>'+num(orderTotal(o))+' '+t('egp')+'</b></span><span class="acts">';
   if (withAdvance){
-    h += o.status < STEPS - 1 ? '<button type="button" class="btn small" data-adv="'+esc(o.id)+'">'+t('next_step', {s:t('os'+(o.status+1))})+'</button>' : '<span class="pill in">'+t('done')+'</span>';
+    h += blocked ? '<span class="muted small">'+t(o.rxs === 'pending' ? 'rx_review_first' : 'rx_rej_stop')+'</span>' : unpaid ? '<span class="muted small">'+t('pay_confirm_first')+'</span>' : o.status < STEPS - 1 ? '<button type="button" class="btn small" data-adv="'+esc(o.id)+'">'+t('next_step', {s:t('os'+(o.status+1))})+'</button>' : '<span class="pill in">'+t('done')+'</span>';
   }
-  return h + '<a class="btn small ghost" href="receipt.html?o='+esc(o.id)+'">'+t('or_receipt')+'</a></span></div></div>';
+  return h + '<a class="btn small ghost" href="receipt.html?o='+esc(o.id)+'">'+t('or_receipt')+'</a></span></div>'+chatBlock(o, role)+'</div>';
 }
 
 /* ============ import: CSV / TSV / TXT / XLSX ============ */
@@ -637,20 +813,22 @@ function download(name, text, mime){
 function renderChrome(){
   var page = document.body.getAttribute('data-page'), u = user();
   var links = [['home','finder.html','nav_find'],['short','shortages.html','nav_short'],['contact','contact.html','nav_contact']];
-  if (u && u.role === 'patient') links.push(['orders','orders.html','nav_orders']);
+  if (u && u.role === 'patient') links.push(['orders','orders.html','nav_orders'], ['health','health.html','nav_health']);
   if (u && u.role === 'pharmacist') links.push(['pharm','pharmacist.html','nav_ph']);
   if (u && u.role === 'admin') links.push(['admin','admin.html','nav_admin']);
   if (page === 'auth') links = [];
   var nav = links.map(function(l){ return '<a href="'+l[1]+'"'+(l[0]===page?' class="on"':'')+'>'+t(l[2])+'</a>'; }).join('');
   var auth = u ? '<span class="who">'+esc(u.name)+' <em>'+t('role_'+u.role)+'</em></span><button type="button" class="lang" id="outBtn">'+t('signout')+'</button>'
                : '<a class="lang solid" href="index.html?stay=1">'+t('signin')+'</a>';
+  var bell = (u && (u.role === 'patient' || u.role === 'pharmacist')) ? '<span class="bellw"><button type="button" class="bellb" id="bell" aria-label="'+t('nt_h')+'"><svg width="18" height="20" viewBox="0 0 18 20" aria-hidden="true"><path d="M9 20a2.2 2.2 0 0 0 2.2-2.2H6.8A2.2 2.2 0 0 0 9 20zm7-6V9a7 7 0 0 0-5.2-6.8V1.5a1.8 1.8 0 0 0-3.6 0v.7A7 7 0 0 0 2 9v5L0 16v1h18v-1z" fill="currentColor"/></svg><b id="bellN" style="display:none"></b></button><div class="bellp" id="bellP"></div></span>' : '';
   el('hdr').innerHTML = '<header class="top"><div class="wrap bar">'+
     '<a class="brand" href="finder.html" aria-label="'+t('brand')+'"><img class="logo" src="logo.png" alt="'+t('brand')+'"></a>'+
     '<button type="button" class="burger" id="burger" aria-label="'+t('menu')+'" aria-expanded="false"><span></span><span></span><span></span></button>'+
-    '<div class="panel" id="panel"><nav>'+nav+'</nav><div class="tools">'+auth+'<button class="lang" id="langBtn" type="button">'+t('lang')+'</button></div></div></div></header>';
+    '<div class="panel" id="panel"><nav>'+nav+'</nav><div class="tools">'+bell+auth+'<button class="lang" id="langBtn" type="button">'+t('lang')+'</button></div></div></div></header>';
   el('ftr').innerHTML = '<footer><div class="wrap"><img class="flogo" src="logo.png" alt=""><p class="safe">'+t('safety')+'</p>'+(sampleOn() ? '<p class="small">'+t('ftr_sample')+'</p>' : '')+'<p class="small"><a class="flink" href="about.html">'+t('nav_about')+'</a></p></div></footer>';
   el('langBtn').onclick = function(){ LANG = LANG === 'ar' ? 'en' : 'ar'; localStorage.setItem('ty_lang', LANG); applyLang(); };
   var ob = el('outBtn'); if (ob) ob.onclick = function(){ signOut(); location.href = 'index.html?stay=1'; };
+  paintBell();
   el('burger').onclick = function(){ var o = el('panel').classList.toggle('open'); el('burger').setAttribute('aria-expanded', o); };
 }
 function reveal(){
@@ -700,13 +878,23 @@ PAGES.home = {
       if (b) PAGES.home.pick(b.getAttribute('data-id'));
       var o = e.target.closest ? e.target.closest('[data-order]') : null;
       if (o) PAGES.home.openOrder(o.getAttribute('data-order'));
+      if (e.target.closest && e.target.closest('[data-locate]')){
+        if (!navigator.geolocation){ toast(t('loc_deny')); return; }
+        navigator.geolocation.getCurrentPosition(function(pos){ USERLOC = {lat:Math.round(pos.coords.latitude * 1000) / 1000, lng:Math.round(pos.coords.longitude * 1000) / 1000}; jset('ty_loc', USERLOC); PAGES.home.render(); }, function(){ toast(t('loc_deny')); }, {timeout:10000, maximumAge:600000});
+      }
       if (e.target.id === 'odCancel' || e.target.id === 'odBack' || e.target.id === 'odBox') el('odBox').style.display = 'none';
     });
+    document.addEventListener('change', function(e){ if (e.target.name === 'odPay') el('odTr').style.display = e.target.value === 'transfer' ? '' : 'none'; });
+    el('odQty').addEventListener('change', function(){ var up = priceAt(el('odForm').getAttribute('data-ph'), el('odForm').getAttribute('data-med')); el('odSum').textContent = up !== null ? t('od_sum', {n:num(up * parseInt(el('odQty').value, 10) + FEE)}) : ''; });
     el('odForm').addEventListener('submit', function(e){
       e.preventDefault();
-      var f = el('odForm'), addr = el('odAddr').value.trim();
+      var f = el('odForm'), addr = el('odAddr').value.trim(), file = el('odFile').files[0], btn = el('odGo'), er = el('odErr');
+      er.textContent = '';
       if (!addr){ el('odAddr').focus(); return; }
-      createOrder(f.getAttribute('data-med'), f.getAttribute('data-ph'), parseInt(el('odQty').value, 10), addr.slice(0, 200)).then(function(id){ location.href = 'orders.html?new=' + id; }).catch(syncErr);
+      btn.disabled = true;
+      var pay = document.querySelector('input[name=odPay]:checked').value, viaEl = document.querySelector('input[name=odVia]:checked'), ref = el('odRef').value.trim();
+      if (pay === 'transfer' && (!viaEl || !ref)){ btn.disabled = false; er.textContent = t('od_ref_need'); el('odRef').focus(); return; }
+      createOrder(f.getAttribute('data-med'), f.getAttribute('data-ph'), parseInt(el('odQty').value, 10), addr.slice(0, 200), {file:file, pay:pay, via:viaEl ? viaEl.value : '', ref:ref}).then(function(id){ location.href = 'orders.html?new=' + id; }).catch(function(err){ btn.disabled = false; er.textContent = (err && err.message) || t('sync_err'); });
     });
     var m = /[?&]m=([a-z0-9]+)/.exec(location.search);
     if (m && medById(m[1])) curMed = m[1];
@@ -741,10 +929,13 @@ PAGES.home = {
       '<div class="price">'+(mp === null ? '-' : num(mp)+' <small>'+t('egp')+'</small>')+'<em>'+t('price')+'</em></div></div>'+
       '<div class="facts"><span>'+t('strength')+': <b>'+fs(m)+'</b></span><span>'+t('form')+': <b>'+formName(m)+'</b></span>'+(m.rx ? '<span class="rx">'+t('rx')+'. '+t('rx_hint')+'</span>' : '')+'</div>'+
       '<div class="banner '+cls+'"><b>'+sumTxt+'</b></div></div>';
-    var ph = phList(city).filter(function(p){ return stockOf(p.id, m.id) !== 'na'; }).sort(function(a, b){ var o = {in:0, low:1, out:2}; return o[stockOf(a.id, m.id)] - o[stockOf(b.id, m.id)] || agoMin(a.id, m.id) - agoMin(b.id, m.id); });
-    var hp = '<div class="card rv in"><h3>'+t('pharm_title')+'</h3><div class="plist">' + (ph.length ? ph.map(function(p){
+    var ph = phList(city).filter(function(p){ return stockOf(p.id, m.id) !== 'na'; }).sort(function(a, b){ var o = {in:0, low:1, out:2}, da = phDist(a), db = phDist(b); return o[stockOf(a.id, m.id)] - o[stockOf(b.id, m.id)] || (da === null ? 1e9 : da) - (db === null ? 1e9 : db) || agoMin(a.id, m.id) - agoMin(b.id, m.id); });
+    var near = null; if (USERLOC) ph.forEach(function(p){ if (!near && !p.sample && stockOf(p.id, m.id) !== 'out' && priceAt(p.id, m.id) !== null && phDist(p) !== null) near = p; });
+    var nb = near ? '<div class="nearest"><div><b>'+t('near_h')+'</b><div>'+nm(near)+' · '+nm(near,'area')+' · '+kmText(phDist(near))+'</div><div class="small">'+t('eta_t', {a:num(etaOf(phDist(near)).a), b:num(etaOf(phDist(near)).b)})+'</div><div class="muted small">'+t('eta_note')+'</div></div><button type="button" class="btn small" data-order="'+esc(near.id)+'">'+t('order_btn')+'</button></div>' : '';
+    var lb = USERLOC ? '<p class="muted small">'+t('loc_on')+' '+t('loc_note')+'</p>' : '<p><button type="button" class="btn small ghost" data-locate="1">'+t('loc_btn')+'</button> <span class="muted small">'+t('loc_note')+'</span></p>';
+    var hp = '<div class="card rv in"><h3>'+t('pharm_title')+'</h3>'+lb+nb+'<div class="plist">' + (ph.length ? ph.map(function(p){
       var s = stockOf(p.id, m.id), pr = priceAt(p.id, m.id);
-      return '<div class="prow '+s+'"><div><b>'+nm(p)+'</b> '+(p.h24?'<span class="tag">'+t('h24')+'</span>':'')+(p.sample?'<span class="tag soft">'+t('sample')+'</span>':'')+'<div class="muted">'+nm(p,'area')+' · '+nm(CITY[p.city] || {en:'',ar:''})+(pr !== null ? ' · '+num(pr)+' '+t('egp') : '')+'</div></div>'+
+      return '<div class="prow '+s+'"><div><b>'+nm(p)+'</b> '+(p.h24?'<span class="tag">'+t('h24')+'</span>':'')+(p.sample?'<span class="tag soft">'+t('sample')+'</span>':'')+'<div class="muted">'+nm(p,'area')+' · '+nm(CITY[p.city] || {en:'',ar:''})+mapLink(p.map)+(pr !== null ? ' · '+num(pr)+' '+t('egp') : '')+(phDist(p) !== null ? ' · '+kmText(phDist(p))+' · '+etaText(phDist(p)) : '')+'</div></div>'+
         '<div class="pr-r">'+pill(s)+'<div class="muted small">'+t('upd')+': '+agoText(agoMin(p.id, m.id))+'</div>'+(s !== 'out' && pr !== null ? (p.sample ? '<div class="muted small">'+t('no_order_sample')+'</div>' : '<button type="button" class="btn small" data-order="'+esc(p.id)+'">'+t('order_btn')+'</button>') : '')+'</div></div>';
     }).join('') : '<p class="muted">'+t('sum_bad')+'</p>') + '</div><p class="muted small">'+t('confirm')+'</p></div>';
     var sub = substitutes(m, city);
@@ -777,6 +968,17 @@ PAGES.home = {
     el('odForm').setAttribute('data-med', m.id); el('odForm').setAttribute('data-ph', pid);
     el('odTitle').textContent = nmRaw(m) + ' · ' + nmRaw(p);
     el('odRx').style.display = m.rx ? '' : 'none';
+    el('odFile').value = ''; el('odErr').textContent = ''; el('odGo').disabled = false; el('odRef').value = '';
+    document.querySelector('input[name=odPay][value=cod]').checked = true; el('odTr').style.display = 'none';
+    el('odTrBox').innerHTML = '<p class="muted small">...</p>';
+    loadPay(pid).then(function(pn){
+      var list = VIAS.filter(function(v){ return pn[v[0]]; });
+      var rad = document.querySelector('input[name=odPay][value=transfer]'); rad.disabled = !list.length;
+      el('odTrBox').innerHTML = list.length ? list.map(function(v, i){ return '<label class="chk"><input type="radio" name="odVia" value="'+v[0]+'"'+(i === 0 ? ' checked' : '')+'> <span>'+t(v[1])+': <b dir="ltr">'+esc(pn[v[0]])+'</b></span></label>'; }).join('') + '<p class="muted small">'+t('od_pay_tr_h')+'</p>' : '<p class="muted small">'+t('od_pay_tr_none')+'</p>';
+    });
+    var e = etaOf(phDist(p)), up = priceAt(pid, m.id);
+    el('odEta').innerHTML = e ? t('eta_t', {a:num(e.a), b:num(e.b)}) + '<br><small class="muted">' + t('eta_note') + '</small>' : '';
+    el('odSum').textContent = up !== null ? t('od_sum', {n:num(up * parseInt(el('odQty').value, 10) + FEE)}) : '';
   }
 };
 
@@ -845,8 +1047,10 @@ PAGES.auth = {
         else if (/failed to fetch|network/.test(m)) err.textContent = t('au_net');
         else err.textContent = t('au_err') + ' ' + (e && e.message ? e.message : '');
       }
-      var ph = '';
+      var ph = '', conds = [];
       if (up){
+        document.querySelectorAll('#auHealthRow [name=cond]:checked').forEach(function(x){ conds.push(x.value); });
+        if (conds.length && !el('auConsent').checked){ err.textContent = t('au_h_need'); return; }
         ph = String(el('auPhone').value || '').replace(/[\u0660-\u0669]/g, function(c){ return c.charCodeAt(0) - 1632; }).replace(/[\s-]/g, '').replace(/^(\+?20|0020)/, '0');
         if (!/^01[0125][0-9]{8}$/.test(ph)){ err.textContent = t('au_phone_bad'); return; }
       }
@@ -859,16 +1063,80 @@ PAGES.auth = {
         if (!j || !j.access_token) throw new Error('confirm');
         saveSession(j);
         return loadProfile();
+      }).then(function(){
+        if (up && conds.length){ var sj = sess(); return rest('health', 'on_conflict=owner', {method:'POST', prefer:'resolution=merge-duplicates,return=minimal', body:{owner:sj.uid, conditions:conds}}).catch(function(){}); }
       }).then(go).catch(function(e){ localStorage.removeItem('ty_sess'); localStorage.removeItem('ty_user'); fail(e); });
     });
   },
   render: function(){
     var up = PAGES.auth.mode === 'up';
     el('auTabs').innerHTML = [['in','au_in'],['up','au_up']].map(function(x){ return '<button type="button" class="rolebtn'+(PAGES.auth.mode===x[0]?' on':'')+'" data-mode="'+x[0]+'"><b>'+t(x[1])+'</b></button>'; }).join('');
-    el('auPhoneRow').style.display = up ? '' : 'none'; el('auPhone').required = up;
+    el('auHealthRow').style.display = up ? '' : 'none'; el('auPhoneRow').style.display = up ? '' : 'none'; el('auPhone').required = up;
     el('auSubmit').textContent = t(up ? 'au_go_up' : 'au_go_in');
     el('auPass').setAttribute('autocomplete', up ? 'new-password' : 'current-password');
     el('auErr').textContent = '';
+  }
+};
+
+
+/* ---- health page: chronic conditions and refill reminders (private, own rows only) ---- */
+var HEALTH = {conds:[], rem:[]};
+function loadHealth(){
+  var s = sess(); if (!s) return Promise.resolve();
+  return Promise.all([rest('health', 'select=conditions&owner=eq.' + s.uid), rest('reminders', 'select=id,med_name,days_supply,last_refill&order=created_at')]).then(function(r){
+    HEALTH.conds = (r[0] && r[0][0] && r[0][0].conditions) || []; HEALTH.rem = r[1] || [];
+  });
+}
+function daysLeft(r){
+  var d = new Date(r.last_refill + 'T00:00:00'), n = new Date(); n.setHours(0,0,0,0);
+  return Math.round((d.getTime() + r.days_supply * 86400000 - n.getTime()) / 86400000);
+}
+function leftText(n){ return n < 0 ? t('hl_over') : n === 0 ? t('hl_today') : t('hl_in', {n:num(n)}); }
+function todayStr(){ var d = new Date(); return d.getFullYear() + '-' + ('0'+(d.getMonth()+1)).slice(-2) + '-' + ('0'+d.getDate()).slice(-2); }
+function showHealthBanner(){
+  var box = el('hbanner'); if (!box) return;
+  var due = HEALTH.rem.filter(function(r){ return daysLeft(r) <= 3; });
+  box.innerHTML = due.length ? '<div class="card hbn"><b>'+t('hb_title')+'</b><ul>'+due.map(function(r){ return '<li>'+esc(r.med_name)+' · '+leftText(daysLeft(r))+'</li>'; }).join('')+'</ul><a class="btn small" href="health.html">'+t('hb_go')+'</a></div>' : '';
+}
+PAGES.health = {
+  init: function(){
+    var P = PAGES.health;
+    document.addEventListener('click', function(e){
+      var b = e.target.closest ? e.target.closest('[data-hact]') : null; if (!b) return;
+      var a = b.getAttribute('data-hact'), id = b.getAttribute('data-id');
+      if (a === 'save'){
+        var cs = []; document.querySelectorAll('#hBody [name=cond]:checked').forEach(function(x){ cs.push(x.value); });
+        if (cs.length && !el('hConsent').checked){ toast(t('au_h_need')); return; }
+        rest('health', 'on_conflict=owner', {method:'POST', prefer:'resolution=merge-duplicates,return=minimal', body:{owner:sess().uid, conditions:cs, updated_at:new Date().toISOString()}}).then(function(){ HEALTH.conds = cs; toast(t('hl_saved')); }).catch(syncErr);
+      } else if (a === 'add'){
+        var nmv = cleanStr(el('hName').value, 80), dv = parseInt(el('hDays').value, 10), lv = el('hLast').value;
+        if (!nmv || !(dv >= 1 && dv <= 365) || !/^\d{4}-\d{2}-\d{2}$/.test(lv)){ toast(t('hl_bad')); return; }
+        rest('reminders', '', {method:'POST', prefer:'return=minimal', body:{med_name:nmv, days_supply:dv, last_refill:lv}}).then(loadHealth).then(P.render).catch(syncErr);
+      } else if (a === 'refill'){
+        rest('reminders', 'id=eq.' + encodeURIComponent(id), {method:'PATCH', prefer:'return=minimal', body:{last_refill:todayStr()}}).then(loadHealth).then(P.render).catch(syncErr);
+      } else if (a === 'rm'){
+        rest('reminders', 'id=eq.' + encodeURIComponent(id), {method:'DELETE'}).then(loadHealth).then(P.render).catch(syncErr);
+      } else if (a === 'wipe'){
+        if (!confirm(t('hl_del_q'))) return;
+        rest('reminders', 'owner=eq.' + sess().uid, {method:'DELETE'}).then(function(){ return rest('health', 'owner=eq.' + sess().uid, {method:'DELETE'}); }).then(loadHealth).then(function(){ toast(t('hl_del_ok')); P.render(); }).catch(syncErr);
+      }
+    });
+    if (hasRole(['patient'])) loadHealth().then(P.render).catch(syncErr);
+  },
+  render: function(){
+    if (!gate(['patient'])) return;
+    el('hTitle').textContent = t('hl_h'); el('hSub').textContent = t('hl_sub');
+    var C = [['diabetes','c_dia'],['hypertension','c_hyp'],['asthma','c_asth'],['other','c_oth']];
+    var h = '<div class="card"><h3>'+t('hl_cond')+'</h3><div class="hchecks">'+C.map(function(c){ return '<label class="chk"><input type="checkbox" name="cond" value="'+c[0]+'"'+(HEALTH.conds.indexOf(c[0]) > -1 ? ' checked' : '')+'><span>'+t(c[1])+'</span></label>'; }).join('')+'</div>'+
+      '<label class="chk"><input type="checkbox" id="hConsent"'+(HEALTH.conds.length ? ' checked' : '')+'><span>'+t('au_h_consent')+'</span></label><p class="muted small">'+t('au_h_note')+'</p>'+
+      '<div class="acts"><button type="button" class="btn" data-hact="save">'+t('hl_save')+'</button> <button type="button" class="btn ghost" data-hact="wipe">'+t('hl_del')+'</button></div></div>';
+    h += '<div class="card"><h3>'+t('hl_meds')+'</h3><div class="fgrid"><label><span>'+t('hl_med_name')+'</span><input id="hName"></label><label><span>'+t('hl_days')+'</span><input id="hDays" type="number" min="1" max="365" value="30"></label><label><span>'+t('hl_last')+'</span><input id="hLast" type="date" value="'+todayStr()+'"></label></div><div class="acts"><button type="button" class="btn" data-hact="add">'+t('hl_add')+'</button></div>';
+    h += HEALTH.rem.length ? HEALTH.rem.map(function(r){
+      var n = daysLeft(r);
+      return '<div class="phrow"><div class="pn"><b>'+esc(r.med_name)+'</b><div class="muted small">'+t('hl_next')+' '+esc(new Date(new Date(r.last_refill+'T00:00:00').getTime() + r.days_supply*86400000).toLocaleDateString(LANG === 'ar' ? 'ar-EG' : 'en-GB'))+'</div></div><span class="pill '+(n <= 0 ? 'out' : n <= 3 ? 'low' : 'in')+'">'+leftText(n)+'</span><button type="button" class="btn small" data-hact="refill" data-id="'+esc(r.id)+'">'+t('hl_refill')+'</button><button type="button" class="btn small ghost" data-hact="rm" data-id="'+esc(r.id)+'">'+t('hl_rm')+'</button></div>';
+    }).join('') : '<p class="muted">'+t('hl_none')+'</p>';
+    h += '</div><p class="note">'+t('hl_note')+'</p>';
+    el('hBody').innerHTML = h;
   }
 };
 
@@ -895,7 +1163,7 @@ PAGES.receipt = {
     if (!o || (u.role === 'patient' && o.who !== u.name) || (u.role === 'pharmacist' && o.ph !== u.ph)){ el('rcBody').innerHTML = '<p>'+t('rc_none')+'</p>'; return; }
     var med = ordMed(o), p = ordPh(o), up = unitPrice(o);
     el('rcBody').innerHTML = '<div class="paper"><div class="paper-top"><img src="logo.png" alt="'+t('brand')+'"><div><h2>'+t('rc_h')+'</h2><b>'+esc(o.id)+'</b></div></div>'+
-      '<dl><dt>'+t('od_date')+'</dt><dd>'+fmtDate(o.t)+'</dd><dt>'+t('od_patient')+'</dt><dd>'+esc(o.who)+'</dd><dt>'+t('od_pharm')+'</dt><dd>'+nm(p)+' · '+nm(p,'area')+'</dd><dt>'+t('od_status')+'</dt><dd>'+t('os'+o.status)+'</dd></dl>'+
+      '<dl><dt>'+t('od_date')+'</dt><dd>'+fmtDate(o.t)+'</dd><dt>'+t('od_patient')+'</dt><dd>'+esc(o.who)+'</dd><dt>'+t('od_pharm')+'</dt><dd>'+nm(p)+' · '+nm(p,'area')+'</dd><dt>'+t('od_status')+'</dt><dd>'+t('os'+o.status)+'</dd><dt>'+t('or_pay')+'</dt><dd>'+t('pay_' + (o.pay || 'cod'))+'</dd></dl>'+
       '<table class="rtbl"><tr><th>'+t('od_item')+'</th><th>'+t('col_price')+'</th><th>×</th><th></th></tr><tr><td>'+nm(med)+' ('+fs(med)+')</td><td>'+num(up)+'</td><td>'+num(o.qty)+'</td><td>'+num(up*o.qty)+'</td></tr>'+
       '<tr><td colspan="3">'+t('od_fee')+'</td><td>'+num(FEE)+'</td></tr><tr class="tot"><td colspan="3">'+t('od_total')+' ('+t('egp')+')</td><td>'+num(orderTotal(o))+'</td></tr></table>'+
       '<p class="muted small">'+t('rc_demo')+'</p><p class="safe small">'+t('safety')+'</p></div>'+
@@ -907,6 +1175,7 @@ PAGES.pharm = {
   tab: 'stock', pending: null,
   init: function(){
     var P = PAGES.pharm;
+    if (location.hash === '#orders') P.tab = 'orders';
     el('phFilter').addEventListener('input', P.render);
     el('addForm').addEventListener('submit', function(e){
       e.preventDefault();
@@ -931,6 +1200,12 @@ PAGES.pharm = {
       if ((b = T('[data-tab]'))){ P.tab = b.getAttribute('data-tab'); P.render(); }
       if ((b = T('[data-adv]'))){ advanceOrder(b.getAttribute('data-adv')); P.render(); }
       if ((b = T('[data-rm]'))){ setRec(u.ph, b.getAttribute('data-rm'), null); P.render(); toast(t('ph_saved')); }
+      if (T('#pnSave')){
+        var v = {vodafone:cleanWallet(el('pnVf').value), orange:cleanWallet(el('pnOr').value), we:cleanWallet(el('pnWe').value), bank:cleanStr(el('pnBk').value, 60)}, er = el('pnErr');
+        er.textContent = '';
+        if (!walletOk(v.vodafone) || !walletOk(v.orange) || !walletOk(v.we) || (v.bank && v.bank.length < 3)){ er.textContent = t('pn_bad'); return; }
+        rest('pharmacy_pay', 'on_conflict=pharmacy_id', {method:'POST', prefer:'resolution=merge-duplicates,return=minimal', body:{pharmacy_id:u.ph, vodafone:v.vodafone || null, orange:v.orange || null, we:v.we || null, bank:v.bank || null, updated_at:new Date().toISOString()}}).then(function(){ delete PAYNUM[u.ph]; toast(t('pn_saved')); }).catch(syncErr);
+      }
       if (T('#tplBtn')) download('teryaq-template.csv', '\uFEFFname,active ingredient,strength,form,price,quantity\r\nExample medicine A,Paracetamol,500 mg,Tablets,30,40\r\nExample medicine B,Ibuprofen,400 mg,Tablets,45,0\r\n', 'text/csv');
       if (T('#csvBtn')) download('my-medicines.csv', myItemsCsv(u.ph), 'text/csv');
       if (T('#imCancel')){ P.pending = null; P.render(); }
@@ -955,10 +1230,12 @@ PAGES.pharm = {
     var u = user(), P = PAGES.pharm, p = phById(u.ph);
     if (!p){ el('phName').textContent = '?'; return; }
     el('phName').textContent = nmRaw(p) + ' · ' + nmRaw(p, 'area');
-    el('phTabs').innerHTML = [['stock','ph_stock'],['import','im_h'],['orders','ph_orders']].map(function(x){ return '<button type="button" class="chip'+(P.tab===x[0]?' on':'')+'" data-tab="'+x[0]+'">'+t(x[1])+'</button>'; }).join('');
+    el('phTabs').innerHTML = [['stock','ph_stock'],['import','im_h'],['orders','ph_orders'],['pay','ph_pay_tab']].map(function(x){ return '<button type="button" class="chip'+(P.tab===x[0]?' on':'')+'" data-tab="'+x[0]+'">'+t(x[1])+'</button>'; }).join('');
     el('phStock').style.display = P.tab === 'stock' ? '' : 'none';
     el('phImport').style.display = P.tab === 'import' ? '' : 'none';
     el('phOrders').style.display = P.tab === 'orders' ? '' : 'none';
+    el('phPay').style.display = P.tab === 'pay' ? '' : 'none';
+    if (P.tab === 'pay' && !P.payLoaded){ P.payLoaded = true; delete PAYNUM[u.ph]; loadPay(u.ph).then(function(pn){ el('pnVf').value = pn.vodafone || ''; el('pnOr').value = pn.orange || ''; el('pnWe').value = pn.we || ''; el('pnBk').value = pn.bank || ''; }); }
     var f = norm(el('phFilter').value), mine = [];
     var o = getOv()[u.ph] || {};
     MEDS.forEach(function(m){ if (o[m.id]) mine.push(m); });
@@ -1001,15 +1278,19 @@ PAGES.admin = {
     });
     el('pmForm').addEventListener('submit', function(e){
       e.preventDefault();
-      var name = cleanStr(el('pmName').value, 80), city = cleanStr(el('pmCity').value, 60), area = cleanStr(el('pmArea').value, 60), u = cleanUser(el('pmUser').value), p = el('pmPass').value, er = el('pmErr'), btn = el('pmBtn');
+      var name = cleanStr(el('pmName').value, 80), city = cleanStr(el('pmCity').value, 60), area = cleanStr(el('pmArea').value, 60), u = cleanUser(el('pmUser').value), p = el('pmPass').value, er = el('pmErr'), btn = el('pmBtn'), mp = cleanStr(el('pmMap').value, 400), ll = cleanStr(el('pmLL').value, 60), co = coordsFrom(mp, ll), pn = {vodafone:cleanWallet(el('pmVf').value), orange:cleanWallet(el('pmOr').value), we:cleanWallet(el('pmWe').value), bank:cleanStr(el('pmBk').value, 60)};
       er.textContent = ''; el('pmOut').style.display = 'none';
       if (!name || !city || !u || p.length < 6){ er.textContent = t('ad_fill'); return; }
       if (u === 'admin'){ er.textContent = t('ad_exists'); return; }
+      if (mp && !/^https:\/\/\S+$/.test(mp)){ er.textContent = t('ad_map_bad'); return; }
+      if (co === 'bad'){ er.textContent = t('ad_ll_bad'); return; }
+      if (!walletOk(pn.vodafone) || !walletOk(pn.orange) || !walletOk(pn.we) || (pn.bank && pn.bank.length < 3)){ er.textContent = t('pn_bad'); return; }
+      var anyPay = !!(pn.vodafone || pn.orange || pn.we || pn.bank);
       btn.disabled = true;
       authCall('/signup', {email:emailFor(u), password:p}).then(function(j){
         var id = j && (j.user ? j.user.id : j.id);
         if (!id) throw new Error(t('ad_exists'));
-        return rpc('create_pharmacist', {p_user:id, p_name:name, p_city:city, p_area:area});
+        return (anyPay ? rpc('create_pharmacist_pay', {p_user:id, p_name:name, p_city:city, p_area:area, p_vodafone:pn.vodafone || null, p_orange:pn.orange || null, p_we:pn.we || null, p_bank:pn.bank || null}) : rpc('create_pharmacist', {p_user:id, p_name:name, p_city:city, p_area:area})).then(function(){ var pb = {}; if (mp) pb.map_url = mp; if (co){ pb.lat = co.lat; pb.lng = co.lng; } if (mp || co) return rest('pharmacies', 'owner=eq.' + id, {method:'PATCH', prefer:'return=minimal', body:pb}); });
       }).then(function(){
         btn.disabled = false; el('pmForm').reset();
         el('pmOut').style.display = ''; el('pmCreds').textContent = u;
@@ -1046,5 +1327,10 @@ document.addEventListener('DOMContentLoaded', function(){
     applyLang();
     if (window.BOOT_ERR) toast(t('au_net'));
     if (page === 'home' && curMed) PAGES.home.pick(curMed, true);
+    if (user() && sess()){
+      notifScan(); setInterval(notifScan, 30000);
+      if (/^(orders|pharm)$/.test(page)) setInterval(function(){ var a = document.activeElement; if (document.hidden || (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))) return; loadPrivate().then(ordersRerender).catch(function(){}); }, 30000);
+    }
+    if (page === 'home' && hasRole(['patient'])) loadHealth().then(showHealthBanner).catch(function(){});
   });
 });

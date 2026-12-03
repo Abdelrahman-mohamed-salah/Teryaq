@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Teryaq | ترياق</title>
 <link rel="icon" type="image/png" href="favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body data-page="pharm">
@@ -35,6 +35,14 @@
       <p class="err" id="imMsg"></p>
       <div id="imPreview" style="display:none"></div>
       <div class="acts"><button type="button" class="btn ghost small" id="tplBtn" data-i18n="im_tpl"></button><button type="button" class="btn ghost small" id="csvBtn" data-i18n="im_csv"></button></div>
+    </div>
+    <div id="phPay" class="card" style="display:none"><h3 data-i18n="pn_h"></h3><p class="muted small" data-i18n="pn_note"></p>
+      <div class="fgrid">
+        <label><span data-i18n="pn_vf"></span><input id="pnVf" dir="ltr" inputmode="numeric" maxlength="14" placeholder="01xxxxxxxxx"></label>
+        <label><span data-i18n="pn_or"></span><input id="pnOr" dir="ltr" inputmode="numeric" maxlength="14" placeholder="01xxxxxxxxx"></label>
+        <label><span data-i18n="pn_we"></span><input id="pnWe" dir="ltr" inputmode="numeric" maxlength="14" placeholder="01xxxxxxxxx"></label>
+        <label><span data-i18n="pn_bk"></span><input id="pnBk" dir="ltr" maxlength="60" data-i18n-ph="pn_bk_ph"></label>
+      </div><p class="err" id="pnErr"></p><div class="acts"><button type="button" class="btn" id="pnSave" data-i18n="pn_save"></button></div>
     </div>
     <div id="phOrders" style="display:none"><div id="phOrdList"></div></div>
   </div>

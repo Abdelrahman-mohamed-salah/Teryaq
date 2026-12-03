@@ -98,3 +98,6 @@ var SCARCE = {diclorapid:'p1'};
 /* Shared database (Supabase). The publishable key is meant to be public; the secret key must never be put here. */
 var SUPABASE_URL = 'https://gkrlfphhkwivpdesdlgo.supabase.co';
 var SUPABASE_KEY = 'sb_publishable_Vog0nBoFBwNsaw_xExd9RQ_VXQXPdaN';
+
+/* Online card payment. Keep card:false until a payment provider is connected (see README). Nothing is ever charged while this is false. */
+window.PAYMENT = {card:false};
