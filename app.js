@@ -23,6 +23,8 @@ s_in:['متوفر','In stock'], s_low:['على وشك النفاد','Almost out'
 ago_now:['الآن','just now'], ago_min:['منذ {n} دقيقة','{n} min ago'], ago_h:['منذ {n} ساعة','{n} h ago'], ago_d:['منذ {n} يوم','{n} d ago'],
 h24:['24 ساعة','24h'], confirm:['اتصل بالصيدلية للتأكيد قبل ما تروح.','Call the pharmacy to confirm before you go.'], pharm_title:['الصيدليات','Pharmacies'],
 order_btn:['اطلب توصيل','Order delivery'],
+au_phone:['رقم الموبايل (علشان المندوب يكلمك)','Mobile number (so the courier can call you)'], au_phone_bad:['اكتب رقم موبايل مصري صحيح، زي 01012345678.','Enter a valid Egyptian mobile number, like 01012345678.'], od_phone:['موبايل','Mobile'],
+no_order_sample:['صيدلية مثال: الطلب بيشتغل مع الصيدليات الحقيقية بس.','Sample pharmacy: ordering works with real pharmacies only.'],
 sub_title:['بدائل بنفس المادة الفعالة','Same-ingredient options'],
 sub_exact:['نفس المادة والتركيز والشكل','Same ingredient, strength and form'],
 sub_diff:['نفس المادة لكن تركيز أو شكل مختلف','Same ingredient, different strength or form'], sub_diff_ask:['اسأل الصيدلي','Ask the pharmacist'],
@@ -109,6 +111,17 @@ au_user_fmt:['اسم المستخدم: حروف إنجليزي وأرقام فق
 ad_confirm_del:['تحذف حساب الصيدلي ومخزونه؟','Delete this pharmacist account and its stock?'], im_wait:['جاري الرفع…','Uploading…'],
 ad_pm_ok:['اتعمل الحساب. أعطِ الصيدلي اسم المستخدم وكلمة المرور اللي كتبتها. يقدر يدخل من أي جهاز.','Account created. Give the pharmacist the username and the password you typed. He can sign in from any device.'],
 ad_share_h:['',''], ad_share_d:['','']
+});
+
+(function(o){ for (var k in o) TX[k] = o[k]; })({
+search_btn:['ابحث','Search'],
+h1:['الدوا ناقص؟ نلاقيهولك.','Medicine missing? We find it.'],
+sub:['اكتب اسم الدوا أو مادته الفعالة. هنقولك مين عنده، ولو خلصان هنوريك اللي بنفس المادة.','Type the medicine or its active ingredient. We show who has it, and if it is gone, what shares the same ingredient.'],
+how_h:['',''], how1t:['اكتب اسم الدوا','Type the name'], how1d:['بالعربي أو بالإنجليزي، وغلطة إملائية صغيرة مش مشكلة.','Arabic or English. A small typo is fine.'],
+how2t:['شوف مين عنده','See who has it'], how2d:['كل صيدلية، موجود ولا لأ، وبكام، وآخر تحديث امتى.','Each pharmacy: in stock or not, the price, and when it was last updated.'],
+how3t:['اطلب أو روح','Order or walk in'], how3d:['اطلب توصيل لحد الباب وتابع الطلب، أو اتصل بالصيدلية وروح.','Order to your door and follow it, or call the pharmacy and go.'],
+quote:['الأسوأ إنك تلف على أربع صيدليات وتكتشف إن الدوا ناقص في كلهم.','The worst part is walking to four pharmacies and finding it missing in all of them.'],
+popular:['جرّب:','Try:']
 });
 function t(k, v){
   var a = TX[k]; var s = a ? a[LANG === 'ar' ? 0 : 1] : k;
@@ -366,10 +379,10 @@ function refreshSession(){
 }
 function loadProfile(){
   var s = sess();
-  return rest('profiles', 'select=username,role,pharmacy_id&id=eq.' + s.uid).then(function(rows){
+  return rest('profiles', 'select=username,role,pharmacy_id,phone&id=eq.' + s.uid).then(function(rows){
     var r = rows && rows[0];
     if (!r) throw new Error('no profile');
-    jset('ty_user', {role:r.role, name:r.username, ph:r.pharmacy_id || null});
+    jset('ty_user', {role:r.role, name:r.username, ph:r.pharmacy_id || null, phone:r.phone || ''});
     return user();
   });
 }
@@ -394,7 +407,7 @@ function loadPublic(){
   });
 }
 function rowToOrder(r){
-  return {id:r.id, med:r.med_id, ph:r.pharmacy_id, qty:r.qty, addr:r.address, who:r.customer_name, price:(r.unit_price === null ? null : +r.unit_price),
+  return {id:r.id, med:r.med_id, ph:r.pharmacy_id, qty:r.qty, addr:r.address, who:r.customer_name, phone:r.customer_phone || '', price:(r.unit_price === null ? null : +r.unit_price),
     mn:{en:r.med_name, ar:r.med_name_ar || r.med_name, strength:r.med_strength || ''}, pn:{en:r.pharmacy_name, ar:r.pharmacy_name_ar || r.pharmacy_name, areaEn:r.pharmacy_area || '', areaAr:r.pharmacy_area_ar || r.pharmacy_area || ''},
     status:r.status, times:r.times || [], t:Date.parse(r.created_at)};
 }
@@ -431,7 +444,7 @@ function orders(){ return DBC.orders; }
 function createOrder(mid, pid, qty, addr){
   var u = user(), m = medById(mid), p = phById(pid), s = sess();
   var id = 'TY-' + (100000 + Math.floor(Math.random() * 899999)), price = priceAt(pid, mid), now = Date.now();
-  var row = {id:id, customer:s.uid, customer_name:u.name, pharmacy_id:pid, med_id:mid, qty:qty, address:addr, unit_price:price,
+  var row = {id:id, customer:s.uid, customer_name:u.name, customer_phone:u.phone || null, pharmacy_id:pid, med_id:mid, qty:qty, address:addr, unit_price:price,
     med_name:m.en, med_name_ar:m.ar, med_strength:m.strength || '', pharmacy_name:p.en, pharmacy_name_ar:p.ar, pharmacy_area:p.areaEn || '', pharmacy_area_ar:p.areaAr || '', status:0, times:[now]};
   return rest('orders', '', {method:'POST', prefer:'return=minimal', body:row}).then(function(){
     row.created_at = new Date(now).toISOString(); DBC.orders.unshift(rowToOrder(row)); return id;
@@ -463,7 +476,7 @@ function timeline(o){
 function orderCard(o, withAdvance){
   var m = ordMed(o), p = ordPh(o);
   var h = '<div class="card ord"><div class="ord-top"><div><b>'+nm(m)+' × '+num(o.qty)+'</b><div class="muted small">'+nm(p)+' · '+nm(p,'area')+'</div></div>'+
-    '<div class="ord-r"><span class="muted small">'+t('od_id')+'</span> <b>'+esc(o.id)+'</b><div class="muted small">'+esc(o.who)+'</div></div></div>'+timeline(o)+
+    '<div class="ord-r"><span class="muted small">'+t('od_id')+'</span> <b>'+esc(o.id)+'</b><div class="muted small">'+esc(o.who)+'</div>'+(o.phone ? '<div class="small"><a href="tel:'+esc(o.phone)+'" dir="ltr"><b>'+esc(o.phone)+'</b></a></div>' : '')+'</div></div>'+timeline(o)+
     '<div class="ord-foot"><span>'+t('od_total')+': <b>'+num(orderTotal(o))+' '+t('egp')+'</b></span><span class="acts">';
   if (withAdvance){
     h += o.status < STEPS - 1 ? '<button type="button" class="btn small" data-adv="'+esc(o.id)+'">'+t('next_step', {s:t('os'+(o.status+1))})+'</button>' : '<span class="pill in">'+t('done')+'</span>';
@@ -732,7 +745,7 @@ PAGES.home = {
     var hp = '<div class="card rv in"><h3>'+t('pharm_title')+'</h3><div class="plist">' + (ph.length ? ph.map(function(p){
       var s = stockOf(p.id, m.id), pr = priceAt(p.id, m.id);
       return '<div class="prow '+s+'"><div><b>'+nm(p)+'</b> '+(p.h24?'<span class="tag">'+t('h24')+'</span>':'')+(p.sample?'<span class="tag soft">'+t('sample')+'</span>':'')+'<div class="muted">'+nm(p,'area')+' · '+nm(CITY[p.city] || {en:'',ar:''})+(pr !== null ? ' · '+num(pr)+' '+t('egp') : '')+'</div></div>'+
-        '<div class="pr-r">'+pill(s)+'<div class="muted small">'+t('upd')+': '+agoText(agoMin(p.id, m.id))+'</div>'+(s !== 'out' && pr !== null ? '<button type="button" class="btn small" data-order="'+esc(p.id)+'">'+t('order_btn')+'</button>' : '')+'</div></div>';
+        '<div class="pr-r">'+pill(s)+'<div class="muted small">'+t('upd')+': '+agoText(agoMin(p.id, m.id))+'</div>'+(s !== 'out' && pr !== null ? (p.sample ? '<div class="muted small">'+t('no_order_sample')+'</div>' : '<button type="button" class="btn small" data-order="'+esc(p.id)+'">'+t('order_btn')+'</button>') : '')+'</div></div>';
     }).join('') : '<p class="muted">'+t('sum_bad')+'</p>') + '</div><p class="muted small">'+t('confirm')+'</p></div>';
     var sub = substitutes(m, city);
     var hs = '<div class="card subs rv in"><h3>'+t('sub_title')+'</h3><h4>'+t('sub_exact')+'</h4>';
@@ -753,6 +766,7 @@ PAGES.home = {
   },
   openOrder: function(pid){
     var u = user(), m = medById(curMed), p = phById(pid);
+    if (p && p.sample) return;
     el('odBox').style.display = 'flex';
     if (!u || u.role !== 'patient'){
       el('odForm').style.display = 'none'; el('odNeed').style.display = '';
@@ -812,7 +826,8 @@ PAGES.auth = {
     document.addEventListener('click', function(e){ var b = e.target.closest ? e.target.closest('[data-mode]') : null; if (b){ PAGES.auth.mode = b.getAttribute('data-mode'); PAGES.auth.render(); } });
     el('auForm').addEventListener('submit', function(e){
       e.preventDefault();
-      var up = PAGES.auth.mode === 'up', err = el('auErr'), btn = el('auSubmit'), p = el('auPass').value, u = cleanUser(el('auUser').value);
+      var up = PAGES.auth.mode === 'up', err = el('auErr'), btn = el('auSubmit'), p = el('auPass').value, raw = el('auUser').value.trim().toLowerCase(), u = cleanUser(raw.replace(/@teryaq\.app$/, ''));
+      if (!up && /^[^@\s]+@[^@\s]+$/.test(raw)) u = u || raw;
       err.textContent = '';
       function go(){
         var nx = /[?&]next=([^&]+)/.exec(location.search), cu = user();
@@ -830,10 +845,16 @@ PAGES.auth = {
         else if (/failed to fetch|network/.test(m)) err.textContent = t('au_net');
         else err.textContent = t('au_err') + ' ' + (e && e.message ? e.message : '');
       }
+      var ph = '';
+      if (up){
+        ph = String(el('auPhone').value || '').replace(/[\u0660-\u0669]/g, function(c){ return c.charCodeAt(0) - 1632; }).replace(/[\s-]/g, '').replace(/^(\+?20|0020)/, '0');
+        if (!/^01[0125][0-9]{8}$/.test(ph)){ err.textContent = t('au_phone_bad'); return; }
+      }
       if (!u){ err.textContent = up ? t('au_user_fmt') : t('au_bad'); return; }
       if (up && (u.length < 3 || p.length < 6 || u === 'admin')){ err.textContent = u === 'admin' ? t('au_taken') : t('au_short'); return; }
       btn.disabled = true;
-      var call = up ? authCall('/signup', {email:emailFor(u), password:p}) : authCall('/token?grant_type=password', {email:emailFor(u), password:p});
+      var em = (!up && /@/.test(raw) && !/@teryaq\.app$/.test(raw)) ? raw : emailFor(u);
+      var call = up ? authCall('/signup', {email:em, password:p, data:{phone:ph}}) : authCall('/token?grant_type=password', {email:em, password:p});
       call.then(function(j){
         if (!j || !j.access_token) throw new Error('confirm');
         saveSession(j);
@@ -844,6 +865,7 @@ PAGES.auth = {
   render: function(){
     var up = PAGES.auth.mode === 'up';
     el('auTabs').innerHTML = [['in','au_in'],['up','au_up']].map(function(x){ return '<button type="button" class="rolebtn'+(PAGES.auth.mode===x[0]?' on':'')+'" data-mode="'+x[0]+'"><b>'+t(x[1])+'</b></button>'; }).join('');
+    el('auPhoneRow').style.display = up ? '' : 'none'; el('auPhone').required = up;
     el('auSubmit').textContent = t(up ? 'au_go_up' : 'au_go_in');
     el('auPass').setAttribute('autocomplete', up ? 'new-password' : 'current-password');
     el('auErr').textContent = '';

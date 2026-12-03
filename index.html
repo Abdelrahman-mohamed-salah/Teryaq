@@ -5,17 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Teryaq | ترياق</title>
 <link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body data-page="auth">
 <div id="hdr"></div>
 <main><div class="page"><div class="wrap">
-  <div class="authgrid"><div class="authside"><i class="sq s1"></i><i class="sq s2"></i><i class="sq s3"></i><i class="sq s4"></i><i class="sq s5"></i><img class="alogo" src="logo.png" alt=""><p class="tagbig" data-i18n="tagline"></p></div><div class="authbox">
+  <div class="authgrid"><div class="authside"><i class="sq s1"></i><i class="sq s2"></i><i class="sq s3"></i><img class="alogo" src="logo.png" alt=""><p class="tagbig" data-i18n="tagline"></p></div><div class="authbox">
   <h1 data-i18n="au_h1"></h1><p class="lead" data-i18n="au_sub"></p>
   <div class="roles two" id="auTabs"></div>
   <form id="auForm" class="card" autocomplete="on">
     <label for="auUser" data-i18n="au_user"></label><input id="auUser" autocomplete="username" autocapitalize="none" required>
     <label for="auPass" data-i18n="au_pass"></label><input id="auPass" type="password" autocomplete="current-password" required>
+    <div id="auPhoneRow" style="display:none"><label for="auPhone" data-i18n="au_phone"></label><input id="auPhone" type="tel" inputmode="tel" dir="ltr" autocomplete="tel" placeholder="01012345678"></div>
     <p class="err" id="auErr" role="alert"></p>
     <div class="acts"><button class="btn" type="submit" id="auSubmit"></button></div>
   </form>
