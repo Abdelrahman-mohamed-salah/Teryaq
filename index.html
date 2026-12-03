@@ -7,62 +7,20 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="stylesheet" href="style.css">
 </head>
-<body data-page="home">
+<body data-page="auth">
 <div id="hdr"></div>
-<section class="hero"><div class="wrap herogrid">
-  <div><h1 data-i18n="h1"></h1><p data-i18n="sub"></p></div>
-  <div><svg class="illus" viewBox="0 0 480 340" role="img" aria-label="">
- <circle cx="250" cy="165" r="150" fill="#fff" opacity=".08"/>
- <g class="cloud"><ellipse cx="90" cy="62" rx="40" ry="14" fill="#fff" opacity=".85"/><ellipse cx="112" cy="52" rx="26" ry="14" fill="#fff" opacity=".85"/></g>
- <g class="cloud b"><ellipse cx="392" cy="40" rx="34" ry="12" fill="#fff" opacity=".7"/><ellipse cx="410" cy="32" rx="22" ry="11" fill="#fff" opacity=".7"/></g>
- <rect x="30" y="160" width="84" height="140" rx="18" fill="#1d5b86"/>
- <g fill="#5fd3cc" opacity=".7"><rect x="46" y="178" width="18" height="18" rx="5"/><rect x="80" y="178" width="18" height="18" rx="5"/><rect x="46" y="212" width="18" height="18" rx="5"/><rect x="80" y="212" width="18" height="18" rx="5"/></g>
- <rect x="372" y="136" width="84" height="164" rx="18" fill="#0f4a74"/>
- <g fill="#5fd3cc" opacity=".7"><rect x="388" y="154" width="18" height="18" rx="5"/><rect x="422" y="154" width="18" height="18" rx="5"/><rect x="388" y="188" width="18" height="18" rx="5"/><rect x="422" y="188" width="18" height="18" rx="5"/><rect x="388" y="222" width="18" height="18" rx="5"/></g>
- <rect x="146" y="124" width="190" height="176" rx="26" fill="#fff"/>
- <rect x="134" y="104" width="214" height="40" rx="20" fill="#14a09c"/>
- <g class="pulse"><rect x="228" y="156" width="26" height="70" rx="8" fill="#14a09c"/><rect x="206" y="178" width="70" height="26" rx="8" fill="#14a09c"/></g>
- <rect x="160" y="240" width="40" height="34" rx="10" fill="#cdeef0"/><rect x="282" y="240" width="40" height="34" rx="10" fill="#cdeef0"/>
- <rect x="219" y="246" width="44" height="54" rx="12" fill="#0b3563"/>
- <rect x="0" y="296" width="480" height="44" fill="#0a2a4f"/>
- <line x1="0" y1="318" x2="480" y2="318" stroke="#fff" stroke-width="3" stroke-dasharray="22 16" opacity=".7"/>
- <g transform="translate(0,246)"><g class="car"><g transform="scale(1.3)"><rect x="2" y="8" width="18" height="14" rx="4" fill="#14a09c"/><rect x="9" y="11" width="4" height="8" rx="1" fill="#fff"/><rect x="7" y="13" width="8" height="4" rx="1" fill="#fff"/><circle cx="34" cy="8" r="5" fill="#fff"/><path d="M26 14h12l5 12h-10l-3-5-4 5z" fill="#fff"/><path d="M12 28h30l6-2 4 2v4H14z" fill="#fff"/><circle cx="16" cy="36" r="6" fill="#fff"/><circle cx="48" cy="36" r="6" fill="#fff"/><circle cx="16" cy="36" r="2.4" fill="#0a2a4f"/><circle cx="48" cy="36" r="2.4" fill="#0a2a4f"/></g></g></g>
-</svg></div>
-</div></section>
-<main><div class="wrap">
-  <div class="searchbox">
-    <form class="search" id="searchForm" autocomplete="off">
-      <input id="q" type="search" data-i18n-ph="ph_search" aria-label="search">
-      <select id="city" aria-label="city"></select>
-    </form>
-    <div id="sug"></div>
-    <div id="chips"></div>
-  </div>
-  <div id="result"></div>
-  <div id="story">
-    <section class="sect rv"><h2 data-i18n="how_h"></h2>
-      <div class="zig">
-        <div class="zstep"><i>1</i><div><h3 data-i18n="how1t"></h3><p data-i18n="how1d"></p></div></div>
-        <div class="zstep"><i>2</i><div><h3 data-i18n="how2t"></h3><p data-i18n="how2d"></p></div></div>
-        <div class="zstep"><i>3</i><div><h3 data-i18n="how3t"></h3><p data-i18n="how3d"></p></div></div>
-      </div></section>
-    <div class="quoteband rv" data-i18n="quote"></div>
-    <div class="cta rv"><div><h3 data-i18n="cta_ph_h"></h3><p data-i18n="cta_ph_d"></p></div><a class="btn dark" href="signin.html?r=pharmacist" data-i18n="cta_ph_b"></a></div>
-  </div>
-</div></main>
-<div class="modal" id="odBox"><div class="box">
-  <h3 data-i18n="od_h"></h3><div class="muted" id="odTitle"></div>
-  <div id="odNeed" style="display:none"><p data-i18n="od_need"></p><div class="acts"><a class="btn" id="odSign" href="signin.html" data-i18n="signin"></a><button type="button" class="btn ghost" id="odBack" data-i18n="od_cancel"></button></div></div>
-  <form id="odForm" style="display:none">
-    <label for="odQty" data-i18n="od_qty"></label>
-    <select id="odQty"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
-    <label for="odAddr" data-i18n="od_addr"></label>
-    <input id="odAddr" data-i18n-ph="od_addr_ph" autocomplete="off">
-    <p class="note" id="odRx" data-i18n="od_rxn"></p>
-    <p class="muted small" data-i18n="od_cod"></p>
-    <div class="acts"><button class="btn" type="submit" data-i18n="od_place"></button><button type="button" class="btn ghost" id="odCancel" data-i18n="od_cancel"></button></div>
+<main><div class="page"><div class="wrap">
+  <div class="authgrid"><div class="authside"><i class="sq s1"></i><i class="sq s2"></i><i class="sq s3"></i><i class="sq s4"></i><i class="sq s5"></i><img class="alogo" src="logo.png" alt=""><p class="tagbig" data-i18n="tagline"></p></div><div class="authbox">
+  <h1 data-i18n="au_h1"></h1><p class="lead" data-i18n="au_sub"></p>
+  <div class="roles two" id="auTabs"></div>
+  <form id="auForm" class="card" autocomplete="on">
+    <label for="auUser" data-i18n="au_user"></label><input id="auUser" autocomplete="username" autocapitalize="none" required>
+    <label for="auPass" data-i18n="au_pass"></label><input id="auPass" type="password" autocomplete="current-password" required>
+    <p class="err" id="auErr" role="alert"></p>
+    <div class="acts"><button class="btn" type="submit" id="auSubmit"></button></div>
   </form>
-</div></div>
+  <p class="center"><a href="finder.html" data-i18n="au_guest"></a></p></div></div>
+</div></div></main>
 <div class="toast" id="toast"></div>
 <div id="ftr"></div>
 <script src="data.js"></script>

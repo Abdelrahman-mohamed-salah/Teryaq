@@ -25,11 +25,16 @@ var FORMS = {
   tablet:  {en:'Tablets',    ar:'أقراص'},
   capsule: {en:'Capsules',   ar:'كبسولات'},
   inhaler: {en:'Inhaler',    ar:'بخاخ'},
-  disp:    {en:'Dispersible tablets', ar:'أقراص ذائبة'}
+  disp:    {en:'Dispersible tablets', ar:'أقراص ذائبة'},
+  syrup:   {en:'Syrup',      ar:'شراب'},
+  inj:     {en:'Injection',  ar:'حقن'},
+  cream:   {en:'Cream / gel',ar:'كريم / جل'},
+  drops:   {en:'Drops',      ar:'نقط'},
+  other:   {en:'Other',      ar:'أخرى'}
 };
 
 /* id, English name, Arabic name, ingredient key, strength, form key, demo price (EGP), usually-prescription */
-var MEDS = [
+var SAMPLE_MEDS = [
   ['dolcet','Dolcet','دولسيت','paracetamol','500 mg','tablet',45,0],
   ['remol','Remol','ريمول','paracetamol','500 mg','tablet',32,0],
   ['fevra','Fevra','فيفرا','paracetamol','500 mg','tablet',28,0],
@@ -64,7 +69,7 @@ var MEDS = [
   ['lipora','Lipora 20','ليبورا 20','atorvastatin','20 mg','tablet',150,1],
   ['asperix','Asperix 75','أسبريكس 75','aspirin','75 mg','tablet',22,0]
 ].map(function(r){
-  return {id:r[0],en:r[1],ar:r[2],ing:r[3],strength:r[4],form:r[5],price:r[6],rx:!!r[7]};
+  return {id:r[0],en:r[1],ar:r[2],ing:r[3],ingLabel:'',strength:r[4],form:r[5],formLabel:'',price:r[6],rx:!!r[7]};
 });
 
 var CITIES = {
@@ -74,7 +79,7 @@ var CITIES = {
 };
 
 /* Fictional pharmacies. out = out of stock, low = almost out, ago = minutes since last update */
-var PHARMACIES = [
+var SAMPLE_PH = [
   {id:'p1',city:'alex', en:'Al Nour Pharmacy',   ar:'صيدلية النور',   areaEn:'Smouha',        areaAr:'سموحة',        h24:false,ago:12, out:['remol','bisora5','nifurex'],        low:['diclorapid','ventix']},
   {id:'p2',city:'alex', en:'Al Amal Pharmacy',   ar:'صيدلية الأمل',   areaEn:'Sidi Gaber',    areaAr:'سيدي جابر',    h24:false,ago:45, out:['fevra','esomira','levoxa'],           low:['brufix400','amoclar']},
   {id:'p3',city:'alex', en:'City Pharmacy',      ar:'صيدلية سيتي',    areaEn:'Stanley',       areaAr:'ستانلي',       h24:true, ago:5,  out:['moxiclav','glucomet','lipora'],     low:['algimol']},
@@ -90,4 +95,6 @@ var ALL_OUT = ['dolcet','clavira','thyrora'];
 /* Almost out everywhere: only this pharmacy still has a little */
 var SCARCE = {diclorapid:'p1'};
 
-var DEMO_PINS = {patient:'1111', pharmacist:'2222', admin:'3333'};
+/* Shared database (Supabase). The publishable key is meant to be public; the secret key must never be put here. */
+var SUPABASE_URL = 'https://gkrlfphhkwivpdesdlgo.supabase.co';
+var SUPABASE_KEY = 'sb_publishable_Vog0nBoFBwNsaw_xExd9RQ_VXQXPdaN';

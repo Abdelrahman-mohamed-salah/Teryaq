@@ -14,9 +14,21 @@
   <div id="content">
     <h1 data-i18n="ad_h1"></h1>
     <div class="stats" id="adStats"></div>
+    <form class="card addform" id="pmForm"><h3 data-i18n="ad_pm_h"></h3>
+      <div class="fgrid">
+        <label><span data-i18n="ad_pm_name"></span><input id="pmName"></label>
+        <label><span data-i18n="ad_pm_city"></span><input id="pmCity"></label>
+        <label><span data-i18n="ad_pm_area"></span><input id="pmArea"></label>
+        <label><span data-i18n="ad_pm_user"></span><input id="pmUser" autocomplete="off" autocapitalize="none"></label>
+        <label><span data-i18n="ad_pm_pass"></span><input id="pmPass" autocomplete="new-password"></label>
+      </div><p class="err" id="pmErr"></p>
+      <div class="acts"><button class="btn" type="submit" id="pmBtn" data-i18n="ad_pm_go"></button></div>
+      <div id="pmOut" style="display:none"><p class="note"><span data-i18n="ad_pm_ok"></span> <b id="pmCreds"></b></p></div>
+    </form>
+    <div class="card"><h3 data-i18n="ad_accts"></h3><div id="adAccts"></div></div>
     <div class="card"><h3 data-i18n="ad_msgs"></h3><div id="adMsgs"></div></div>
     <h2 style="margin:26px 0 0" data-i18n="ad_orders"></h2><div id="adOrds"></div>
-    <div class="acts" style="margin-top:20px"><button type="button" class="btn ghost small" id="adReset" data-i18n="ad_reset"></button></div>
+    <div class="acts" style="margin-top:20px"><button type="button" class="btn ghost small" id="adSample"></button></div>
   </div>
 </div></div></main>
 <div class="toast" id="toast"></div>
