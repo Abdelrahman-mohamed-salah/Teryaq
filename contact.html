@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teryaq | ترياق</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="contact">
+<div id="hdr"></div>
+<main><div class="page"><div class="wrap">
+  <h1 data-i18n="ct_h1"></h1><p class="lead" data-i18n="ct_sub"></p>
+  <div class="ctgrid">
+    <form id="ctForm" class="rv">
+      <label for="ctName" data-i18n="ct_name"></label><input id="ctName" autocomplete="off">
+      <label for="ctReach" data-i18n="ct_reach"></label><input id="ctReach" autocomplete="off">
+      <label for="ctMsg" data-i18n="ct_msg"></label><textarea id="ctMsg" rows="5"></textarea>
+      <div class="acts" style="margin-top:8px"><button class="btn" type="submit" data-i18n="ct_send"></button></div>
+      <div class="okbox" id="ctOk" style="display:none" data-i18n="ct_ok"></div>
+      <p class="muted small" data-i18n="ct_note"></p>
+    </form>
+    <div class="map rv"><iframe title="map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Alexandria,Egypt&amp;z=12&amp;output=embed"></iframe><p data-i18n="ct_map"></p></div>
+  </div>
+</div></div></main>
+<div class="toast" id="toast"></div>
+<div id="ftr"></div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
