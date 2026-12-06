@@ -787,7 +787,7 @@ document.addEventListener('click', function(e){
   if ((b = T('[data-rxno]'))){ var why = window.prompt(t('rx_reason'), ''); if (why !== null) setRx(b.getAttribute('data-rxno'), 'rejected', cleanStr(why, 200)); }
   if ((b = T('[data-chsend]'))) sendChat(b.getAttribute('data-chsend'));
   if ((b = T('[data-paid]'))){ id = b.getAttribute('data-paid'); o = findOrder(id); if (o) rest('orders', 'id=eq.' + encodeURIComponent(id), {method:'PATCH', prefer:'return=minimal', body:{paid:true}}).then(function(){ o.paid = true; ordersRerender(); }).catch(syncErr); }
-  if ((b = T('#bell'))){ var p = el('bellP'); if (p) p.classList.toggle('open'); }
+  if ((b = T('#bell'))){ var p = el('bellP'); if (p){ p.classList.toggle('open'); if (p.classList.contains('open')) placeBell(p); } }
   else if (!T('#bellP') && el('bellP')) el('bellP').classList.remove('open');
   if (T('#bellClear')) notifMarkAll();
 });
@@ -808,10 +808,54 @@ function notifText(it){
 }
 function paintBell(){
   var n = el('bellN'), p = el('bellP'); if (!n || !p) return;
-  var c = NOTIF.items.length, u = user(), href = u && u.role === 'pharmacist' ? 'pharmacist.html#orders' : 'orders.html';
+  var c = NOTIF.items.length, u = user();
   n.style.display = c ? '' : 'none'; n.textContent = num(c);
-  p.innerHTML = '<b>'+t('nt_h')+'</b>' + (c ? NOTIF.items.map(function(it){ return '<a href="'+href+'">'+esc(notifText(it))+'</a>'; }).join('') + '<button type="button" class="btn small ghost" id="bellClear">'+t('nt_clear')+'</button>' : '<p class="muted small">'+t('nt_none')+'</p>') + '<p class="muted small">'+t('nt_note')+'</p>';
+  p.innerHTML = '<b>'+t('nt_h')+'</b>' + (c ? NOTIF.items.map(function(it){ return '<a href="'+notifHref(it, u)+'">'+esc(notifText(it))+'</a>'; }).join('') + '<button type="button" class="btn small ghost" id="bellClear">'+t('nt_clear')+'</button>' : '<p class="muted small">'+t('nt_none')+'</p>') + '<p class="muted small">'+t('nt_note')+'</p>';
 }
+/* v19: لوحة الإشعارات لازم تفضل جوه الشاشة على الموبايل (عربي أو إنجليزي) */
+function placeBell(p){
+  if (!p) return;
+  p.style.transform = '';
+  var r = p.getBoundingClientRect();
+  var vw = document.documentElement.clientWidth || window.innerWidth || 0;
+  var pad = 8, dx = 0;
+  if (!vw || !r.width) return;
+  if (r.left < pad) dx = pad - r.left;
+  else if (r.right > vw - pad) dx = (vw - pad) - r.right;
+  if (dx) p.style.transform = 'translateX(' + Math.round(dx) + 'px)';
+}
+window.addEventListener('resize', function(){ var p = el('bellP'); if (p && p.classList.contains('open')) placeBell(p); });
+
+/* v19: كل إشعار بيفتح مكانه هو */
+function notifHref(it, u){
+  if (!it) return 'orders.html';
+  if (it.k === 'stock' || it.k === 'med') return 'finder.html?m=' + encodeURIComponent(it.med || it.id || '');
+  if (it.k === 'ph') return 'finder.html?ph=' + encodeURIComponent(it.id || '');
+  if (u && u.role === 'pharmacist') return 'pharmacist.html#orders&o=' + encodeURIComponent(it.id || '');
+  return 'orders.html#o=' + encodeURIComponent(it.id || '');
+}
+
+/* v19: نروح على الطلب نفسه ونعلّمه */
+function orderHashId(){
+  var m = /(?:^|[#&?])o=([^&]+)/.exec(String(location.hash || ''));
+  return m ? decodeURIComponent(m[1]) : '';
+}
+function focusOrderCard(tries){
+  var id = orderHashId(); if (!id) return;
+  if (focusOrderCard.done === id) return;
+  var els = document.querySelectorAll('[data-oid]'), hit = null, i;
+  for (i = 0; i < els.length; i++){ if (els[i].getAttribute('data-oid') === id){ hit = els[i]; break; } }
+  if (!hit){
+    tries = (tries || 0) + 1;
+    if (tries < 8) setTimeout(function(){ focusOrderCard(tries); }, 400);
+    return;
+  }
+  focusOrderCard.done = id;
+  try { hit.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (x) { try { hit.scrollIntoView(); } catch (y) {} }
+  hit.classList.add('flash');
+  setTimeout(function(){ hit.classList.remove('flash'); }, 3000);
+}
+window.addEventListener('hashchange', function(){ focusOrderCard.done = ''; focusOrderCard(0); });
 function notifMarkAll(){ var seen = jget(seenKey(), {}); for (var k in NOTIF.cur) seen[k] = NOTIF.cur[k]; jset(seenKey(), seen); NOTIF.items = []; NOTIF.prev = 0; paintBell(); }
 function notifScan(){
   var u = user(), s = sess(); if (!u || !s || (u.role !== 'patient' && u.role !== 'pharmacist')) return Promise.resolve();
@@ -1081,7 +1125,7 @@ function orderCard(o, withAdvance){
   var lines = ordLines(o), dead = o.status === 5;
   var head = lines.length === 1 ? nm(lineName(lines[0], o)) + ' × ' + num(lines[0].q) : t('ord_items_n', {n:num(lines.length)});
   var items = lines.length > 1 ? '<ul class="ordlines">' + lines.map(function(x){ var lm = lineName(x, o); return '<li><b>'+nm(lm)+'</b> <span class="muted small">'+esc(lm.strength || '')+'</span> <span>× '+num(x.q)+'</span> <span class="muted small">'+num(linePrice(x, o) * x.q)+' '+t('egp')+'</span></li>'; }).join('') + '</ul>' : '';
-  var h = '<div class="card ord'+(dead ? ' dead' : '')+'"><div class="ord-top"><div><b>'+head+'</b>'+items+'<div class="muted small">'+nm(p)+' · '+nm(p,'area')+mapLink((phById(o.ph) || {}).map)+'</div></div>'+
+  var h = '<div class="card ord'+(dead ? ' dead' : '')+'" data-oid="'+esc(o.id)+'"><div class="ord-top"><div><b>'+head+'</b>'+items+'<div class="muted small">'+nm(p)+' · '+nm(p,'area')+mapLink((phById(o.ph) || {}).map)+'</div></div>'+
     '<div class="ord-r"><span class="muted small">'+t('od_id')+'</span> <b>'+esc(o.id)+'</b><div class="muted small">'+esc(o.who)+'</div>'+(o.phone ? '<div class="small"><a href="tel:'+esc(o.phone)+'" dir="ltr"><b>'+esc(o.phone)+'</b></a></div>' : '')+'</div></div>'+
     (dead ? '<p class="deadline"><b>'+t('os5')+'</b></p>' : timeline(o))+
     '<p class="muted small"><b>'+t(orderPickup(o) ? 'fulfil_pick' : 'fulfil_dlv')+'</b>'+(orderPickup(o) ? '' : ': '+esc(o.addr || ''))+'</p>'+
@@ -1812,6 +1856,7 @@ PAGES.orders = {
     el('orTitle').textContent = t('or_h');
     el('orNew').style.display = nw ? '' : 'none';
     el('orList').innerHTML = list.length ? list.map(function(o){ return orderCard(o, false); }).join('') : '<p class="muted">'+t('or_none')+'</p>';
+    focusOrderCard(0);
   }
 };
 
@@ -1837,7 +1882,7 @@ PAGES.pharm = {
   tab: 'stock', pending: null,
   init: function(){
     var P = PAGES.pharm;
-    if (location.hash === '#orders') P.tab = 'orders';
+    if (/^#orders/.test(location.hash || '')) P.tab = 'orders';
     el('phFilter').addEventListener('input', P.render);
     el('addForm').addEventListener('submit', function(e){
       e.preventDefault();
@@ -1967,6 +2012,7 @@ PAGES.pharm = {
     } else { pv.style.display = 'none'; pv.innerHTML = ''; }
     var mineOrders = orders().filter(function(x){ return x.ph === u.ph; });
     el('phOrdList').innerHTML = mineOrders.length ? mineOrders.map(function(x){ return orderCard(x, true); }).join('') : '<p class="muted">'+t('ph_no_orders')+'</p>';
+    focusOrderCard(0);
   }
 };
 

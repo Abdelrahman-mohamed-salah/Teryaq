@@ -77,17 +77,32 @@ self.addEventListener('push', function(e){
     dir: 'rtl',
     lang: 'ar',
     tag: d.tag || 'teryaq',
-    data: { url: d.url || 'finder.html' }
+    data: { url: d.url || '', order_id: d.order_id || '', med_id: d.med_id || '', pharmacy_id: d.pharmacy_id || '', role: d.role || '' }
   }));
 });
 
+/* v19: كل إشعار بيفتح مكانه هو (الطلب / الدوا / شاشة الصيدلي) */
+function pushTarget(d){
+  d = d || {};
+  if (d.url) return d.url;
+  if (d.order_id) return (d.role === 'pharmacist' ? 'pharmacist.html#orders&o=' : 'orders.html#o=') + encodeURIComponent(d.order_id);
+  if (d.med_id) return 'finder.html?m=' + encodeURIComponent(d.med_id);
+  if (d.pharmacy_id) return 'finder.html?ph=' + encodeURIComponent(d.pharmacy_id);
+  return 'finder.html';
+}
+
 self.addEventListener('notificationclick', function(e){
   e.notification.close();
-  var url = (e.notification.data && e.notification.data.url) || 'finder.html';
+  var url = pushTarget(e.notification.data);
+  var abs;
+  try { abs = new URL(url, self.registration.scope).href; } catch (x) { abs = url; }
   e.waitUntil(clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (list) {
     for (var i = 0; i < list.length; i++) {
-      if (list[i].url.indexOf(url.split('?')[0]) > -1) { return list[i].focus(); }
+      var w = list[i];
+      if (w.url.indexOf(self.registration.scope) !== 0) continue;
+      if (w.navigate) return w.navigate(abs).then(function (c) { return (c && c.focus) ? c.focus() : w.focus(); });
+      return w.focus();
     }
-    return clients.openWindow(url);
+    return clients.openWindow(abs);
   }));
 });
