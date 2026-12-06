@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teryaq | ترياق</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#0b3563">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="assistant.css">
+</head>
+<body>
+<main><div class="page"><div class="wrap">
+  <div class="authgrid"><div class="authside"><i class="sq s1"></i><i class="sq s2"></i><i class="sq s3"></i><img class="alogo" src="logo.png" alt=""><p class="tagbig" id="tag">صحتك .. أقرب إليك</p></div><div class="authbox">
+    <div class="authlang"><button class="lang" id="langBtn" type="button">English</button></div>
+    <h1 id="ttl">استعادة كلمة المرور</h1>
+    <p class="lead" id="sub">اكتب الإيميل اللي على حسابك، وهنبعتلك رابط تغيّر بيه كلمة المرور. الحسابات اللي بتدخل باسم مستخدم بس ملهاش إيميل حقيقي، فلو مش عارف الإيميل كلّم الإدارة تغيّرلك كلمة المرور.</p>
+
+    <form id="f1" class="card" novalidate>
+      <label for="em" id="lblEm">الإيميل</label>
+      <input id="em" type="email" dir="ltr" autocomplete="email" required>
+      <p class="err" id="e1" role="alert"></p>
+      <div class="acts"><button class="btn" type="submit" id="b1">ابعت الرابط</button></div>
+    </form>
+
+    <form id="f2" class="card" style="display:none" novalidate>
+      <label for="pw" id="lblPw">كلمة مرور جديدة</label>
+      <span class="pwrow"><input id="pw" type="password" autocomplete="new-password" minlength="6" required><button type="button" class="eyebtn" id="eye" data-eye="pw" aria-label="إظهار كلمة المرور"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></span>
+      <p class="err" id="e2" role="alert"></p>
+      <div class="acts"><button class="btn" type="submit" id="b2">احفظ كلمة المرور</button></div>
+    </form>
+
+    <p class="note" id="ok" style="display:none"></p>
+    <p class="center"><a href="login.html" id="back">رجوع للدخول</a></p>
+  </div></div>
+</div></div></main>
+<div class="toast" id="toast"></div>
+<script>
+var SUPABASE_URL = 'https://gkrlfphhkwivpdesdlgo.supabase.co';
+var SUPABASE_KEY = 'sb_publishable_Vog0nBoFBwNsaw_xExd9RQ_VXQXPdaN';
+function el(id){ return document.getElementById(id); }
+
+/* v20: الصفحة بقت بالعربي والإنجليزي، والزرار بيحفظ الاختيار زي باقي الموقع */
+var LANG = localStorage.getItem('ty_lang') === 'en' ? 'en' : 'ar';
+var TX = {
+  tag:     ['صحتك .. أقرب إليك', 'Your health, closer to you'],
+  ttl:     ['استعادة كلمة المرور', 'Reset your password'],
+  ttl2:    ['كلمة مرور جديدة', 'New password'],
+  sub:     ['اكتب الإيميل اللي على حسابك، وهنبعتلك رابط تغيّر بيه كلمة المرور. الحسابات اللي بتدخل باسم مستخدم بس ملهاش إيميل حقيقي، فلو مش عارف الإيميل كلّم الإدارة تغيّرلك كلمة المرور.',
+            'Type the email on your account and we will send you a link to change your password. Accounts that sign in with a username only have no real email, so if you do not know the email, ask the admin to change your password.'],
+  sub2:    ['اكتب كلمة المرور الجديدة مرتين. 6 حروف على الأقل.', 'Type the new password twice. At least 6 characters.'],
+  subbad:  ['الرابط ده انتهت صلاحيته أو مش صحيح. اطلب رابط جديد من تحت.', 'This link has expired or is not valid. Request a new one below.'],
+  em:      ['الإيميل', 'Email'],
+  pw:      ['كلمة مرور جديدة', 'New password'],
+  send:    ['ابعت الرابط', 'Send the link'],
+  save:    ['احفظ كلمة المرور', 'Save password'],
+  back:    ['رجوع للدخول', 'Back to sign in'],
+  show:    ['إظهار كلمة المرور', 'Show password'],
+  lang:    ['English', 'العربية'],
+  bad_email: ['اكتب إيميل صحيح.', 'Type a valid email.'],
+  err_gen: ['حصل خطأ. جرّب تاني بعد شوية.', 'Something went wrong. Try again in a moment.'],
+  sent:    ['لو الإيميل ده على حساب، الرابط اتبعت. شوف بريدك (وكمان السبام).', 'If that email has an account, the link was sent. Check your inbox (and spam).'],
+  no_net:  ['مفيش اتصال بالسيرفر. جرّب تاني.', 'No connection to the server. Try again.'],
+  short_pw:['كلمة المرور 6 حروف على الأقل.', 'The password must be at least 6 characters.'],
+  bad_link:['الرابط ده انتهت صلاحيته أو مش صحيح. اطلب رابط جديد.', 'This link has expired or is not valid. Request a new one.'],
+  save_fail:['مقدرناش نحفظ كلمة المرور. اطلب رابط جديد.', 'We could not save the password. Request a new link.'],
+  changed: ['كلمة المرور اتغيرت.', 'Password changed.'],
+  now:     ['ادخل بيها دلوقتي', 'Sign in with it now']
+};
+function t(k){ var v = TX[k] || ['', '']; return v[LANG === 'en' ? 1 : 0]; }
+
+function tokenFromHash(){
+  var h = String(location.hash || '').replace(/^#/, ''), m = /(?:^|&)access_token=([^&]+)/.exec(h);
+  return m ? decodeURIComponent(m[1]) : null;
+}
+var TOKEN = tokenFromHash();
+var SUBKEY = TOKEN ? 'sub2' : (/recovery|type=recovery/.test(location.search + location.hash) ? 'subbad' : 'sub');
+var OKSTATE = null;
+
+function paintOk(){
+  var ok = el('ok');
+  if (!OKSTATE){ ok.style.display = 'none'; ok.innerHTML = ''; return; }
+  ok.style.display = '';
+  if (OKSTATE === 'sent') ok.textContent = t('sent');
+  else ok.innerHTML = t('changed') + ' <a href="login.html">' + t('now') + '</a>.';
+}
+function applyLang(){
+  document.documentElement.lang = LANG;
+  document.documentElement.dir = LANG === 'ar' ? 'rtl' : 'ltr';
+  el('tag').textContent = t('tag');
+  el('ttl').textContent = TOKEN ? t('ttl2') : t('ttl');
+  el('sub').textContent = t(SUBKEY);
+  el('lblEm').textContent = t('em');
+  el('lblPw').textContent = t('pw');
+  el('b1').textContent = t('send');
+  el('b2').textContent = t('save');
+  el('back').textContent = t('back');
+  el('eye').setAttribute('aria-label', t('show'));
+  el('langBtn').textContent = t('lang');
+  el('e1').textContent = ''; el('e2').textContent = '';
+  paintOk();
+}
+el('langBtn').addEventListener('click', function(){
+  LANG = LANG === 'ar' ? 'en' : 'ar';
+  localStorage.setItem('ty_lang', LANG);
+  applyLang();
+});
+
+if (TOKEN){
+  el('f1').style.display = 'none';
+  el('f2').style.display = '';
+}
+applyLang();
+
+el('f1').addEventListener('submit', function(e){
+  e.preventDefault();
+  var em = String(el('em').value || '').trim(), err = el('e1'), btn = el('b1');
+  err.textContent = '';
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){ err.textContent = t('bad_email'); return; }
+  btn.disabled = true;
+  fetch(SUPABASE_URL + '/auth/v1/recover', {method:'POST', headers:{apikey:SUPABASE_KEY, 'Content-Type':'application/json'}, body:JSON.stringify({email:em})})
+    .then(function(r){ return r.text().then(function(tx){ return {ok:r.ok, tx:tx}; }); })
+    .then(function(res){
+      btn.disabled = false;
+      if (!res.ok){ err.textContent = t('err_gen'); return; }
+      el('f1').style.display = 'none';
+      OKSTATE = 'sent'; paintOk();
+    })
+    .catch(function(){ btn.disabled = false; err.textContent = t('no_net'); });
+});
+el('f2').addEventListener('submit', function(e){
+  e.preventDefault();
+  var pw = el('pw').value || '', err = el('e2'), btn = el('b2');
+  err.textContent = '';
+  if (pw.length < 6){ err.textContent = t('short_pw'); return; }
+  if (!TOKEN){ err.textContent = t('bad_link'); return; }
+  btn.disabled = true;
+  fetch(SUPABASE_URL + '/auth/v1/user', {method:'PUT', headers:{apikey:SUPABASE_KEY, 'Content-Type':'application/json', Authorization:'Bearer ' + TOKEN}, body:JSON.stringify({password:pw})})
+    .then(function(r){ return r.text().then(function(tx){ return {ok:r.ok, tx:tx}; }); })
+    .then(function(res){
+      btn.disabled = false;
+      if (!res.ok){ err.textContent = t('save_fail'); return; }
+      el('f2').style.display = 'none';
+      OKSTATE = 'changed'; paintOk();
+      try { location.hash = ''; } catch(x){}
+    })
+    .catch(function(){ btn.disabled = false; err.textContent = t('no_net'); });
+});
+document.addEventListener('click', function(e){
+  var b = e.target.closest ? e.target.closest('[data-eye]') : null; if (!b) return;
+  var inp = el(b.getAttribute('data-eye')); if (!inp) return;
+  var show = inp.type === 'password';
+  inp.type = show ? 'text' : 'password';
+  b.classList.toggle('on', show);
+});
+</script>
+<script src="assistant.js"></script>
+</body>
+</html>
