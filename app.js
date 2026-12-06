@@ -1,5 +1,24 @@
 /* Teryaq - plain JavaScript, no build step, no server. Data is kept in this browser (localStorage). */
 
+/* v17: the assistant is one round floating button on every page. It is loaded from here so no page
+   needs extra tags, and it does nothing until the customer taps the button. */
+(function(){
+  if (window.__TYAI_LOADED) return;
+  window.__TYAI_LOADED = 1;
+  var head = document.head || document.getElementsByTagName('head')[0];
+  if (head && !document.getElementById('aiCss')){
+    var l = document.createElement('link');
+    l.id = 'aiCss'; l.rel = 'stylesheet'; l.href = 'assistant.css';
+    head.appendChild(l);
+  }
+  var b = document.body || head;
+  if (b){
+    var sc = document.createElement('script');
+    sc.src = 'assistant.js'; sc.async = false;
+    b.appendChild(sc);
+  }
+})();
+
 /* ============ texts: key: [arabic, english] ============ */
 var TX = {
 ocr_h:['اقرأ روشتة بصورة','Read a prescription photo'], ocr_sub:['صوّر الروشتة، ونحاول نقرا أسماء الأدوية ونطلع كل دوا في البحث.','Photograph the prescription and we will try to read the medicine names and open each one in search.'],
@@ -44,7 +63,7 @@ nav_orders:['طلباتي','My orders'], nav_ph:['شاشة الصيدلي','Phar
 lang:['English','العربية'],
 h1:['الدوا ناقص؟ نلاقيهولك.','Medicine missing? We find it.'],
 sub:['اكتب اسم الدواء أو مادته الفعالة. تشوف مين عنده، ولو ناقص تشوف بدايله.','Type a medicine or its active ingredient. See who has it, or what shares the same ingredient.'],
-ph_search:['اكتب اسم الدواء… زي باراسيتامول أو أوجمنتين','Type a medicine… e.g. paracetamol or Augmentin'], city_all:['كل المدن','All cities'], popular:['جرّب:','Try:'],
+ph_search:['اكتب اسم الدواء…','Type a medicine…'], city_all:['كل المدن','All cities'],
 no_match:['مالقيناش دواء بالاسم ده في بيانات العرض. جرّب اسم تاني أو المادة الفعالة.','Nothing with that name in the demo data. Try another name or the active ingredient.'],
 how_h:['إزاي بنشتغل','How it works'],
 how1t:['تبحث','You search'], how1d:['بالعربي أو الإنجليزي. حتى لو كتبت الاسم غلط شوية.','Arabic or English. Small typos are fine.'],
@@ -1308,8 +1327,7 @@ PAGES.home = {
       if (!res.length){ sug.innerHTML = '<div class="nomatch"></div>'; sug.firstChild.textContent = t('no_match'); }
       else sug.innerHTML = res.map(function(m){ return '<button type="button" class="sg" data-id="'+esc(m.id)+'"><b>'+nm(m)+'</b><span>'+ingName(m)+' · '+fs(m)+'</span></button>'; }).join('');
     }
-    var pop = MEDS.slice(0, 5).map(function(m){ return m.id; });
-    el('chips').innerHTML = pop.length ? '<span>'+t('popular')+'</span>' + pop.map(function(id){ return '<button type="button" class="chip" data-id="'+esc(id)+'">'+nm(medById(id))+'</button>'; }).join('') : '';
+    var chipBox = el('chips'); if (chipBox) chipBox.innerHTML = '';   /* no suggestion chips under the search box */
     el('story').style.display = curMed ? 'none' : '';
     PAGES.home.result();
     paintCart();

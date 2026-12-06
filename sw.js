@@ -1,7 +1,7 @@
 /* ترياق - service worker حقيقي (مش نسخة من المانيفست)
    بيحفظ قشرة الموقع علشان الصفحات تفتح من غير نت،
    وبيجيب بيانات سوبابيز من الشبكة على طول. */
-var CACHE = 'teryaq-v16';
+var CACHE = 'teryaq-v17';
 var SHELL = [
   'finder.html', 'map.html', 'orders.html', 'login.html', 'reset.html', 'receipt.html',
   'pharmacist.html', 'admin.html', 'health.html', 'shortages.html', 'about.html', 'contact.html',

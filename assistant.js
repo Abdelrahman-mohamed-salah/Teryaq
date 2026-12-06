@@ -1,5 +1,6 @@
 /* Teryaq assistant (مساعد ترياق).
-   Plain JavaScript, loaded after app.js on finder.html.
+   Plain JavaScript. Loaded by app.js on every page (and directly on reset.html).
+   The customer sees one round floating button; tapping it opens the chat panel.
    How it works:
    1. The text is read by fixed rules on the phone (symptom words, medicine names, danger words).
    2. Only if the rules cannot read it, and the customer is signed in, the text goes to the
@@ -11,17 +12,20 @@
    No API key lives in this file. */
 (function(){
 'use strict';
+if (window.TeryaqAI) return;
+
+/* esc() comes from app.js. This fallback keeps the button working on pages that do not load app.js. */
+var esc = (typeof window.esc === 'function') ? window.esc : function(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
 
 var DOCTOR = ['⚕️ ده معلومات عامة مش تشخيص ومش علاج. لازم ترجع لدكتور قبل ما تاخد أي دوا، والدكتور هو اللي يحدد الدوا والجرعة.',
               '⚕️ This is general information, not a diagnosis or treatment. Always see a doctor before taking any medicine. The doctor decides the medicine and the dose.'];
 var TXT = {
   title:['اسأل مساعد ترياق','Ask the Teryaq assistant'],
-  sub:['اكتب بالعامية اللي عندك: "عندي صداع" أو "عايز دوا للحساسية" أو اسم الدوا، ونقولك المتوفر وأقرب صيدلية وسعره.','Type what you need, for example "headache" or a medicine name, and we show what is in stock, the nearest pharmacy and the price.'],
-  ph:['اكتب هنا…','Type here…'], go:['اسأل','Ask'], wait:['بنشوف…','Checking…'],
+  sub:['اكتب بالعامية اللي عندك، ونقولك المتوفر وأقرب صيدلية وسعره.','Type what you need in your own words and we show what is in stock, the nearest pharmacy and the price.'],
+  ph:['اكتب بالعامية…','Type in your own words…'], go:['اسأل','Ask'], wait:['بنشوف…','Checking…'],
   priv:['لو الكلام مش واضح، النص بس (من غير اسمك) بيتبعت لخدمة ذكاء اصطناعي علشان تفهمه.','If the text is unclear, only the text (not your name) is sent to an AI service to read it.'],
   you:['إنت','You'], bot:['ترياق','Teryaq'],
-  chips:[['عندي صداع','I have a headache'],['عايز دوا للحساسية','Something for allergy'],['عندي حموضة','Heartburn'],['عندي إسهال','Diarrhea'],['وجع في ضهري','Back pain'],['بانادول','Panadol']],
-  unknown:['مفهمتش قصدك. اكتب اسم الدوا، أو العرض زي: صداع، سخونية، حساسية، حموضة، إسهال، وجع عضلات.','I did not understand. Type a medicine name or a symptom such as headache, fever, allergy, heartburn, diarrhea or muscle pain.'],
+  unknown:['مفهمتش قصدك. اكتب اسم الدوا أو العرض اللي عندك بالعامية.','I did not understand. Type a medicine name, or the problem you have in your own words.'],
   emerg:['الأعراض دي ممكن تكون طارئة. اتصل بالإسعاف على 123 أو روح أقرب طوارئ دلوقتي، ومتستناش.','These symptoms can be an emergency. Call an ambulance on 123 or go to the nearest emergency room now.'],
   preg:['في الحمل والرضاعة مش بنقترح أي دوا. الدكتور هو اللي يحدد الآمن ليكي.','During pregnancy or breastfeeding we do not suggest any medicine. Your doctor decides what is safe.'],
   abx:['المضاد الحيوي بيحدده الدكتور بعد الكشف، ومش بنقترحه من الأعراض. لو معاك روشتة، اكتب اسم الدوا ونقولك المتوفر.','An antibiotic is chosen by a doctor after an exam, so we do not suggest one from symptoms. If you have a prescription, type the medicine name and we show what is in stock.'],
@@ -37,7 +41,11 @@ var TXT = {
   diffq:['فيه كمان تركيز أو شكل تاني من نفس المادة. اسأل الصيدلي قبل ما تغيّر.','The same ingredient also exists in another strength or form. Ask a pharmacist before switching.'],
   rxn:['غالبًا بتتصرف بروشتة.','Usually needs a prescription.'],
   loc:['حدد موقعي علشان نعرض الأقرب','Use my location to show the nearest'],
-  oneshot:['استنى ثواني قبل السؤال الجاي.','Wait a few seconds before the next question.']
+  oneshot:['استنى ثواني قبل السؤال الجاي.','Wait a few seconds before the next question.'],
+  close:['إغلاق','Close'],
+  hello:['أهلًا بيك. اكتب اللي عندك بالعامية، وأنا أقولك الدوا المتوفر وأقرب صيدلية وسعره.','Welcome. Write what you need in your own words and I will show what is in stock, the nearest pharmacy and the price.'],
+  nodata:['المساعد بيشتغل مع بيانات الأدوية على صفحة البحث. افتح صفحة البحث واسأل من هناك.','The assistant works with the medicine data on the search page. Open the search page and ask from there.'],
+  gosearch:['افتح صفحة البحث','Open the search page']
 };
 var LANGI = function(){ return (typeof LANG !== 'undefined' && LANG === 'en') ? 1 : 0; };
 function T(k, v){ var a = TXT[k], s = a ? a[LANGI()] : k; if (v) for (var x in v) s = s.split('{' + x + '}').join(v[x]); return s; }
@@ -221,7 +229,12 @@ function bubble(who, html, cls){
 function ask(raw){
   raw = String(raw || '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, 160);
   if (!raw || busy) return;
-  if (Date.now() - lastAt < 1200){ toast(T('oneshot')); return; }
+  if (!hasData()){
+    bubble(T('you'), esc(raw), 'me');
+    bubble(T('bot'), finish(say(T('nodata')) + '<p><a class="btn small" href="finder.html">' + T('gosearch') + '</a></p>'), 'bot');
+    return;
+  }
+  if (Date.now() - lastAt < 1200){ if (typeof toast === 'function') toast(T('oneshot')); return; }
   lastAt = Date.now(); lastQ = raw; busy = true;
   bubble(T('you'), esc(raw), 'me');
   var wait = bubble(T('bot'), '<span class="muted">' + T('wait') + '</span>', 'bot');
@@ -229,39 +242,83 @@ function ask(raw){
   try { res = localRead(text); } catch(e){ res = null; }
   var go = res ? Promise.resolve(res) : aiRead(raw, text);
   go.then(function(r){
-    var html = r ? r.html : say(T('unknown')) + '<div class="ai-chips">' + chipsHtml() + '</div>';
+    var html = r ? r.html : say(T('unknown'));
     if (wait) wait.querySelector('.ai-tx').innerHTML = finish(html);
   }).catch(function(){
     if (wait) wait.querySelector('.ai-tx').innerHTML = finish(say(T('unknown')));
   }).then(function(){ busy = false; });
 }
-function chipsHtml(){ return TXT.chips.map(function(c){ return '<button type="button" class="chip" data-ai-q="' + esc(c[LANGI()]) + '">' + esc(c[LANGI()]) + '</button>'; }).join(''); }
-
+/* ---- the round button and the panel: built here, so every page gets the same one ---- */
+var ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.3 9 9 0 0 1-3.6-.7L4 20.5l1.4-4.2a8 8 0 0 1-1.9-4.8A8.4 8.4 0 0 1 12 3.2a8.4 8.4 0 0 1 9 8.3z"/><path d="M12 8.2v6.4M8.8 11.4h6.4"/></svg>';
+var OPENED = false;
+function hasData(){ return (typeof MEDS !== 'undefined') && !!MEDS && MEDS.length > 0 && typeof search === 'function'; }
+function openPanel(){
+  if (!el('aiWrap')) return;
+  OPENED = true;
+  el('aiWrap').classList.add('on');
+  if (el('aiFab')) el('aiFab').setAttribute('aria-expanded', 'true');
+  document.documentElement.classList.add('ai-open');
+  var log = el('aiLog'); if (log) log.scrollTop = log.scrollHeight;
+  setTimeout(function(){ if (el('aiIn') && !('ontouchstart' in window)) el('aiIn').focus(); }, 180);
+}
+function closePanel(){
+  OPENED = false;
+  if (el('aiWrap')) el('aiWrap').classList.remove('on');
+  if (el('aiFab')) el('aiFab').setAttribute('aria-expanded', 'false');
+  document.documentElement.classList.remove('ai-open');
+}
 function build(){
-  var box = el('aiBox'); if (!box || box.getAttribute('data-ready')) return;
-  box.setAttribute('data-ready', '1');
-  box.innerHTML = '<h3>' + T('title') + '</h3><p class="muted small">' + T('sub') + '</p><div id="aiLog" aria-live="polite"></div>' +
-    '<div class="ai-chips" id="aiChips">' + chipsHtml() + '</div>' +
-    '<form id="aiForm" autocomplete="off"><input id="aiIn" maxlength="160" placeholder="' + esc(T('ph')) + '" aria-label="' + esc(T('title')) + '"><button class="btn" type="submit">' + T('go') + '</button></form>' +
-    '<p class="muted small">' + T('priv') + '</p>';
+  if (el('aiFab')) return;
+  var wrap = document.createElement('div');
+  wrap.id = 'aiWrap';
+  wrap.innerHTML =
+    '<div id="aiScrim"></div>' +
+    '<section id="aiPanel" role="dialog" aria-modal="true" aria-label="' + esc(T('title')) + '">' +
+      '<div class="ai-hd"><div class="ai-hdt"><b>' + T('title') + '</b><span>' + T('sub') + '</span></div>' +
+      '<button type="button" class="ai-x" id="aiClose" aria-label="' + esc(T('close')) + '">\u2715</button></div>' +
+      '<div id="aiLog" aria-live="polite"></div>' +
+      '<form id="aiForm" autocomplete="off"><input id="aiIn" maxlength="160" placeholder="' + esc(T('ph')) + '" aria-label="' + esc(T('title')) + '"><button class="btn" type="submit">' + T('go') + '</button></form>' +
+      '<p class="ai-priv">' + T('priv') + '</p>' +
+    '</section>';
+  document.body.appendChild(wrap);
+  bubble(T('bot'), finish(say(T('hello'))), 'bot');   /* first line, so the panel is never blank */
+
+  var fab = document.createElement('button');
+  fab.type = 'button'; fab.id = 'aiFab';
+  fab.setAttribute('aria-label', T('title'));
+  fab.setAttribute('aria-expanded', 'false');
+  fab.innerHTML = ICON;
+  document.body.appendChild(fab);
+
+  fab.addEventListener('click', function(){ if (OPENED) closePanel(); else openPanel(); });
+  el('aiClose').addEventListener('click', closePanel);
+  el('aiScrim').addEventListener('click', closePanel);
+  document.addEventListener('keydown', function(e){ if ((e.key === 'Escape' || e.keyCode === 27) && OPENED) closePanel(); });
+
   el('aiForm').addEventListener('submit', function(e){ e.preventDefault(); var v = el('aiIn').value; el('aiIn').value = ''; ask(v); });
-  box.addEventListener('click', function(e){
-    var b = e.target.closest ? e.target.closest('[data-ai-q]') : null;
-    if (b){ ask(b.getAttribute('data-ai-q')); return; }
-    b = e.target.closest ? e.target.closest('[data-ai-loc]') : null;
+
+  el('aiPanel').addEventListener('click', function(e){
+    if (!e.target.closest) return;
+    var b = e.target.closest('[data-ai-loc]');
     if (b){
-      if (!navigator.geolocation){ toast(t('loc_deny')); return; }
+      if (!navigator.geolocation){ if (typeof toast === 'function') toast(t('loc_deny')); return; }
       navigator.geolocation.getCurrentPosition(function(pos){
         USERLOC = {lat:Math.round(pos.coords.latitude * 1000) / 1000, lng:Math.round(pos.coords.longitude * 1000) / 1000};
         jset('ty_loc', USERLOC); lastAt = 0; if (lastQ) ask(lastQ);
-      }, function(){ toast(t('loc_deny')); }, {timeout:10000, maximumAge:600000});
+      }, function(){ if (typeof toast === 'function') toast(t('loc_deny')); }, {timeout:10000, maximumAge:600000});
+      return;
+    }
+    b = e.target.closest('.ai-ma [data-id]');
+    if (b){
+      if (document.body.getAttribute('data-page') === 'home') closePanel();   /* app.js opens the medicine page itself */
+      else location.href = 'finder.html?m=' + encodeURIComponent(b.getAttribute('data-id'));
     }
   });
 }
 function start(){
-  if (!el('aiBox')) return;
-  /* wait until app.js has loaded the medicines and pharmacies */
-  var n = 0, iv = setInterval(function(){ n++; if ((typeof MEDS !== 'undefined' && MEDS.length) || n > 100){ clearInterval(iv); build(); } }, 100);
+  if (!document.body) return;
+  build();
+  if (/^#ai\b/.test(location.hash)) openPanel();
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 window.TeryaqAI = {read: function(s){ var r = localRead(norm(s)); return r ? finish(r.html) : null; }, doctorLine: function(){ return DOCTOR[LANGI()]; }};
