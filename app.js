@@ -19,6 +19,21 @@
   }
 })();
 
+/* v18: pharmacy ratings. One small style block so no page needs extra CSS for the stars. */
+(function(){
+  if (document.getElementById('rateCss')) return;
+  var st = document.createElement('style');
+  st.id = 'rateCss';
+  st.textContent = '.rbadge{display:inline-block;background:#fff6e0;color:#a15c00;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:700;white-space:nowrap;vertical-align:middle;margin-inline-start:6px}' +
+    '.rbox{margin-top:10px;padding:10px 12px;border:1.5px dashed var(--line);border-radius:16px}' +
+    '.rstars{display:inline-flex;gap:2px;align-items:center;direction:ltr}' +
+    '.rstar{background:none;border:0;padding:0 3px;font-size:26px;line-height:1;cursor:pointer;color:#c9d6dd}' +
+    '.rstar.on{color:#e8a317}' +
+    '.rbox textarea{width:100%;box-sizing:border-box;min-height:46px;margin-top:8px;font-size:15px}' +
+    '.rbox .acts{margin-top:8px}';
+  (document.head || document.documentElement).appendChild(st);
+})();
+
 /* ============ texts: key: [arabic, english] ============ */
 var TX = {
 ocr_h:['اقرأ روشتة بصورة','Read a prescription photo'], ocr_sub:['صوّر الروشتة، ونحاول نقرا أسماء الأدوية ونطلع كل دوا في البحث.','Photograph the prescription and we will try to read the medicine names and open each one in search.'],
@@ -250,6 +265,31 @@ nt_push_on:['الإشعارات على الموبايل اتفعّلت.','Phone 
 nt_push_off:['هنبلغك هنا في الموقع. لو عايز إشعار على الموبايل، اسمح بالإشعارات من المتصفح.','We will tell you here on the site. For a phone notification, allow notifications in the browser.'],
 nt_push_ios:['على الآيفون: ضيف الموقع للشاشة الرئيسية الأول، وبعدها الإشعارات هتشتغل.','On iPhone: add the site to your home screen first, then notifications work.']
 });
+Object.assign(TX, {
+rt_q:['قيّم الصيدلية','Rate the pharmacy'],
+rt_ph:['تعليق (اختياري)','Comment (optional)'],
+rt_send:['ابعت التقييم','Send rating'],
+rt_done:['تقييمك','Your rating'],
+rt_ok:['شكرًا لتقييمك','Thanks for your rating'],
+rt_need:['اختار النجوم الأول.','Pick the stars first.'],
+rt_fail:['مقدرناش نبعت التقييم، جرّب تاني.','Could not send the rating, try again.'],
+rt_sql:['لازم تشغّل ملف teryaq_v18.sql في Supabase الأول.','Run teryaq_v18.sql in Supabase first.'],
+rt_login:['سجّل دخول تاني وافتح طلباتك.','Sign in again and open your orders.'],
+rt_star:['{n} نجوم','{n} stars'],
+rt_avg:['متوسط تقييم العملاء','Average customer rating'],
+fc_h:['توقع النواقص','Shortage forecast'],
+fc_note:['آخر ٣٠ يوم: أدوية ناس مستنياها ("بلغني لما يرجع")، وبحث مالقاش نتيجة. الأعلى فوق.','Last 30 days: medicines people are waiting for ("notify me"), and searches that found nothing. Highest first.'],
+fc_med:['الدواء','Medicine'],
+fc_wait:['مستنيين','Waiting'],
+fc_miss:['بحث من غير نتيجة','Searches, no result'],
+fc_stock:['متوفر في','In stock at'],
+fc_last:['آخر مرة','Last time'],
+fc_out:['ناقص','Out'],
+fc_nocat:['مش في الكتالوج','Not in the catalogue'],
+fc_none:['مفيش بيانات كفاية لسه. أول ما الناس تدوس "بلغني لما يرجع" أو تبحث عن دوا مش عندنا، التوقع هيظهر هنا.','Not enough data yet. Once people tap "notify me" or search for something we do not have, the forecast shows here.'],
+fc_sql:['لازم تشغّل ملف teryaq_v18.sql في Supabase الأول.','Run teryaq_v18.sql in Supabase first.'],
+fc_fail:['مقدرناش نجيب التوقع دلوقتي.','Could not load the forecast right now.']
+});
 function t(k, v){
   var a = TX[k]; var s = a ? a[LANG === 'ar' ? 0 : 1] : k;
   if (v) for (var x in v) s = s.split('{'+x+'}').join(v[x]);
@@ -479,7 +519,7 @@ function search(query){
 
 /* ============ accounts (browser-only: not real security) ============ */
 /* ============ Supabase connection (shared database + accounts) ============ */
-var DBC = {meds:[], phs:[], stock:{}, orders:[], msgs:[], accts:[]};
+var DBC = {meds:[], phs:[], stock:{}, orders:[], msgs:[], accts:[], ratings:{}, reviews:{}, forecast:null, fcErr:''};
 function sbJson(url, method, headers, body){
   return fetch(url, {method:method, headers:headers, body: body === undefined ? undefined : JSON.stringify(body)}).then(function(r){
     return r.text().then(function(tx){
@@ -560,12 +600,15 @@ function loadPublic(){
       });
     }),
     restAll('meds', 'select=id,name,ingredient,strength,form_label,price&order=created_at'),
-    restAll('stock', 'select=pharmacy_id,med_id,qty,price,updated_at')
+    restAll('stock', 'select=pharmacy_id,med_id,qty,price,updated_at'),
+    restAll('pharmacy_ratings', 'select=pharmacy_id,avg_stars,ratings_count').catch(function(){ return []; })
   ]).then(function(r){
     DBC.phs = (r[0] || []).map(phObj);
     DBC.meds = r[1].map(medObj);
     DBC.stock = {};
     r[2].forEach(function(x){ DBC.stock[x.pharmacy_id] = DBC.stock[x.pharmacy_id] || {}; DBC.stock[x.pharmacy_id][x.med_id] = {q:x.qty, p:(x.price === null ? null : +x.price), t:Date.parse(x.updated_at)}; });
+    DBC.ratings = {};
+    (r[3] || []).forEach(function(x){ DBC.ratings[x.pharmacy_id] = {a:+x.avg_stars, n:+x.ratings_count}; });
   });
 }
 function rowToOrder(r){
@@ -575,9 +618,11 @@ function rowToOrder(r){
 }
 function loadPrivate(){
   var u = user(), jobs = [restAll('orders', 'select=*&order=created_at.desc').then(function(rows){ DBC.orders = rows.map(rowToOrder); })];
+  if (u && u.role === 'patient') jobs.push(restAll('reviews', 'select=order_id,stars,comment').then(function(rows){ DBC.reviews = {}; (rows || []).forEach(function(x){ DBC.reviews[x.order_id] = {stars:x.stars, comment:x.comment}; }); }).catch(function(){ DBC.reviews = {}; }));
   if (u && (u.role === 'patient' || u.role === 'pharmacist')) jobs.push(restAll('order_msgs', 'select=order_id,side,body,created_at&order=created_at').then(function(rows){ DBC.chat = {}; rows.forEach(function(m){ (DBC.chat[m.order_id] = DBC.chat[m.order_id] || []).push(m); }); }).catch(function(){ DBC.chat = {}; }));
   if (u && u.role === 'admin'){
     jobs.push(restAll('messages', 'select=*&order=created_at.desc').then(function(rows){ DBC.msgs = rows; }));
+    jobs.push(loadForecast());
     jobs.push(restAll('profiles', 'select=id,username,pharmacy_id&role=eq.pharmacist').then(function(rows){ DBC.accts = rows; }));
   }
   return Promise.all(jobs);
@@ -931,6 +976,106 @@ function timeline(o){
   }
   return h + '</div></div>';
 }
+/* ============ ratings (v18): stars after delivery, average per pharmacy ============ */
+function loadRatings(){
+  return restAll('pharmacy_ratings', 'select=pharmacy_id,avg_stars,ratings_count').then(function(rows){
+    DBC.ratings = {};
+    (rows || []).forEach(function(x){ DBC.ratings[x.pharmacy_id] = {a:+x.avg_stars, n:+x.ratings_count}; });
+  }).catch(function(){ if (!DBC.ratings) DBC.ratings = {}; });
+}
+function ratingOf(pid){ return (DBC.ratings && DBC.ratings[pid]) || null; }
+function starsTxt(n){
+  var s = '', i;
+  for (i = 1; i <= 5; i++) s += (i <= n ? '★' : '☆');
+  return '<span class="rbadge">' + s + '</span>';
+}
+/* المتوسط جنب اسم الصيدلية في البحث والخرايط */
+function ratingBadge(pid){
+  var r = ratingOf(pid);
+  if (!r || !r.n) return '';
+  return '<span class="rbadge" title="' + t('rt_avg') + '">★ ' + num(r.a.toFixed(1)) + ' (' + num(r.n) + ')</span>';
+}
+/* تقييم الطلب: بيظهر للعميل بس، وبعد التسليم بس، ومرة واحدة لكل طلب */
+function ratingBlock(o, role){
+  if (role !== 'patient' || o.status !== STEPS - 1) return '';
+  var mine = (DBC.reviews || {})[o.id];
+  if (mine) return '<div class="rbox"><p class="muted small">' + t('rt_done') + '</p>' + starsTxt(mine.stars) + (mine.comment ? '<p class="small">' + esc(mine.comment) + '</p>' : '') + '</div>';
+  var b = '';
+  for (var i = 1; i <= 5; i++) b += '<button type="button" class="rstar" data-star="' + i + '" data-rid="' + esc(o.id) + '" aria-label="' + t('rt_star', {n: num(i)}) + '">★</button>';
+  return '<div class="rbox"><p class="small"><b>' + t('rt_q') + '</b></p><div class="rstars" data-rstars="' + esc(o.id) + '">' + b + '</div>' +
+    '<textarea data-rcomment="' + esc(o.id) + '" maxlength="200" placeholder="' + t('rt_ph') + '"></textarea>' +
+    '<div class="acts"><button type="button" class="btn small" data-rsend="' + esc(o.id) + '" disabled>' + t('rt_send') + '</button></div>' +
+    '<p class="err" data-rerr="' + esc(o.id) + '"></p></div>';
+}
+function pickStar(id, n){
+  var box = document.querySelector('[data-rstars="' + id + '"]'); if (!box) return;
+  box.setAttribute('data-pick', String(n));
+  Array.prototype.forEach.call(box.querySelectorAll('[data-star]'), function(b){ b.className = 'rstar' + (+b.getAttribute('data-star') <= n ? ' on' : ''); });
+  var btn = document.querySelector('[data-rsend="' + id + '"]'); if (btn) btn.disabled = false;
+}
+function sendRating(id){
+  var o = findOrder(id), s = sess();
+  var box = document.querySelector('[data-rstars="' + id + '"]'), err = document.querySelector('[data-rerr="' + id + '"]');
+  var ta = document.querySelector('[data-rcomment="' + id + '"]'), btn = document.querySelector('[data-rsend="' + id + '"]');
+  var n = box ? (parseInt(box.getAttribute('data-pick'), 10) || 0) : 0;
+  if (!o || !s){ if (err) err.textContent = t('rt_login'); return; }
+  if (!n){ if (err) err.textContent = t('rt_need'); return; }
+  if (btn) btn.disabled = true;
+  var cm = cleanStr(ta ? ta.value : '', 200);
+  rest('reviews', '', {method:'POST', prefer:'return=minimal', body:{order_id:id, pharmacy_id:o.ph, customer:s.uid, stars:n, comment:(cm || null)}}).then(function(){
+    DBC.reviews[id] = {stars:n, comment:cm};
+    return loadRatings();
+  }).then(function(){
+    toast(t('rt_ok')); ordersRerender();
+  }).catch(function(e){
+    if (btn) btn.disabled = false;
+    var m = String((e && e.message) || '') + ' ' + String((e && e.code) || '');
+    if (err) err.textContent = /does not exist|schema cache|relation|PGRST|42P01|42501/i.test(m) ? t('rt_sql') : t('rt_fail');
+  });
+}
+
+/* ============ shortage forecast (v18): waiting alerts + searches that found nothing ============ */
+function loadForecast(){
+  DBC.forecast = null; DBC.fcErr = '';
+  return rpc('shortage_forecast', {}).then(function(rows){
+    DBC.forecast = (rows || []).map(function(r){
+      return {kind:r.kind, med:r.med_id, label:r.label, waiting:(+r.waiting || 0), misses:(+r.misses || 0), last:(r.last_at ? Date.parse(r.last_at) : 0)};
+    });
+  }).catch(function(e){
+    DBC.forecast = [];
+    var m = String((e && e.message) || '');
+    DBC.fcErr = /does not exist|schema cache|PGRST|42883|42P01/i.test(m) ? t('fc_sql') : t('fc_fail');
+  });
+}
+/* بحث مالقاش حاجة: بيتسجل مرة واحدة بعد ما العميل يوقف كتابة، علشان التوقع */
+var MISSQ = {tm:0, last:''};
+function logMiss(q){
+  q = String(q || '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, 80);
+  if (q.length < 3) return;
+  var k = norm(q);
+  if (!k || k === MISSQ.last) return;
+  MISSQ.last = k;
+  var c = el('city') ? el('city').value : '';
+  rest('search_misses', '', {method:'POST', prefer:'return=minimal', body:{q:q, city:(c || null)}}).catch(function(){});
+}
+function missLater(q){
+  clearTimeout(MISSQ.tm);
+  MISSQ.tm = setTimeout(function(){ logMiss(q); }, 1500);
+}
+function fcDate(ts){ return ts ? new Date(ts).toLocaleDateString(LANG === 'ar' ? 'ar-EG' : 'en-GB') : '-'; }
+function fcHtml(){
+  if (DBC.fcErr) return '<p class="err">'+esc(DBC.fcErr)+'</p>';
+  var fc = DBC.forecast || [];
+  if (!fc.length) return '<p class="muted">'+t('fc_none')+'</p>';
+  return '<table class="tbl"><thead><tr><th>'+t('fc_med')+'</th><th>'+t('fc_wait')+'</th><th>'+t('fc_miss')+'</th><th>'+t('fc_stock')+'</th><th>'+t('fc_last')+'</th></tr></thead><tbody>'+
+    fc.map(function(x){
+      var title = x.kind === 'waiting' ? (x.label || x.med) : x.label, stock;
+      if (x.kind === 'waiting'){ var n = availCount(x.med); stock = n ? '<span class="pill in">'+num(n)+'</span>' : '<span class="pill out">'+t('fc_out')+'</span>'; }
+      else stock = '<span class="muted small">'+t('fc_nocat')+'</span>';
+      return '<tr><td data-l="'+t('fc_med')+'"><b>'+esc(title)+'</b></td><td data-l="'+t('fc_wait')+'">'+(x.waiting ? num(x.waiting) : '-')+'</td><td data-l="'+t('fc_miss')+'">'+(x.misses ? num(x.misses) : '-')+'</td><td data-l="'+t('fc_stock')+'">'+stock+'</td><td data-l="'+t('fc_last')+'" class="muted small">'+fcDate(x.last)+'</td></tr>';
+    }).join('')+'</tbody></table>';
+}
+
 function orderCard(o, withAdvance){
   var m = ordMed(o), p = ordPh(o), role = (user() || {}).role, blocked = o.rxs === 'pending' || o.rxs === 'rejected', unpaid = o.pay === 'transfer' && !o.paid;
   var lines = ordLines(o), dead = o.status === 5;
@@ -942,7 +1087,7 @@ function orderCard(o, withAdvance){
     '<p class="muted small"><b>'+t(orderPickup(o) ? 'fulfil_pick' : 'fulfil_dlv')+'</b>'+(orderPickup(o) ? '' : ': '+esc(o.addr || ''))+'</p>'+
     (o.eta && o.status < STEPS - 1 ? '<p class="muted small">'+t('or_eta', {n:num(o.eta)})+'</p>' : '')+
 
-    '<p class="muted small">'+t('or_pay')+': '+t('pay_' + (o.pay || 'cod'))+(o.pay === 'transfer' ? ' ('+t('via_' + o.via)+(o.ref ? ', '+t('pay_ref_l')+': <b dir="ltr">'+esc(o.ref)+'</b>' : '')+') · <b>'+t(o.paid ? 'pay_ok' : 'pay_wait')+'</b>' : '')+(unpaid && role === 'pharmacist' ? ' <button type="button" class="btn small" data-paid="'+esc(o.id)+'">'+t('pay_confirm')+'</button>' : '')+'</p>'+rxBlock(o, role)+
+    '<p class="muted small">'+t('or_pay')+': '+t('pay_' + (o.pay || 'cod'))+(o.pay === 'transfer' ? ' ('+t('via_' + o.via)+(o.ref ? ', '+t('pay_ref_l')+': <b dir="ltr">'+esc(o.ref)+'</b>' : '')+') · <b>'+t(o.paid ? 'pay_ok' : 'pay_wait')+'</b>' : '')+(unpaid && role === 'pharmacist' ? ' <button type="button" class="btn small" data-paid="'+esc(o.id)+'">'+t('pay_confirm')+'</button>' : '')+'</p>'+rxBlock(o, role)+ratingBlock(o, role)+
     '<div class="ord-foot"><span>'+t('od_total')+': <b>'+num(orderTotal(o))+' '+t('egp')+'</b></span><span class="acts">';
   if (withAdvance){
     h += dead ? '<span class="pill out">'+t('os5')+'</span>' : blocked ? '<span class="muted small">'+t(o.rxs === 'pending' ? 'rx_review_first' : 'rx_rej_stop')+'</span>' : unpaid ? '<span class="muted small">'+t('pay_confirm_first')+'</span>' : o.status < STEPS - 1 ? '<button type="button" class="btn small" data-adv="'+esc(o.id)+'">'+t('next_step', {s:t('os'+(o.status+1))})+'</button>' : '<span class="pill in">'+t('done')+'</span>';
@@ -1324,7 +1469,7 @@ PAGES.home = {
     if (!q.trim() || curMed) sug.innerHTML = '';
     else {
       var res = search(q).slice(0, 6);
-      if (!res.length){ sug.innerHTML = '<div class="nomatch"></div>'; sug.firstChild.textContent = t('no_match'); }
+      if (!res.length){ sug.innerHTML = '<div class="nomatch"></div>'; sug.firstChild.textContent = t('no_match'); missLater(q); }
       else sug.innerHTML = res.map(function(m){ return '<button type="button" class="sg" data-id="'+esc(m.id)+'"><b>'+nm(m)+'</b><span>'+ingName(m)+' · '+fs(m)+'</span></button>'; }).join('');
     }
     var chipBox = el('chips'); if (chipBox) chipBox.innerHTML = '';   /* no suggestion chips under the search box */
@@ -1368,7 +1513,7 @@ PAGES.home = {
     var hp = '<div class="card rv in"><h3>'+t('pharm_title')+'</h3>'+lb+nb+fb+'<div class="plist">' + (ph.length ? ph.map(function(p){
       var s = stockOf(p.id, m.id), pr = priceAt(p.id, m.id), fe = dlvFee(p.id);
       var meta = [nm(p,'area'), nm(CITY[p.city] || {en:'',ar:''}), t('dlv_tag') + ' · ' + t('pick_tag'), phHoursTxt(p), (pr !== null ? num(pr)+' '+t('egp') : ''), (fe !== null ? t('dlv_fee_short', {n:num(fe)}) : ''), (phDist(p) !== null ? kmText(phDist(p)) : '')].filter(function(x){ return !!x; }).join(' · ');
-      return '<div class="prow '+s+'"><div><b>'+nm(p)+'</b> '+phTags(p)+phCall(p)+'<div class="muted">'+meta+mapLink(p.map)+(phDist(p) !== null ? ' · '+etaText(phDist(p)) : '')+'</div></div>'+
+      return '<div class="prow '+s+'"><div><b>'+nm(p)+'</b>'+ratingBadge(p.id)+' '+phTags(p)+phCall(p)+'<div class="muted">'+meta+mapLink(p.map)+(phDist(p) !== null ? ' · '+etaText(phDist(p)) : '')+'</div></div>'+
         '<div class="pr-r">'+pill(s)+'<div class="muted small">'+t('upd')+': '+agoText(agoMin(p.id, m.id))+'</div>'+(s !== 'out' && pr !== null ? '<div class="acts"><button type="button" class="btn small" data-order="'+esc(p.id)+'">'+t('order_btn')+'</button><button type="button" class="btn small ghost" data-cart="'+esc(p.id)+'" title="'+t('cart_add')+'" aria-label="'+t('cart_add')+'">+</button></div>' : (s === 'out' ? '<div class="acts"><button type="button" class="btn small ghost" data-notify="'+esc(p.id)+'">'+t('notify_me')+'</button></div>' : ''))+'</div></div>';
     }).join('') : '<p class="muted">'+t(avail ? 'filt_none' : 'sum_bad')+'</p>') + '</div><p class="muted small">'+t('confirm')+'</p></div>';
     var sub = substitutes(m, city);
@@ -1654,6 +1799,10 @@ PAGES.orders = {
       if (b){ advanceOrder(b.getAttribute('data-adv')).then(function(){ PAGES.orders.render(); }); }
       var c = e.target.closest ? e.target.closest('[data-cancel]') : null;
       if (c) cancelOrder(c.getAttribute('data-cancel'));
+      var st = e.target.closest ? e.target.closest('[data-star]') : null;
+      if (st){ pickStar(st.getAttribute('data-rid'), +st.getAttribute('data-star')); return; }
+      var sb = e.target.closest ? e.target.closest('[data-rsend]') : null;
+      if (sb){ sendRating(sb.getAttribute('data-rsend')); return; }
     });
   },
   render: function(){
@@ -1887,6 +2036,7 @@ PAGES.admin = {
       return '<div class="msg"><div><b>'+esc(m.name)+'</b> <span class="muted small">'+esc(m.reach || '')+' · '+fmtDate(Date.parse(m.created_at))+'</span><p>'+esc(m.text)+'</p></div><button type="button" class="btn small ghost" data-del="'+esc(m.id)+'">'+t('ad_del')+'</button></div>';
     }).join('') : '<p class="muted">'+t('ad_none')+'</p>';
     el('adOrds').innerHTML = ords.length ? ords.map(function(x){ return orderCard(x, true); }).join('') : '<p class="muted">'+t('ad_none')+'</p>';
+    if (el('fcBox')) el('fcBox').innerHTML = fcHtml();
   }
 };
 
@@ -1933,7 +2083,7 @@ PAGES.map = {
     withLoc.forEach(function(p){
       var km = phDist(p);
       var extra = [phHoursTxt(p), (p.phone ? '<a href="tel:'+esc(p.phone)+'">'+esc(p.phone)+'</a>' : '')].filter(function(x){ return !!x; }).join(' · ');
-      L.marker([p.lat, p.lng]).addTo(PAGES.map.layer).bindPopup('<b>'+nm(p)+'</b><br>'+nm(p,'area')+(km !== null ? ' · '+kmText(km) : '')+(extra ? '<br>'+extra : '')+
+      L.marker([p.lat, p.lng]).addTo(PAGES.map.layer).bindPopup('<b>'+nm(p)+'</b>'+ratingBadge(p.id)+'<br>'+nm(p,'area')+(km !== null ? ' · '+kmText(km) : '')+(extra ? '<br>'+extra : '')+
         '<br><a href="'+esc(p.map || ('https://www.google.com/maps?q=' + p.lat + ',' + p.lng))+'" target="_blank" rel="noopener">'+t('map_go')+'</a>');
     });
     if (USERLOC){

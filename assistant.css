@@ -75,3 +75,15 @@ html.ai-open,html.ai-open body{overflow:hidden}
   .ai-priv{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
   @keyframes aiSheet{from{opacity:0;transform:translateY(100%)}to{opacity:1;transform:none}}
 }
+
+/* v18: mic button in the assistant form (Arabic voice input) */
+.ai-mic{flex:0 0 auto;width:44px;height:44px;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0;transition:background .15s,color .15s,border-color .15s}
+.ai-mic:hover{border-color:var(--teal);color:var(--teal)}
+.ai-mic.on{background:var(--teal);border-color:var(--teal);color:#fff;animation:aipulse 1.15s infinite}
+@keyframes aipulse{0%,100%{box-shadow:0 0 0 0 rgba(20,160,156,.45)}50%{box-shadow:0 0 0 9px rgba(20,160,156,0)}}
+
+/* v18: chips for "قصدك ...؟" guesses */
+.ai-guess{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 2px}
+
+/* v18: the send-rating button looks disabled until a star is picked */
+.rbox .btn[disabled]{opacity:.45;cursor:default}

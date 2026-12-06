@@ -25,7 +25,7 @@ var TXT = {
   ph:['اكتب بالعامية…','Type in your own words…'], go:['اسأل','Ask'], wait:['بنشوف…','Checking…'],
   priv:['لو الكلام مش واضح، النص بس (من غير اسمك) بيتبعت لخدمة ذكاء اصطناعي علشان تفهمه.','If the text is unclear, only the text (not your name) is sent to an AI service to read it.'],
   you:['إنت','You'], bot:['ترياق','Teryaq'],
-  unknown:['مفهمتش قصدك. اكتب اسم الدوا أو العرض اللي عندك بالعامية.','I did not understand. Type a medicine name, or the problem you have in your own words.'],
+  unknown:['مش فاهم قصدك. جرّب تكتبها بطريقة تانية، أو اكتب اسم الدوا اللي بتدور عليه.','I did not get that. Try writing it another way, or type the name of the medicine you are looking for.'],
   emerg:['الأعراض دي ممكن تكون طارئة. اتصل بالإسعاف على 123 أو روح أقرب طوارئ دلوقتي، ومتستناش.','These symptoms can be an emergency. Call an ambulance on 123 or go to the nearest emergency room now.'],
   preg:['في الحمل والرضاعة مش بنقترح أي دوا. الدكتور هو اللي يحدد الآمن ليكي.','During pregnancy or breastfeeding we do not suggest any medicine. Your doctor decides what is safe.'],
   abx:['المضاد الحيوي بيحدده الدكتور بعد الكشف، ومش بنقترحه من الأعراض. لو معاك روشتة، اكتب اسم الدوا ونقولك المتوفر.','An antibiotic is chosen by a doctor after an exam, so we do not suggest one from symptoms. If you have a prescription, type the medicine name and we show what is in stock.'],
@@ -45,23 +45,49 @@ var TXT = {
   close:['إغلاق','Close'],
   hello:['أهلًا بيك. اكتب اللي عندك بالعامية، وأنا أقولك الدوا المتوفر وأقرب صيدلية وسعره.','Welcome. Write what you need in your own words and I will show what is in stock, the nearest pharmacy and the price.'],
   nodata:['المساعد بيشتغل مع بيانات الأدوية على صفحة البحث. افتح صفحة البحث واسأل من هناك.','The assistant works with the medicine data on the search page. Open the search page and ask from there.'],
-  gosearch:['افتح صفحة البحث','Open the search page']
+  gosearch:['افتح صفحة البحث','Open the search page'],
+  didy:['قصدك {x}؟','Did you mean {x}?'],
+  didyAny:['قصدك أي واحد من دول؟','Did you mean one of these?'],
+  brandEq:['الاسم ده مش عندنا بالظبط، بس دي نفس المادة الفعالة: {x}. المتاح عندنا:','That name is not in our list, but this is the same active ingredient: {x}. Available with us:'],
+  mic:['اتكلم بصوتك','Speak'],
+  mic_on:['بيسمع… اتكلم','Listening… speak'],
+  mic_no:['المتصفح مش سامح بالمايك. اسمحله من إعدادات الموقع.','The browser is blocking the mic. Allow it in the site settings.'],
+  mic_empty:['مسمعناش حاجة، جرّب تاني.','We did not hear anything, try again.'],
+  mic_err:['المايك مش شغال دلوقتي. اكتب بالعامية عادي.','The mic is not working now. Just type in your own words.']
 };
 var LANGI = function(){ return (typeof LANG !== 'undefined' && LANG === 'en') ? 1 : 0; };
 function T(k, v){ var a = TXT[k], s = a ? a[LANGI()] : k; if (v) for (var x in v) s = s.split('{' + x + '}').join(v[x]); return s; }
 
 /* ---- fixed knowledge (no dose, no diagnosis) ---- */
+/* v18: أوصاف أكتر بكتير، بلهجة مصرية وفرانكو، مع الكلمات اللي بنقولها في الواقع */
 var CATS = {
   pain:     {label:['الصداع والألم والسخونية','headache, pain and fever'], ing:['paracetamol','ibuprofen'],
-             kw:['صداع','صدع','وجع راس','وجع دماغ','الم راس','سخونيه','سخونه','سخن','حراره','حمي','ارتفاع حراره','وجع سنان','وجع سنه','الم اسنان','انفلونزا','دور برد','وجع جسم','وجع في جسمي','headache','fever','pain','toothache','flu']},
+             kw:['صداع','صدع','صداعه','صدعني','صدعت','راسي بتوجعني','راسي بوجعني','وجع راس','وجع دماغ','الم راس','الم في الراس','دماغي بتوجعني','دماغي بوجعني','وجع في الراس',
+                 'سخونيه','سخونه','سخنيه','سخنه','سخن','سخون','حراره','حرارتي','حراره عاليه','حمي','محموم','جسمي سخن','حراره',
+                 'وجع سنان','وجع سنه','وجع ضرس','ضرسي','ضرسي بوجعني','سناني','الم اسنان','اسناني بتوجعني','سنى بوجعني',
+                 'انفلونزا','دور برد','برد','زكام','جسمي مكسر','مكسر','تكسير','وجع جسم','وجع في جسمي','جسمي بوجعني','وجع في العضم','وجع عضم',
+                 'وجع بطن','مغص','تقلصات','وجع في بطني','بطني بتوجعني','وجع الدوره','الم الدوره','مغص الدوره','وجع ودن','ودني بتوجعني','الم في الاذن','وجع في الاذن',
+                 'headache','fever','pain','toothache','flu','cold','period pain','body ache','ache','soda3','sda3','sodaa','7arara','7arara 3alya','sokhona','sokhoneya','waga3','wga3','waga3 ras','waga3 snan','mogass','dooor bard']},
   muscle:   {label:['وجع العضلات والمفاصل','muscle and joint pain'], ing:['ibuprofen','diclofenac'],
-             kw:['عضلات','عضله','مفاصل','مفصل','ضهر','ظهر','رقبه','كتف','ركبه','التواء','شد عضلي','روماتيزم','خشونه','muscle','joint','back pain','sprain']},
+             kw:['عضلات','عضله','مفاصل','مفصل','ضهر','ضهري','ظهر','ظهري','ضهري بوجعني','رقبه','رقبتي','كتف','كتفي','ركبه','ركبتي','كوع','كواعي','التواء','لوي','شد عضلي','شد في العضل','روماتيزم','خشونه','فقرات','عرق النسا','وجع في ضهري','وجع في ركبتي','وجع في كتفي','وجع في رقبتي','وجع في المفاصل','وجع في العضل',
+                 'muscle','joint','back pain','sprain','waga3 dahry','dahry','rekby','keta fy','3adalat','mafasel']},
   allergy:  {label:['الحساسية والرشح','allergy and runny nose'], ing:['cetirizine','loratadine','fexofenadine'],
-             kw:['حساسيه','حساسية','عطس','عطاس','رشح','انف سايل','هرش','حكه','جيوب','allergy','sneez','itch','runny']},
+             kw:['حساسيه','حساسية','حساسيه في الجو','حساسيه من الغبار','عطس','عطاس','بعطس','برشح','رشح','انف سايل','مناخيري سايله','مناخيري مسدوده','انفي مسدود','هرش','حكه','بتحكني','بتحك','جيوب','جيوبي','جيوبي بوجعني','حساسيه جلديه','حكه في جسمي','هرش في جسمي',
+                 'allergy','sneeze','sneezing','itch','itchy','runny','hay fever','sinus','7asaseya','7asaseyya','3atas','hersh','7akka']},
   heartburn:{label:['الحموضة وحرقان المعدة','heartburn and acid'], ing:['pantoprazole','esomeprazole'],
-             kw:['حموضه','حرقان','حرقه','ارتجاع','معدتي','حرقان معده','heartburn','acid','reflux']},
+             kw:['حموضه','حموضة','حرقان','حرقه','حرقان في المعده','حرقان المعده','حرقه في المعده','ارتجاع','معدتي','معدتي بتوجعني','المعده بتوجعني','حموضه في المعده','طعم حامي في بقي',
+                 'heartburn','acid','reflux','gerd','7ar2an','7ar2an fel ma3da','7amoda']},
   diarrhea: {label:['الإسهال','diarrhea'], ing:['nifuroxazide'],
-             kw:['اسهال','بطني بتجري','دخول الحمام كتير','diarrhea','diarrhoea']}
+             kw:['اسهال','اسهال مائي','بطني بتجري','دخول الحمام كتير','بدخل الحمام كتير','بدخل الحمام','بروح الحمام كتير','بفضل في الحمام','كرشتي بتجري',
+                 'diarrhea','diarrhoea','loose stool','eshal','es-haal','batny betegry']},
+  /* فئات مفيش لها دوا في الكتالوج: بنقول الحقيقة بدل "مفهمتش" */
+  cough:    {label:['الكحة','cough'], ing:[], kw:['كحه','كحة','بكح','بكحه','كحه ناشفه','كحه ببلغم','سعال','كحيت','cough','k7a','ko7a']},
+  nausea:   {label:['الترجيع والغثيان','nausea and vomiting'], ing:[], kw:['ترجيع','بترجع','برجع','استفراغ','قيء','غثيان','حاسس اني هرجع','نفسي ارجع','vomit','nausea','targee3','targi3']},
+  constip:  {label:['الإمساك','constipation'], ing:[], kw:['امساك','مش قادر ادخل الحمام','قعدتي في الحمام صعبه','constipat','emsak']},
+  sleep:    {label:['النوم','sleep'], ing:[], kw:['مش قادر انام','مش بنام','ارق','سهران','سهر','insomnia','can not sleep']},
+  dizzy:    {label:['الدوخة','dizziness'], ing:[], kw:['دوخه','دوخة','دايخ','دايخه','دوار','راسي بيلف','dizzy','daw5a']},
+  skin:     {label:['الجلد','skin'], ing:[], kw:['حبوب','بثور','طفح','اكزيما','فطريات','جرح','حروق','حكه في جلدي','rash','acne','eczema','boils']},
+  eye:      {label:['العين','eye'], ing:[], kw:['عيني','عينى','حرقان في العين','عيني حمرا','عيني بتدمع','عينى بتوجعني','eye','3eny']}
 };
 var DESC = {
   paracetamol:['خافض للحرارة ومسكن للألم','Lowers fever and relieves pain'],
@@ -78,28 +104,89 @@ var RX_ING = {amoxclav:1, amoxicillin:1, atorvastatin:1, bisoprolol:1, metformin
 var SYM_ALLOWED = {};  /* only these may ever be suggested from a symptom */
 Object.keys(CATS).forEach(function(c){ CATS[c].ing.forEach(function(i){ SYM_ALLOWED[i] = 1; }); });
 
-var DANGER = ['الم في الصدر','وجع في الصدر','وجع صدر','الم صدر','ضيق نفس','ضيق تنفس','مش قادر اتنفس','صعوبه في التنفس','اغماء','اغمي عليه','اغمي عليها','فقدان الوعي','نزيف','بيرجع دم','دم في','تشنج','جلطه','سكته','شلل','تورم الوش','تورم الحلق','تورم اللسان','تسمم','ابتلع','بلع علبه','بلع حبوب كتير','سم ','انتحار','chest pain','cannot breathe','fainting','bleeding','seizure','stroke','poison','overdose'];
-var PREG = ['حامل','حمل','رضاعه','برضع','مرضع','pregnan','breastfeed'];
-var KID = ['طفل','طفله','اطفال','رضيع','رضيعه','عيل','ابني','بنتي','ابنتي','بيبي','ولدي','baby','child','kid','toddler'];
-var CHRONIC = ['سكر','السكر','ضغط','كوليسترول','غده','الغده','قلب','diabetes','blood pressure','cholesterol','thyroid'];
-var ABX = ['مضاد حيوي','مضادات حيويه','التهاب حلق','التهاب لوز','عدوي','antibiotic'];
-var STOP = ['عندي','عايز','عاوز','عايزه','محتاج','محتاجه','دوا','دواء','ادويه','علاج','لو','سمحت','من','فضلك','في','فيه','عند','انا','اي','ايه','ممكن','اشتري','ادور','دور','على','علي','ل','لل','للـ','بتاع','بتاعت','ده','دي','هل','ازاي','اخد','اكل','ياريت','لازم','موجود','متوفر','عندكم'];
+var DANGER = ['الم في الصدر','وجع في الصدر','وجع صدر','الم صدر','وجع في قلبي','ضيق نفس','ضيق تنفس','مش قادر اتنفس','مش قادر اخد نفسي','صعوبه في التنفس','اغماء','اغمي عليه','اغمي عليها','فقدان الوعي','نزيف','بيرجع دم','دم في','تشنج','جلطه','سكته','شلل','تورم الوش','تورم الحلق','تورم اللسان','تسمم','ابتلع','بلع علبه','بلع حبوب كتير','سم ','انتحار','chest pain','cannot breathe','fainting','bleeding','seizure','stroke','poison','overdose','waga3 fel sadr','m4 2ader atnafas'];
+var PREG = ['حامل','حمل','حامل في','رضاعه','برضع','مرضع','pregnan','breastfeed','7amel','brod3'];
+var KID = ['طفل','طفله','اطفال','رضيع','رضيعه','عيل','ابني','بنتي','ابنتي','بيبي','ولدي','baby','child','kid','toddler','tefl','3yal'];
+var CHRONIC = ['سكر','السكر','سكري','ضغط','ضغطي','الضغط','كوليسترول','غده','الغده','قلب','قلبي','diabetes','blood pressure','cholesterol','thyroid','sokkar','da8t'];
+var ABX = ['مضاد حيوي','مضادات حيويه','التهاب حلق','التهاب لوز','التهاب في الحلق','التهاب في الاذن','التهاب في العين','التهاب','عدوي','عدوى','صديد','antibiotic','infection','eltehab'];
+var PAINANY = ['وجع','الم','بتوجعني','بيوجعني','بوجعني','وجعني','بتوجع','waga3','wga3','pain','ache'];
+var STOP = ['عندي','عايز','عاوز','عايزه','محتاج','محتاجه','دوا','دواء','ادويه','علاج','لو','سمحت','من','فضلك','في','فيه','عند','انا','اي','ايه','ممكن','اشتري','ادور','دور','على','علي','ل','لل','للـ','بتاع','بتاعت','ده','دي','هل','ازاي','اخد','اكل','ياريت','لازم','موجود','متوفر','عندكم','حاسس','حاسه','بقيت','بقالي','فجاءه','النهارده','امبارح','الصبح','بالليل','كتير','شويه','اوي','جدا','جدا'];
 
-/* ---- text helpers ---- */
+/* ---- text helpers (v18: لهجة مصرية أوسع، فرانكو، وأخطاء كتابة) ---- */
+/* توحيد الحروف + تحويل أرقام الفرانكو (3=ع 7=ح 2=ا 5=خ 6=ط 9=ص 8=ق 4=ث 0=و) */
+function fnorm(s){
+  var t = norm(String(s == null ? '' : s));
+  return t.split(' ').map(function(w){
+    if (/^[a-z0-9]+$/.test(w) && /\d/.test(w) && /[a-z]/.test(w)){
+      return w.replace(/3/g,'ع').replace(/7/g,'ح').replace(/2/g,'ا').replace(/5/g,'خ').replace(/6/g,'ط').replace(/9/g,'ص').replace(/8/g,'ق').replace(/4/g,'ث').replace(/0/g,'و');
+    }
+    return w;
+  }).join(' ');
+}
+function tokMatch(tok, kw){
+  if (!tok || !kw) return false;
+  if (tok === kw) return true;
+  if (tok.indexOf(kw) === 0) return true;
+  if (kw.length >= 4 && tok.indexOf(kw) > -1) return true;
+  var t = tok, s;
+  for (var i = 0; i < 3; i++){
+    s = t.replace(/^(وال|بال|كال|فال|لل|ال|وب|ول|فب|بي|بت|بيس|بيم|هن|ه|و|ب|ل|ف|ت|ن|ي|م)/, '');
+    if (s === t || !s) break;
+    t = s;
+    if (t === kw) return true;
+    if (t.indexOf(kw) === 0) return true;
+    if (kw.length >= 4 && t.indexOf(kw) > -1) return true;
+  }
+  return false;
+}
+function flev(a, b){
+  var i, j, m = a.length, n = b.length, k;
+  if (!m) return n; if (!n) return m;
+  if (Math.abs(m - n) > 2) return 9;
+  var prev = [], cur = [];
+  for (j = 0; j <= n; j++) prev[j] = j;
+  for (i = 1; i <= m; i++){
+    cur = [i];
+    for (j = 1; j <= n; j++){
+      k = a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1;
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + k);
+    }
+    prev = cur;
+  }
+  return prev[n];
+}
+/* غلطة كتابة واحدة في الكلمة = نفس الكلمة */
+function closeEnough(tok, kw){
+  if (kw.length < 5 || Math.abs(tok.length - kw.length) > 2) return false;
+  return flev(tok, kw) <= (kw.length >= 7 ? 2 : 1);
+}
 function hasKw(text, kw){
-  kw = norm(kw); if (!kw) return false;
-  if (kw.indexOf(' ') > -1 || /[a-z]/.test(kw)) return (' ' + text).indexOf(' ' + kw) > -1;
-  var tk = text.split(' '), i, j, v;
+  var k = fnorm(kw); if (!k) return false;
+  var tk = text.split(' '), i;
+  if (k.indexOf(' ') > -1){
+    if (!/[\u0600-\u06FF]/.test(k)) return (' ' + text).indexOf(' ' + k) > -1;   /* لاتيني: الجملة زي ما هي */
+    /* عربي: كل كلمة في الجملة لازم تكون موجودة (بأي تصريف/زيادة) */
+    return k.split(' ').every(function(p){
+      if (p.length < 2) return true;
+      for (var j = 0; j < tk.length; j++){ if (tokMatch(tk[j], p) || closeEnough(tk[j], p)) return true; }
+      return false;
+    });
+  }
+  if (/[a-z]/.test(k)) return (' ' + text).indexOf(' ' + k) > -1;
   for (i = 0; i < tk.length; i++){
-    v = [tk[i], tk[i].replace(/^ال/, ''), tk[i].replace(/^[وبلف]/, ''), tk[i].replace(/^(وال|بال|لل|فال|كال)/, '')];
-    for (j = 0; j < v.length; j++) if (v[j] === kw || (kw.length >= 3 && v[j].indexOf(kw) === 0)) return true;
+    if (tokMatch(tk[i], k)) return true;
+    if (closeEnough(tk[i], k)) return true;
   }
   return false;
 }
 function anyKw(text, list){ for (var i = 0; i < list.length; i++) if (hasKw(text, list[i])) return true; return false; }
 function catOf(text){
   var best = null, bn = 0;
-  Object.keys(CATS).forEach(function(c){ var n = 0; CATS[c].kw.forEach(function(k){ if (hasKw(text, k)) n++; }); if (n > bn){ bn = n; best = c; } });
+  Object.keys(CATS).forEach(function(c){
+    var n = 0;
+    CATS[c].kw.forEach(function(k){ if (hasKw(text, k)) n += Math.min(3, k.length / 4); });
+    if (n > bn){ bn = n; best = c; }
+  });
   return best;
 }
 
@@ -149,6 +236,7 @@ function pickForCat(cat, kid, city){
   return groups;
 }
 function answerCat(cat, kid, city){
+  if (!CATS[cat].ing.length) return say(T('nocat'));   /* فئة مفيش لها دوا عندنا: نقول الحقيقة */
   var h = say(T('intro', {x: CATS[cat].label[LANGI()]}));
   if (kid) h += '<p class="ai-warn">' + esc(T('kid')) + '</p>';
   var groups = pickForCat(cat, kid, city);
@@ -187,23 +275,105 @@ function answerCategory(cat, kid, city){
   return null;
 }
 
+/* ---- تخمين اسم الدوا لو مكتوب غلط (ستامول / سيتاموول / ايبوبرفين) ---- */
+function simTok(a, b){
+  if (a === b) return 1;
+  if (a.length >= 4 && (a.indexOf(b) === 0 || b.indexOf(a) === 0)) return 0.92;
+  var mx = Math.max(a.length, b.length);
+  if (Math.abs(a.length - b.length) > Math.ceil(mx * 0.45)) return 0;
+  return 1 - flev(a, b) / mx;
+}
+function guessMeds(text){
+  var qt = text.split(' ').filter(function(w){ return w.length >= 3 && STOP.indexOf(w) < 0 && !/^\d+$/.test(w); });
+  if (!qt.length) return [];
+  var out = [];
+  MEDS.forEach(function(m){
+    var names = [m.ar, m.en, m.ingLabel || '', (ING[m.ing] || {}).ar || '', (ING[m.ing] || {}).en || ''];
+    var best = 0;
+    names.forEach(function(n){
+      fnorm(n).split(' ').forEach(function(w){
+        if (w.length < 4 || /^\d+$/.test(w) || STOP.indexOf(w) > -1) return;
+        for (var i = 0; i < qt.length; i++){ var s = simTok(w, qt[i]); if (s > best) best = s; }
+      });
+    });
+    if (best >= 0.74) out.push({m:m, s:best});
+  });
+  out.sort(function(a, b){ return b.s - a.s; });
+  var seen = {}, list = [];
+  out.forEach(function(x){ var k = x.m.ing + '|' + x.m.form + '|' + (x.m.strength || ''); if (!seen[k]){ seen[k] = 1; list.push(x); } });
+  return list.slice(0, 4);
+}
+function answerGuess(list, kid, city){
+  var top = list[0];
+  var confident = (list.length === 1) || (top.s >= 0.9 && (!list[1] || (top.s - list[1].s) >= 0.06));
+  if (kid) return {html: say(T('didy', {x: nmRaw(top.m)})) + '<p class="ai-warn">' + esc(T('kid')) + '</p>' + medCard(top.m, city) + locBtn()};
+  if (confident) return {html: '<p><b>' + T('didy', {x: nm(top.m)}) + '</b></p>' + medCard(top.m, city) + locBtn()};
+  var chips = list.slice(0, 3).map(function(x){ return '<button type="button" class="btn small ghost" data-ai-pick="' + esc(x.m.id) + '">' + nm(x.m) + '</button>'; }).join('');
+  return {html: '<p><b>' + T('didyAny') + '</b></p><div class="ai-guess">' + chips + '</div>'};
+}
+
 /* ---- main flow ---- */
 var busy = false, lastQ = '', lastAt = 0, LAST_AI = 0;
 function finish(html){
   return html + '<p class="ai-doc">' + esc(DOCTOR[LANGI()]) + '</p>';   /* the one place the doctor line is added */
 }
+/* ---- أسماء تجارية معروفة عندنا بمادتها الفعالة (لو كتب اسم براند مش موجود) ---- */
+var BRANDS = {
+  'بانادول':'paracetamol','بنادول':'paracetamol','panadol':'paracetamol','سيتامول':'paracetamol','cetamol':'paracetamol','باراسيتامول':'paracetamol','paracetamol':'paracetamol','باراسيتاموول':'paracetamol','ستامول':'paracetamol',
+  'بروفين':'ibuprofen','brufen':'ibuprofen','ايبوبروفين':'ibuprofen','ايبوبرفين':'ibuprofen','ibuprofen':'ibuprofen','بروفينال':'ibuprofen',
+  'فولتارين':'diclofenac','voltaren':'diclofenac','ديكلوفيناك':'diclofenac','ديكلوفين':'diclofenac',
+  'زيرتك':'cetirizine','zyrtec':'cetirizine','سيتريزين':'cetirizine','سيترزين':'cetirizine','سيتريزين':'cetirizine',
+  'كلاريتين':'loratadine','claritine':'loratadine','لوراتادين':'loratadine',
+  'تلفاست':'fexofenadine','telfast':'fexofenadine','فيكسوفينادين':'fexofenadine',
+  'كنترولوك':'pantoprazole','controloc':'pantoprazole','بانتوبرازول':'pantoprazole',
+  'نيكسيوم':'esomeprazole','nexium':'esomeprazole','ايزوميبرازول':'esomeprazole',
+  'اوجمنتين':'amoxclav','اوچمنتين':'amoxclav','augmentin':'amoxclav','اموكسيكلاف':'amoxclav',
+  'ارسيوفيوريل':'nifuroxazide','ercefuryl':'nifuroxazide','نيفوروكسازيد':'nifuroxazide',
+  'فنتولين':'salbutamol','ventolin':'salbutamol','سالبيوتامول':'salbutamol',
+  'جلوكوفاج':'metformin','glucophage':'metformin','ميتفورمين':'metformin',
+  'كونكور':'bisoprolol','concor':'bisoprolol','بيسوبرولول':'bisoprolol',
+  'التروكسين':'levothyroxine','eltroxin':'levothyroxine','ليفوثيروكسين':'levothyroxine',
+  'ليبيتور':'atorvastatin','lipitor':'atorvastatin','اتورفاستاتين':'atorvastatin'
+};
+function brandOf(text){
+  var tk = text.split(' '), keys = Object.keys(BRANDS), i, j, k;
+  for (i = 0; i < tk.length; i++){
+    if (tk[i].length < 4) continue;
+    for (j = 0; j < keys.length; j++){
+      k = fnorm(keys[j]);
+      if (tokMatch(tk[i], k) || closeEnough(tk[i], k)) return BRANDS[keys[j]];
+    }
+  }
+  return null;
+}
+function answerBrand(ing, kid, city){
+  var ms = MEDS.filter(function(m){ return m.ing === ing && (kid ? kidForm(m) : adultForm(m)); });
+  ms.sort(function(a, b){
+    return (inStock(b, city) ? 1 : 0) - (inStock(a, city) ? 1 : 0) || ((minPrice(a.id, city) || 1e9) - (minPrice(b.id, city) || 1e9));
+  });
+  var h = '<p><b>' + T('brandEq', {x: nm(ING[ing] || {en:ing, ar:ing})}) + '</b></p>';
+  if (kid) h += '<p class="ai-warn">' + esc(T('kid')) + '</p>';
+  if (!ms.length) return {html: h + say(T('nocat'))};
+  return {html: h + ms.slice(0, 3).map(function(m){ return medCard(m, city); }).join('') + locBtn()};
+}
+
 function localRead(text){
-  var kid = anyKw(text, KID), city = curCity(), r;
+  text = fnorm(text);
+  var kid = anyKw(text, KID), city = curCity(), cat, hits, g, br;
   if (anyKw(text, DANGER)) return answerCategory('emergency', kid, city);
   if (anyKw(text, PREG)) return answerCategory('pregnancy', kid, city);
-  var hits = nameHits(text);
-  var hitsOk = hits.length && !catOf(text);
-  if (hitsOk) return {html:answerNames(hits, kid, city, text)};
-  var cat = catOf(text);
-  if (cat) return answerCategory(cat, kid, city);
   if (anyKw(text, ABX)) return answerCategory('antibiotic', kid, city);
   if (anyKw(text, CHRONIC)) return answerCategory('chronic', kid, city);
+  hits = nameHits(text);
+  cat = catOf(text);
+  if (hits.length && !cat) return {html:answerNames(hits, kid, city, text)};
+  if (cat) return answerCategory(cat, kid, city);
+  br = brandOf(text);
+  if (br) return answerBrand(br, kid, city);
+  if (anyKw(text, PAINANY)) return answerCategory('pain', kid, city);
   if (hits.length) return {html:answerNames(hits, kid, city, text)};
+  g = guessMeds(text);
+  if (g.length) return answerGuess(g, kid, city);
   return null;
 }
 function aiRead(raw, text){
@@ -263,6 +433,7 @@ function openPanel(){
 }
 function closePanel(){
   OPENED = false;
+  if (window.__aiMicStop) window.__aiMicStop();
   if (el('aiWrap')) el('aiWrap').classList.remove('on');
   if (el('aiFab')) el('aiFab').setAttribute('aria-expanded', 'false');
   document.documentElement.classList.remove('ai-open');
@@ -277,7 +448,7 @@ function build(){
       '<div class="ai-hd"><div class="ai-hdt"><b>' + T('title') + '</b><span>' + T('sub') + '</span></div>' +
       '<button type="button" class="ai-x" id="aiClose" aria-label="' + esc(T('close')) + '">\u2715</button></div>' +
       '<div id="aiLog" aria-live="polite"></div>' +
-      '<form id="aiForm" autocomplete="off"><input id="aiIn" maxlength="160" placeholder="' + esc(T('ph')) + '" aria-label="' + esc(T('title')) + '"><button class="btn" type="submit">' + T('go') + '</button></form>' +
+      '<form id="aiForm" autocomplete="off"><input id="aiIn" maxlength="160" placeholder="' + esc(T('ph')) + '" aria-label="' + esc(T('title')) + '"><button type="button" class="ai-mic" id="aiMic" aria-label="' + esc(T('mic')) + '" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button><button class="btn" type="submit">' + T('go') + '</button></form>' +
       '<p class="ai-priv">' + T('priv') + '</p>' +
     '</section>';
   document.body.appendChild(wrap);
@@ -297,6 +468,46 @@ function build(){
 
   el('aiForm').addEventListener('submit', function(e){ e.preventDefault(); var v = el('aiIn').value; el('aiIn').value = ''; ask(v); });
 
+  /* المايك (v18): كلام عربي يتحوّل نص ويتسأل على طول. لو المتصفح مش داعم، الزرار بيتشال خالص. */
+  (function(){
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition, mb = el('aiMic');
+    if (!mb) return;
+    if (!SR){ if (mb.parentNode) mb.parentNode.removeChild(mb); return; }
+    var rec = null, on = false;
+    function off(){ on = false; if (mb){ mb.classList.remove('on'); mb.setAttribute('aria-pressed', 'false'); mb.setAttribute('aria-label', T('mic')); } }
+    function stopMic(){ try { if (rec) rec.stop(); } catch(e){} off(); }
+    window.__aiMicStop = stopMic;
+    mb.addEventListener('click', function(){
+      if (on){ stopMic(); return; }
+      if (busy) return;
+      try {
+        rec = new SR();
+        rec.lang = (typeof LANG !== 'undefined' && LANG === 'en') ? 'en-US' : 'ar-EG';
+        rec.interimResults = false;
+        rec.continuous = false;
+        rec.maxAlternatives = 1;
+        rec.onstart = function(){ on = true; mb.classList.add('on'); mb.setAttribute('aria-pressed', 'true'); mb.setAttribute('aria-label', T('mic_on')); };
+        rec.onend = off;
+        rec.onerror = function(e){
+          off();
+          var c = e && e.error;
+          if (typeof toast !== 'function') return;
+          if (c === 'not-allowed' || c === 'service-not-allowed') toast(T('mic_no'));
+          else if (c === 'no-speech') toast(T('mic_empty'));
+          else if (c !== 'aborted') toast(T('mic_err'));
+        };
+        rec.onresult = function(ev){
+          var r = ev.results && ev.results[0] && ev.results[0][0];
+          var txt = r ? String(r.transcript || '').replace(/[\u0000-\u001f]/g, ' ').trim() : '';
+          if (!txt) return;
+          el('aiIn').value = '';
+          ask(txt);
+        };
+        rec.start();
+      } catch(e){ off(); if (typeof toast === 'function') toast(T('mic_err')); }
+    });
+  })();
+
   el('aiPanel').addEventListener('click', function(e){
     if (!e.target.closest) return;
     var b = e.target.closest('[data-ai-loc]');
@@ -306,6 +517,12 @@ function build(){
         USERLOC = {lat:Math.round(pos.coords.latitude * 1000) / 1000, lng:Math.round(pos.coords.longitude * 1000) / 1000};
         jset('ty_loc', USERLOC); lastAt = 0; if (lastQ) ask(lastQ);
       }, function(){ if (typeof toast === 'function') toast(t('loc_deny')); }, {timeout:10000, maximumAge:600000});
+      return;
+    }
+    b = e.target.closest('[data-ai-pick]');
+    if (b){
+      var gm = (typeof medById === 'function') ? medById(b.getAttribute('data-ai-pick')) : null;
+      if (gm) ask(nmRaw(gm));
       return;
     }
     b = e.target.closest('.ai-ma [data-id]');
@@ -321,5 +538,5 @@ function start(){
   if (/^#ai\b/.test(location.hash)) openPanel();
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
-window.TeryaqAI = {read: function(s){ var r = localRead(norm(s)); return r ? finish(r.html) : null; }, doctorLine: function(){ return DOCTOR[LANGI()]; }};
+window.TeryaqAI = {read: function(s){ var r = localRead(norm(s)); return r ? finish(r.html) : null; }, doctorLine: function(){ return DOCTOR[LANGI()]; }, probe: function(s){ var r = localRead(norm(s)); return r ? {ok:1, html:r.html} : {ok:0}; }};
 })();
