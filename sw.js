@@ -1,11 +1,11 @@
 /* ترياق - service worker حقيقي (مش نسخة من المانيفست)
    بيحفظ قشرة الموقع علشان الصفحات تفتح من غير نت،
    وبيجيب بيانات سوبابيز من الشبكة على طول. */
-var CACHE = 'teryaq-v15';
+var CACHE = 'teryaq-v16';
 var SHELL = [
   'finder.html', 'map.html', 'orders.html', 'login.html', 'reset.html', 'receipt.html',
   'pharmacist.html', 'admin.html', 'health.html', 'shortages.html', 'about.html', 'contact.html',
-  'style.css', 'app.js', 'data.js', 'logo.png', 'favicon.png',
+  'style.css', 'assistant.css', 'app.js', 'assistant.js', 'data.js', 'logo.png', 'favicon.png',
   'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png',
   'offline.html'
 ];
