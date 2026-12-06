@@ -6,14 +6,20 @@
 <title>Teryaq | ترياق</title>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#0b3563">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ترياق">
 <link rel="stylesheet" href="style.css">
 </head>
 <body data-page="short">
 <div id="hdr"></div>
 <main><div class="page"><div class="wrap">
   <h1 data-i18n="sh_h1"></h1><p class="lead" data-i18n="sh_sub"></p>
-  <div class="filterbar"><select id="city" aria-label="city"></select><div class="chips" id="shFilters" style="margin:0"></div></div>
-  <div class="card rv"><table class="tbl"><thead><tr><th data-i18n="col_name"></th><th data-i18n="col_stock"></th><th data-i18n="col_pharm"></th><th data-i18n="col_alt"></th><th></th></tr></thead><tbody id="shBody"></tbody></table></div>
+  <div class="filterbar"><select id="city" aria-label="city"></select><input id="shQ" type="search" data-i18n-ph="sh_search" aria-label="search"><div class="chips" id="shFilters" style="margin:0"></div></div>
+  <div class="card rv"><div class="scrollx"><table class="tbl"><thead><tr><th data-i18n="col_name"></th><th data-i18n="col_stock"></th><th data-i18n="col_pharm"></th><th data-i18n="col_alt"></th><th></th></tr></thead><tbody id="shBody"></tbody></table></div></div>
+  <div class="pager" id="shPager"></div>
 </div></div></main>
 <div class="toast" id="toast"></div>
 <div id="ftr"></div>

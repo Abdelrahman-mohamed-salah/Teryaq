@@ -198,7 +198,7 @@ html[dir=rtl] .scoot svg{animation:none}
 html[dir=rtl] .toast{transform:translateX(50%) translateY(20px)}
 .toast.show{opacity:1;transform:translateX(-50%)}html[dir=rtl] .toast.show{transform:translateX(50%)}
 /* order modal */
-.modal{position:fixed;inset:0;background:rgba(11,53,99,.55);display:none;align-items:center;justify-content:center;padding:18px;z-index:40}
+.modal{position:fixed;inset:0;background:rgba(11,53,99,.55);display:none;align-items:center;justify-content:center;padding:18px;z-index:60}
 .modal .box{background:#fff;border-radius:30px;padding:24px;max-width:440px;width:100%;animation:drop .2s ease}
 .modal h3{margin:0 0 4px}
 .modal label{display:block;font-weight:700;font-size:14px;margin:10px 0 4px}
@@ -498,3 +498,54 @@ input[type=date]{border:1.5px solid #e6dfd0;border-radius:14px;padding:10px 13px
 .bellp a{display:block;padding:8px 10px;margin:6px 0;background:#e6f6f4;border-radius:12px;color:#0b3563;text-decoration:none;font-size:14px}
 .bellp .btn{margin:6px 0}
 #odTr{margin-inline-start:22px}#odTr input[type=text],#odTr input:not([type]){margin-top:2px}.payset input[name=odVia]{margin-inline-end:4px}
+
+/* ================= v12: cart, cancel, filters, map ================= */
+.cartbar{position:fixed;inset-inline:0;bottom:0;z-index:45;background:var(--ink);color:#fff;transform:translateY(130%);transition:transform .25s ease;box-shadow:0 -8px 24px rgba(11,53,99,.18)}
+.cartbar.show{transform:none}
+.cartbar .wrap{display:flex;align-items:center;gap:10px;padding:10px 14px;flex-wrap:wrap}
+.cartbar b{font-weight:700}
+.cartbar .cartsum{opacity:.85;font-size:14px}
+.cartbar .btn.small{background:var(--teal);border-color:var(--teal);color:#fff}
+.cartbar .btn.small.ghost{background:transparent;border-color:rgba(255,255,255,.5);color:#fff}
+body:has(.cartbar.show) main{padding-bottom:70px}
+.oditems{display:flex;flex-direction:column;gap:6px;margin:10px 0}
+.odline{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:6px 10px;background:#fbfdfe}
+.odline .oln{flex:1;min-width:0}
+.odline input{width:62px;padding:4px 6px;border:1px solid var(--line);border-radius:8px;font:inherit;text-align:center}
+.odline .lp{min-width:70px;text-align:end;font-variant-numeric:tabular-nums;font-weight:600}
+.fbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 12px}
+.fbar .chip{border:1.5px solid var(--line);background:#fff;color:var(--ink);padding:5px 13px;border-radius:999px;font:inherit;font-size:13.5px;cursor:pointer;box-shadow:none}
+.fbar .chip.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.fbar label{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;color:var(--muted)}
+.fbar input[type=number]{width:78px;padding:4px 8px;border:1.5px solid var(--line);border-radius:10px;font:inherit}
+.fbar select{padding:4px 8px;border:1.5px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+.ordlines{margin:6px 0;padding-inline-start:20px;font-size:.92rem}
+.ordlines li{margin:2px 0}
+.ordlines li b{font-weight:700}
+.deadline{margin:8px 0;color:var(--bad);font-weight:700;background:var(--badbg);border-radius:12px;padding:6px 12px;display:inline-block}
+.card.ord.dead{border-color:#f2cbc6;background:#fffbfa}
+.mapbox{height:420px;border-radius:20px;overflow:hidden;margin:12px 0;background:#e9f1f5;border:1px solid var(--line)}
+@media(max-width:600px){.mapbox{height:330px}}
+.addrbox{margin:8px 0}
+.addrbox .fgrid{grid-template-columns:1fr 1fr}
+.addrbox .wide{grid-column:1/-1}
+@media(max-width:520px){.addrbox .fgrid{grid-template-columns:1fr}}
+.leaflet-container{font:inherit}
+
+/* OCR prescription reader */
+.rxread{margin-top:16px}
+.rxread h3{margin:0 0 6px}
+.ocrchips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
+.ocrchips .chip{border:1.5px solid var(--teal);color:var(--ink);background:var(--mint);border-radius:999px;padding:6px 14px;font:inherit;cursor:pointer}
+
+/* ---- v14: pharmacy hours, pager, password eye ---- */
+.tag.ok{background:#e6f6ee;color:#137a4b}
+.tag.off{background:#fdeaea;color:#b42318}
+.pager{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0 4px}
+.pgbtns{display:inline-flex;align-items:center;gap:8px}
+.pgbtns .btn[disabled]{opacity:.45;pointer-events:none}
+.pwrow{position:relative;display:block}
+.pwrow input{padding-inline-end:44px;width:100%}
+.eyebtn{position:absolute;inset-inline-end:6px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:var(--muted,#6b7280);cursor:pointer;padding:6px;border-radius:8px;line-height:0}
+.eyebtn:hover,.eyebtn.on{color:var(--blue,#0b3563);background:rgba(11,53,99,.07)}
+.filterbar #shQ{min-width:220px;flex:1 1 220px}

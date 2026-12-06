@@ -6,6 +6,11 @@
 <title>Teryaq | ترياق</title>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#0b3563">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ترياق">
 <link rel="stylesheet" href="style.css">
 </head>
 <body data-page="pharm">
@@ -35,6 +40,29 @@
       <p class="err" id="imMsg"></p>
       <div id="imPreview" style="display:none"></div>
       <div class="acts"><button type="button" class="btn ghost small" id="tplBtn" data-i18n="im_tpl"></button><button type="button" class="btn ghost small" id="csvBtn" data-i18n="im_csv"></button></div>
+    </div>
+    <div id="phSet" class="card" style="display:none">
+      <h3 data-i18n="del_h"></h3>
+      <p class="muted small" data-i18n="del_note"></p>
+      <div class="acts"><button type="button" class="btn" id="dlvBtn"></button></div>
+      <h3 style="margin-top:22px" data-i18n="set_h"></h3>
+      <div class="fgrid">
+        <label><span data-i18n="set_phone"></span><input id="setPhone" dir="ltr" inputmode="tel" maxlength="20" placeholder="01012345678"></label>
+        <label><span data-i18n="set_open"></span><input id="setOpen" dir="ltr" maxlength="5" placeholder="09:00"></label>
+        <label><span data-i18n="set_close"></span><input id="setClose" dir="ltr" maxlength="5" placeholder="23:00"></label>
+        <label><span data-i18n="set_fee"></span><input id="setFee" type="number" min="0" step="5" placeholder="20"></label>
+        <label><span data-i18n="set_radius"></span><input id="setRadius" type="number" min="0" step="1" placeholder="5"></label>
+      </div>
+      <label class="chk"><input type="checkbox" id="setH24"> <span data-i18n="set_h24"></span></label>
+      <p class="muted small" data-i18n="set_closed_days"></p>
+      <div class="hchecks" id="setDays"></div>
+      <p class="err" id="setErr"></p>
+      <div class="acts"><button type="button" class="btn" id="setSave" data-i18n="set_save"></button></div>
+      <h3 style="margin-top:22px" data-i18n="loc_h"></h3>
+      <p class="muted small" id="locCur"></p>
+      <div class="fgrid"><label><span data-i18n="loc_ll"></span><input id="locIn" dir="ltr" data-i18n-ph="loc_ll_ph" autocomplete="off"></label></div>
+      <p class="err" id="locErr"></p>
+      <div class="acts"><button type="button" class="btn" id="locSave" data-i18n="loc_save"></button></div>
     </div>
     <div id="phPay" class="card" style="display:none"><h3 data-i18n="pn_h"></h3><p class="muted small" data-i18n="pn_note"></p>
       <div class="fgrid">

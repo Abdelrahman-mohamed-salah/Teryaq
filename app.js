@@ -2,6 +2,33 @@
 
 /* ============ texts: key: [arabic, english] ============ */
 var TX = {
+ocr_h:['اقرأ روشتة بصورة','Read a prescription photo'], ocr_sub:['صوّر الروشتة، ونحاول نقرا أسماء الأدوية ونطلع كل دوا في البحث.','Photograph the prescription and we will try to read the medicine names and open each one in search.'],
+ocr_btn:['اختار صورة الروشتة','Choose prescription photo'], ocr_wait:['بنقرا الصورة… أول مرة ممكن تاخد شوية وقت.','Reading the image… the first time can take a moment.'],
+ocr_none:['مفيش نص واضح في الصورة. جرّب صورة أوضح وإضاءة أحسن.','No clear text in that image. Try a sharper photo with better light.'],
+ocr_nomatch:['لقينا نص، بس مفيش دوا معروف في البيانات.','We found text, but no medicine we know in the data.'],
+ocr_found:['لقينا في الروشتة:','Found in the prescription:'], ocr_img_only:['الملف لازم يكون صورة.','That file is not an image.'],
+ocr_fail:['مش عرفنا نقرا الصورة. جرّب صورة تانية.','We could not read that image. Try another one.'],
+ocr_note:['بيقرا النص المطبوع الواضح بس. مش تشخيص، ومش بيقترح بديل، والصيدلي هو اللي بيراجع الروشتة.','Reads clear printed text only. Not a diagnosis, it never suggests a substitute, and the pharmacist still reviews the prescription.'],
+/* --- v12: cart, cancel, filters, map, pwa --- */
+os5:['ملغي','Cancelled'], cancel_btn:['إلغاء الطلب','Cancel order'], cancel_q:['تلغي الطلب ده؟ مش هينفع ترجع بعده.','Cancel this order? This cannot be undone.'],
+cancel_ok:['الطلب اتلغى.','Order cancelled.'], cancel_late:['مش ينفع تلغي بعد ما الصيدلية وافقت على الطلب.','You cannot cancel after the pharmacy confirmed it.'],
+cart_add:['أضف للسلة','Add to cart'], cart:['السلة','Cart'], cart_n:['السلة ({n})','Cart ({n})'], cart_open:['اعرض السلة','View cart'],
+cart_empty:['السلة فاضية.','Your cart is empty.'], cart_other:['السلة فيها أدوية من صيدلية تانية. نبدأ سلة جديدة؟','Your cart has medicines from another pharmacy. Start a new cart?'],
+cart_clear:['امسح السلة','Clear cart'], cart_added:['اتضاف للسلة.','Added to cart.'], cart_one_ph:['الطلب الواحد من صيدلية واحدة.','One order comes from one pharmacy.'],
+ord_items_n:['{n} أدوية','{n} medicines'], od_items:['أدوية الطلب','Order items'], od_rm:['حذف','Remove'],
+fulfil_h:['توصيل ولا استلام؟','Delivery or pickup?'], fulfil_dlv:['توصيل للعنوان','Deliver to my address'], fulfil_pick:['أستلم من الصيدلية','I will pick it up'],
+addr_street:['الشارع','Street'], addr_area:['المنطقة','Area'], addr_bldg:['رقم العمارة / الدور','Building / floor'], addr_land:['علامة مميزة','Landmark'], addr_notes:['ملاحظات للمندوب (اختياري)','Notes for the courier (optional)'],
+addr_need:['اكتب الشارع والمنطقة ورقم العمارة.','Enter street, area and building number.'], pickup_addr:['استلام من الصيدلية','Pickup from the pharmacy'],
+filt_h:['فلتر وترتيب','Filter and sort'], filt_avail:['المتوفر بس','In stock only'], filt_near:['الأقرب ليّا','Nearest to me'], filt_max:['أقصى سعر','Max price'],
+filt_reset:['مسح الفلاتر','Clear filters'], sort_by:['ترتيب','Sort'], sort_dist:['الأقرب','Nearest'], sort_price:['الأرخص','Cheapest'], sort_name:['الاسم','Name'],
+filt_none:['مفيش صيدلية مطابقة للفلتر ده. جرّب تشيل الفلتر.','No pharmacy matches these filters. Try clearing them.'],
+nav_map:['الخريطة','Map'], map_h:['خريطة الصيدليات','Pharmacy map'], map_sub:['كل صيدلية على الخريطة، وبعدها بالكيلومتر. اضغط العلامة تشوف تفاصيلها.','Every pharmacy on the map with its distance. Tap a pin for details.'],
+map_none:['مفيش صيدلية بموقع محدد لحد دلوقتي.','No pharmacy has a saved location yet.'], map_noloc:['صيدليات من غير موقع على الخريطة','Pharmacies without a map location'],
+map_go:['افتح في خرائط جوجل','Open in Google Maps'], map_order:['اطلب من الصيدلية','Order from this pharmacy'], map_you:['موقعك','You are here'],
+loc_wait:['بنجيب موقعك…','Getting your location…'],
+pwa_off:['مفيش نت دلوقتي. الصفحات اللي زرتها بتفتح من الكاش، والبيانات بتتحدث لما النت يرجع.','You are offline. Pages you visited open from the cache; data refreshes when the connection is back.'],
+pwa_off_go:['روح للبحث','Go to search'],
+ar_one_ph:['صيدلية واحدة','one pharmacy'], ar_two_ph:['صيدليتين','two pharmacies'],
 nav_health:['صحتي','My health'], map_open:['الموقع على الخريطة','Open on map'], ad_pm_map:['رابط الموقع من خرائط جوجل (اختياري)','Google Maps link (optional)'], ad_pm_map_h:['افتح الصيدلية في خرائط جوجل، اضغط مشاركة، انسخ الرابط والصقه هنا.','Open the pharmacy in Google Maps, tap Share, copy the link and paste it here.'], ad_map_bad:['الرابط لازم يبدأ بـ https://','The link must start with https://'],
 au_h_title:['اختياري: عندك مرض مزمن؟','Optional: do you have a chronic condition?'], au_h_note:['علشان نفكرك بميعاد تجديد أدويتك. بتتحفظ في حسابك بس، ومش بتظهر للصيدلي ولا للمندوب. تقدر تعدلها أو تمسحها في أي وقت.','So we can remind you to refill your medicines. It is saved on your account only and is never shown to pharmacists or couriers. You can change or delete it any time.'],
 c_dia:['سكر','Diabetes'], c_hyp:['ضغط','Hypertension'], c_asth:['ربو','Asthma'], c_oth:['حاجة تانية','Other'], au_h_consent:['أوافق إن ترياق يحفظ ده في حسابي.','I agree Teryaq saves this on my account.'], au_h_need:['علّم على الموافقة لو اخترت مرض.','Tick the consent box if you choose a condition.'],
@@ -17,14 +44,14 @@ nav_orders:['طلباتي','My orders'], nav_ph:['شاشة الصيدلي','Phar
 lang:['English','العربية'],
 h1:['الدوا ناقص؟ نلاقيهولك.','Medicine missing? We find it.'],
 sub:['اكتب اسم الدواء أو مادته الفعالة. تشوف مين عنده، ولو ناقص تشوف بدايله.','Type a medicine or its active ingredient. See who has it, or what shares the same ingredient.'],
-ph_search:['اكتب اسم الدواء… مثال: دولسيت أو باراسيتامول','Type a medicine… e.g. Dolcet or paracetamol'], city_all:['كل المدن','All cities'], popular:['جرّب:','Try:'],
+ph_search:['اكتب اسم الدواء… زي باراسيتامول أو أوجمنتين','Type a medicine… e.g. paracetamol or Augmentin'], city_all:['كل المدن','All cities'], popular:['جرّب:','Try:'],
 no_match:['مالقيناش دواء بالاسم ده في بيانات العرض. جرّب اسم تاني أو المادة الفعالة.','Nothing with that name in the demo data. Try another name or the active ingredient.'],
 how_h:['إزاي بنشتغل','How it works'],
 how1t:['تبحث','You search'], how1d:['بالعربي أو الإنجليزي. حتى لو كتبت الاسم غلط شوية.','Arabic or English. Small typos are fine.'],
 how2t:['تشوف الصورة كاملة','You see the full picture'], how2d:['كل صيدلية: عندها الدوا ولا لأ، وآخر تحديث امتى. ولو ناقص تظهر المواد المشابهة.','Every pharmacy: in stock or not, and when it was updated. If it is missing, same-ingredient options appear.'],
 how3t:['تطلب لحد بيتك','You order to your door'], how3d:['اختار الصيدلية وتابع الطلب لحد ما المندوب يوصل، وخد إيصال.','Pick a pharmacy, follow the order until the rider arrives, and print a receipt.'],
 quote:['"الأسوأ إنك تلف على أربع صيدليات وتكتشف إن الدوا ناقص في كلهم."','"The worst part is walking to four pharmacies and finding it missing in all of them."'],
-active:['المادة الفعالة','Active ingredient'], strength:['التركيز','Strength'], form:['الشكل','Form'], price:['السعر التجريبي','Demo price'], egp:['جنيه','EGP'],
+active:['المادة الفعالة','Active ingredient'], strength:['التركيز','Strength'], form:['الشكل','Form'], price:['السعر','Price'], egp:['جنيه','EGP'],
 rx:['غالبًا بتحتاج روشتة','Usually needs a prescription'], rx_hint:['اعرض الروشتة على الصيدلي.','Show the prescription to the pharmacist.'],
 sum_ok:['متوفر في {n} من {t} صيدليات','In stock at {n} of {t} pharmacies'], sum_low:['على وشك النفاد: كمية قليلة في {n} من {t}','Almost out: small quantity at {n} of {t}'], sum_bad:['غير متوفر حاليًا في أي صيدلية','Out of stock at every pharmacy right now'],
 s_in:['متوفر','In stock'], s_low:['على وشك النفاد','Almost out'], s_out:['غير متوفر','Out of stock'], upd:['آخر تحديث','Updated'],
@@ -32,7 +59,6 @@ ago_now:['الآن','just now'], ago_min:['منذ {n} دقيقة','{n} min ago']
 h24:['24 ساعة','24h'], confirm:['اتصل بالصيدلية للتأكيد قبل ما تروح.','Call the pharmacy to confirm before you go.'], pharm_title:['الصيدليات','Pharmacies'],
 order_btn:['اطلب توصيل','Order delivery'],
 au_phone:['رقم الموبايل (علشان المندوب يكلمك)','Mobile number (so the courier can call you)'], au_phone_bad:['اكتب رقم موبايل مصري صحيح، زي 01012345678.','Enter a valid Egyptian mobile number, like 01012345678.'], od_phone:['موبايل','Mobile'],
-no_order_sample:['صيدلية مثال: الطلب بيشتغل مع الصيدليات الحقيقية بس.','Sample pharmacy: ordering works with real pharmacies only.'],
 sub_title:['بدائل بنفس المادة الفعالة','Same-ingredient options'],
 sub_exact:['نفس المادة والتركيز والشكل','Same ingredient, strength and form'],
 sub_diff:['نفس المادة لكن تركيز أو شكل مختلف','Same ingredient, different strength or form'], sub_diff_ask:['اسأل الصيدلي','Ask the pharmacist'],
@@ -53,7 +79,6 @@ ct_h1:['كلمنا','Say hello'], ct_sub:['عندك فكرة أو لقيت مش�
 ct_name:['الاسم','Name'], ct_reach:['طريقة التواصل (اختياري)','How to reach you (optional)'], ct_msg:['رسالتك','Your message'], ct_send:['إرسال','Send'],
 ct_ok:['وصلت رسالتك واتحفظت للأدمن. (تجريبي: بتتحفظ في المتصفح ده بس.)','Your message was saved for the admin. (Demo: saved in this browser only.)'],
 ct_note:['ده موقع تجريبي: مفيش رقم تليفون أو إيميل حقيقي هنا. الرسائل بتظهر في شاشة الأدمن.','This is a demo site: no real phone or email here. Messages show up on the admin screen.'], ct_map:['موقع تجريبي: الإسكندرية','Demo location: Alexandria'],
-si_h1:['تسجيل الدخول','Sign in'], si_sub:['اختار نوع الحساب. دي حسابات تجريبية.','Pick an account type. These are demo accounts.'],
 role_patient:['مريض','Patient'], role_pharmacist:['صيدلي','Pharmacist'], role_admin:['أدمن','Admin'],
 si_desc_patient:['اطلب توصيل وتابع طلباتك.','Order delivery and follow your orders.'], si_desc_pharmacist:['حدّث المخزون وجهّز الطلبات.','Update stock and prepare orders.'], si_desc_admin:['شوف الرسائل والطلبات كلها.','See all messages and orders.'],
 need_in:['لازم تدخل بحساب مناسب لفتح الصفحة دي.','You need to sign in with the right account to open this page.'], need_go:['اذهب للدخول','Go to sign in'],
@@ -68,11 +93,29 @@ rc_h:['إيصال','Receipt'], rc_print:['اطبع الإيصال','Print receip
 ph_h1:['شاشة الصيدلي','Pharmacist screen'], ph_stock:['المخزون','Stock'], ph_orders:['الطلبات','Orders'], ph_filter:['ابحث في الأدوية…','Filter medicines…'], ph_saved:['اتحفظ','Saved'],
 ph_no_orders:['مفيش طلبات لصيدليتك.','No orders for this pharmacy.'], next_step:['الخطوة الجاية: {s}','Next: {s}'], done:['اكتمل','Done'],
 ad_h1:['لوحة الأدمن','Admin dashboard'], ad_msgs:['رسائل التواصل','Contact messages'], ad_orders:['كل الطلبات','All orders'], ad_none:['مفيش حاجة لسه.','Nothing yet.'], ad_del:['حذف','Delete'],
-ad_reset:['إرجاع كل بيانات العرض','Reset all demo data'], ad_reset_ok:['اترجعت بيانات العرض.','Demo data restored.'],
 st_orders:['طلب','orders'], st_msgs:['رسالة','messages'], st_out:['دواء ناقص','medicines out']
 };
 var LANG = localStorage.getItem('ty_lang') || 'ar';
 var lp = /[?&]lang=(ar|en)/.exec(location.search); if (lp) LANG = lp[1];
+
+(function(o){ for (var k in o) TX[k] = o[k]; })({
+del_tab:['التوصيل والموقع','Delivery & location'], del_h:['التوصيل والموقع','Delivery and location'],
+del_note:['لما تقفل التوصيل، العميل هيشوف "استلام من الصيدلية" ومش هيدفع رسوم توصيل ولا عنوان.','When delivery is off, customers see "Pickup from the pharmacy" with no delivery fee and no address.'],
+del_state_on:['التوصيل: متاح (دوس تقفله)','Delivery: on (tap to turn off)'], del_state_off:['التوصيل: مقفول (دوس تفتحه)','Delivery: off (tap to turn on)'],
+del_saved:['اتحفظ','Saved'],
+loc_h:['موقع الصيدلية','Pharmacy location'],
+loc_ll:['الصق رابط خرائط جوجل أو الإحداثيات','Paste a Google Maps link or the coordinates'],
+loc_ll_ph:['31.1340, 30.1336','31.1340, 30.1336'],
+loc_save:['حفظ الموقع','Save location'], loc_cur:['الإحداثيات المحفوظة:','Saved coordinates:'],
+loc_none:['لسه مفيش إحداثيات محفوظة، فالمسافات والتوصيل المتوقع مش بيظهروا للعميل.','No coordinates saved yet, so distance and ETA stay hidden from customers.'],
+loc_bad:['مش لاقيين إحداثيات في اللي كتبته. افتح الصيدلية على جوجل ماب، دوس مشاركة وانسخ الرابط، أو الصق الإحداثيات زي 31.1340, 30.1336','No coordinates found in that. Open the pharmacy on Google Maps, tap Share and copy the link, or paste coordinates like 31.1340, 30.1336'],
+loc_ok:['الموقع اتحفظ','Location saved'],
+pickup:['استلام من الصيدلية','Pickup from the pharmacy'],
+pickup_note:['الصيدلية دي مقفولة التوصيل دلوقتي، فتقدر تستلم الدوا منها بنفسك من غير عنوان ولا رسوم توصيل.','This pharmacy is not delivering right now, so you pick the medicine yourself, with no address and no delivery fee.'],
+pickup_fee:['استلام من الصيدلية (بدون رسوم توصيل)','Pickup (no delivery fee)'],
+od_sum_pick:['الإجمالي: {n} جنيه (بدون توصيل - استلام من الصيدلية)','Total: {n} EGP (pickup, no delivery)'],
+sql_need:['لازم تشغّل ملف teryaq_delivery_settings.sql في Supabase الأول.','Run teryaq_delivery_settings.sql in Supabase first.']
+});
 
 (function(o){ for (var k in o) TX[k] = o[k]; })({
 price:['السعر','Price'], role_patient:['عميل','Customer'], od_patient:['العميل','Customer'],
@@ -85,7 +128,6 @@ rc_demo:['الإيصال ده من موقع ترياق.','This receipt was issue
 ct_ok:['وصلت رسالتك. شكرًا.','Message received. Thank you.'],
 ct_note:['الرسائل بتتحفظ للإدارة.','Messages are saved for the team.'], ct_map:['الإسكندرية','Alexandria'],
 ph_h1:['شاشة الصيدلية','Pharmacy stock'],
-sample:['مثال','Sample'], ftr_sample:['الأدوية والصيدليات اللي عليها علامة "مثال" للتجربة فقط.','Entries marked "Sample" are for trying the site only.'],
 au_h1:['أهلًا بيك في ترياق','Welcome to Teryaq'], au_sub:['سجّل دخولك، أو اعمل حساب جديد لو أنت عميل.','Sign in, or create an account if you are a customer.'],
 au_in:['دخول','Sign in'], au_up:['حساب جديد','Create account'], au_go_in:['دخول','Sign in'], au_go_up:['إنشاء الحساب','Create account'],
 au_user:['اسم المستخدم','Username'], au_pass:['كلمة المرور','Password'],
@@ -107,7 +149,6 @@ ad_fill:['املأ كل الخانات (كلمة المرور 6 أحرف على 
 ad_pm_ok:['اتعمل الحساب. اعطي الصيدلي اسم المستخدم وكلمة المرور. عشان الحساب يشتغل على أي جهاز، الصق السطر ده داخل PRELOADED في ملف data.js وارفعه.','Account created. Give the pharmacist the username and password. To make it work on every device, paste this line inside PRELOADED in data.js and upload it.'],
 ad_accts:['حسابات الصيدليات','Pharmacy accounts'], ad_items:['{n} صنف','{n} items'],
 ad_share_h:['استيراد ملف من صيدلي','Import a pharmacist file'], ad_share_d:['الصيدلي يضغط "ملف نسخة احتياطية للإدارة" ويبعتلك الملف. اختاره هنا.','The pharmacist taps "Backup file for the admin" and sends you the file. Choose it here.'], ad_import_ok:['اتستورد: {n}','Imported: {n}'], ad_import_bad:['الملف مش صحيح.','Invalid file.'],
-ad_sample_off:['شيل الأمثلة','Remove sample data'], ad_sample_on:['رجّع الأمثلة','Restore sample data'], ad_reset:['مسح كل بيانات المتصفح ده','Clear all data in this browser'], ad_reset_ok:['اتمسحت.','Cleared.'],
 ad_h1:['لوحة الإدارة','Admin'], ad_orders:['كل الطلبات','All orders'], ad_msgs:['الرسائل','Messages'],
 ph_orders:['الطلبات','Orders'], ph_stock:['المخزون','Stock']
 });
@@ -132,7 +173,7 @@ quote:['الأسوأ إنك تلف على أربع صيدليات وتكتشف �
 popular:['جرّب:','Try:']
 });
 Object.assign(TX, {
-pn_h:['أرقام الدفع بتاعتي','My payment numbers'], pn_note:['اكتب الأرقام اللي عايز العملاء يحولوا عليها. كلها اختيارية. أنت بس اللي تقدر تغيرها، والأدمن مش بيقدر. العملاء بيشوفوها وقت الدفع.','Enter the numbers you want customers to pay to. All optional. Only you can change them, the admin cannot. Customers see them when paying.'], pn_vf:['فودافون كاش','Vodafone Cash'], pn_or:['أورانج كاش','Orange Cash'], pn_we:['WE Pay','WE Pay'], pn_bk:['إنستاباي / حساب بنكي','InstaPay / bank account'], pn_bk_ph:['مثال: name@instapay أو رقم الحساب','e.g. name@instapay or account number'], pn_save:['حفظ الأرقام','Save numbers'], pn_saved:['اتحفظت.','Saved.'], pn_bad:['أرقام المحافظ لازم تكون 11 رقم وتبدأ بـ 01.','Wallet numbers must be 11 digits starting with 01.'], ph_pay_tab:['أرقام الدفع','Payment numbers'],
+pn_h:['أرقام الدفع بتاعتي','My payment numbers'], pn_note:['اكتب الأرقام اللي عايز العملاء يحولوا عليها. كلها اختيارية. أنت بس اللي تقدر تغيرها، والأدمن مش بيقدر. العملاء بيشوفوها وقت الدفع.','Enter the numbers you want customers to pay to. All optional. Only you can change them, the admin cannot. Customers see them when paying.'], pn_vf:['فودافون كاش','Vodafone Cash'], pn_or:['أورانج كاش','Orange Cash'], pn_we:['WE Pay','WE Pay'], pn_bk:['إنستاباي / حساب بنكي','InstaPay / bank account'], pn_bk_ph:['زي name@instapay أو رقم الحساب','e.g. name@instapay or account number'], pn_save:['حفظ الأرقام','Save numbers'], pn_saved:['اتحفظت.','Saved.'], pn_bad:['أرقام المحافظ لازم تكون 11 رقم وتبدأ بـ 01.','Wallet numbers must be 11 digits starting with 01.'], ph_pay_tab:['أرقام الدفع','Payment numbers'],
 ad_pm_pay:['أرقام الدفع (اختياري، ممكن تسيبها فاضية)','Payment numbers (optional, can be left empty)'], ad_pm_pay_h:['بعد الإنشاء الصيدلي بس هو اللي يقدر يعدلها من صفحته.','After creating the account only the pharmacist can edit these, from his own page.'],
 od_pay_tr:['تحويل على محفظة / إنستاباي الصيدلية','Transfer to the pharmacy wallet / InstaPay'], od_pay_tr_none:['الصيدلية دي لسه ما سجلتش أرقام دفع.','This pharmacy has not added payment numbers yet.'], od_pay_tr_h:['حوّل الإجمالي على الرقم من تطبيق المحفظة بتاعك، واكتب هنا رقم عملية التحويل أو الرقم اللي حولت منه. الصيدلي بيتأكد إن الفلوس وصلت قبل التجهيز. ترياق مش بيمسك فلوسك ومش بيتأكد من التحويل.','Send the total to the number from your wallet app, then write the transfer reference or the number you sent from. The pharmacist checks the money arrived before preparing. Teryaq does not hold your money and does not verify the transfer.'], od_ref:['رقم التحويل أو الرقم اللي حولت منه','Transfer reference or the number you sent from'], od_ref_need:['اكتب رقم التحويل.','Enter the transfer reference.'], pay_transfer:['تحويل على المحفظة','Wallet transfer'], via_vodafone:['فودافون كاش','Vodafone Cash'], via_orange:['أورانج كاش','Orange Cash'], via_we:['WE Pay','WE Pay'], via_bank:['إنستاباي / بنك','InstaPay / bank'],
 pay_wait:['في انتظار تأكيد الصيدلي إن الفلوس وصلت','Waiting for the pharmacist to confirm the money arrived'], pay_ok:['الصيدلي أكد وصول الفلوس','Pharmacist confirmed the money arrived'], pay_ref_l:['رقم التحويل','Reference'], pay_confirm:['أكد وصول الفلوس','Confirm money received'], pay_confirm_first:['أكد وصول الفلوس الأول','Confirm the money first']
@@ -140,13 +181,55 @@ pay_wait:['في انتظار تأكيد الصيدلي إن الفلوس وصل�
 Object.assign(TX, {
 loc_btn:['استخدم موقعي لأقرب صيدلية','Use my location to find the nearest'], loc_on:['مرتبة من الأقرب ليك.','Sorted from nearest to you.'], loc_deny:['مقدرناش نعرف موقعك. اسمح للمتصفح بالموقع وجرب تاني.','Could not get your location. Allow location in the browser and try again.'], loc_note:['موقعك بيفضل على جهازك ومش بيتسجل.','Your location stays on your device and is not saved.'],
 near_h:['أقرب صيدلية عندها الدوا','Nearest pharmacy that has it'], km:['{n} كم','{n} km'], eta_t:['التوصيل المتوقع حوالي {a} إلى {b} دقيقة','Expected delivery about {a} to {b} min'], eta_note:['تقدير تقريبي حسب المسافة. الصيدلية بتأكد الميعاد.','A rough estimate from distance. The pharmacy confirms the time.'], eta_short:['حوالي {a} إلى {b} دقيقة','about {a} to {b} min'],
-ad_pm_ll:['إحداثيات الصيدلية (اختياري)','Pharmacy coordinates (optional)'], ad_pm_ll_h:['علشان ميزة "الأقرب" تشتغل: في خرائط جوجل اضغط بزر الماوس اليمين على مكان الصيدلية، واضغط على الأرقام اللي فوق عشان تتنسخ، وألصقها هنا. مثال: 31.2001, 29.9187. لو رابط الخريطة طويل وفيه الإحداثيات بناخدها منه لوحدنا.','To make "nearest" work: in Google Maps right-click the pharmacy spot, click the numbers at the top to copy them, and paste here. Example: 31.2001, 29.9187. If the map link is a long one with coordinates in it, we read them from it.'], ad_ll_bad:['الإحداثيات مش مفهومة. اكتبها كده: 31.2001, 29.9187','Coordinates not understood. Write them like: 31.2001, 29.9187'],
+ad_pm_ll:['إحداثيات الصيدلية (اختياري)','Pharmacy coordinates (optional)'], ad_pm_ll_h:['علشان ميزة "الأقرب" تشتغل: في خرائط جوجل اضغط بزر الماوس اليمين على مكان الصيدلية، واضغط على الأرقام اللي فوق عشان تتنسخ، وألصقها هنا زي 31.2001, 29.9187. لو رابط الخريطة طويل وفيه الإحداثيات بناخدها منه لوحدنا.','To make "nearest" work: in Google Maps right-click the pharmacy spot, click the numbers at the top to copy them, and paste them here like 31.2001, 29.9187. If the map link is a long one with coordinates in it, we read them from it.'], ad_ll_bad:['الإحداثيات مش مفهومة. اكتبها كده: 31.2001, 29.9187','Coordinates not understood. Write them like 31.2001, 29.9187'],
 od_file:['صورة الروشتة (اختياري)','Prescription photo (optional)'], od_file_h:['لو دواك محتاج روشتة ارفع صورة واضحة JPG أو PNG. بتتحفظ بشكل خاص، والصيدلية اللي بتطلب منها بس هي اللي تشوفها، والصيدلي بيراجعها بنفسه. الموقع مش بيقرا الصورة لوحده.','If your medicine needs a prescription, attach a clear JPG or PNG photo. It is stored privately, only the pharmacy you order from can see it, and the pharmacist reviews it by hand. The site does not read the image itself.'], od_file_bad:['مقدرناش نقرأ الصورة. استخدم JPG أو PNG.','Could not read the image. Use JPG or PNG.'], od_file_up:['فشل رفع الصورة. الطلب ماتسجلش، جرب تاني.','Photo upload failed. The order was not placed, try again.'],
 od_pay:['طريقة الدفع','Payment method'], pay_cod:['كاش عند الاستلام','Cash on delivery'], pay_card:['كارت','Card'], od_pay_card:['كارت (قريبًا)','Card (coming soon)'], od_pay_card_h:['الدفع بالكارت محتاج حساب تاجر عند مزود دفع (زي Paymob أو Fawry) ومفاتيح سرية على سيرفر. لسه مش متوصل، فمفيش أي خصم بيحصل دلوقتي.','Card payment needs a merchant account with a payment provider (such as Paymob or Fawry) and secret keys on a server. It is not connected yet, so nothing is ever charged now.'], od_sum:['الإجمالي: {n} جنيه (شامل التوصيل)','Total: {n} EGP (delivery included)'],
 or_eta:['التوصيل المتوقع: خلال حوالي {n} دقيقة من وقت الطلب','Expected delivery: within about {n} min of ordering'], or_pay:['الدفع','Payment'],
 rx_h:['الروشتة','Prescription'], rx_view:['عرض الصورة','View photo'], rx_s_pending:['في انتظار مراجعة الصيدلي','Waiting for the pharmacist'], rx_s_approved:['الصيدلي وافق عليها','Pharmacist approved it'], rx_s_rejected:['الصيدلي رفضها','Pharmacist rejected it'], rx_ok:['قبول الروشتة','Approve'], rx_no:['رفض','Reject'], rx_reason:['سبب الرفض (هيظهر للعميل):','Reason for rejecting (the customer will see it):'], rx_review_first:['راجع الروشتة الأول','Review the prescription first'], rx_rej_stop:['الروشتة مرفوضة. اتصل بالعميل.','Prescription rejected. Call the customer.'], rx_loadfail:['مقدرناش نفتح الصورة.','Could not open the photo.'],
 ch_h:['اسأل الصيدلي','Ask the pharmacist'], ch_h_ph:['رسائل العميل','Customer messages'], ch_ph:['اكتب سؤالك...','Type your question...'], ch_send:['إرسال','Send'], ch_you:['أنت','You'], ch_pharm:['الصيدلي','Pharmacist'], ch_cust:['العميل','Customer'], ch_none:['مفيش رسايل لسه.','No messages yet.'], ch_note:['للاستفسار عن الطلب بس. مش للحالات الطارئة ولا للنصايح الطبية، اتصل بالإسعاف أو دكتور.','About this order only. Not for emergencies or medical advice: call emergency services or a doctor.'],
 nt_h:['الإشعارات','Notifications'], nt_none:['مفيش جديد.','Nothing new.'], nt_clear:['علّم الكل كمقروء','Mark all as read'], nt_status:['طلب {id}: {s}','Order {id}: {s}'], nt_rx:['طلب {id}: {s}','Order {id}: {s}'], nt_msg:['رسالة جديدة في طلب {id}','New message on order {id}'], nt_new:['طلب جديد {id}','New order {id}'], nt_newrx:['طلب جديد {id} ومعاه روشتة','New order {id} with a prescription'], nt_note:['الإشعارات بتظهر هنا وانت فاتح الموقع وبتتحدث كل نص دقيقة. مفيش رسايل على الموبايل.','Notifications show here while the site is open and refresh every 30 seconds. No phone messages.']
+});
+Object.assign(TX, {
+ph_open_now:['مفتوح الآن','Open now'], ph_closed_now:['مقفول دلوقتي','Closed now'],
+ph_hours:['من {a} لـ {b}','{a} to {b}'], ph_call:['اتصل','Call'],
+dlv_tag:['توصيل','Delivery'], pick_tag:['استلام من الفرع','Pickup at the branch'],
+dlv_fee_short:['التوصيل {n} جنيه','Delivery {n} EGP'],
+dlv_fee_ask:['رسوم التوصيل تحددها الصيدلية وتتأكد عند قبول الطلب.','The pharmacy sets the delivery fee and confirms it when it accepts the order.'],
+od_sum_fee:['الإجمالي: {n} جنيه (شامل التوصيل {f} جنيه)','Total: {n} EGP (includes {f} EGP delivery)'],
+set_h:['بيانات الصيدلية','Pharmacy details'],
+set_phone:['تليفون الصيدلية','Pharmacy phone'], set_open:['يفتح الساعة','Opens at'], set_close:['يقفل الساعة','Closes at'],
+set_closed_days:['أيام الإجازة (الصيدلية مقفولة فيها)','Closed days'], set_h24:['شغال 24 ساعة','Open 24 hours'],
+set_fee:['رسوم التوصيل (جنيه)','Delivery fee (EGP)'], set_radius:['نطاق التوصيل (كم)','Delivery radius (km)'],
+set_save:['حفظ البيانات','Save details'], set_saved:['اتحفظت.','Saved.'],
+set_bad_time:['الوقت لازم يكون زي 09:00 أو 23:30.','Times must look like 09:00 or 23:30.'],
+set_bad_num:['الأرقام لازم تكون صفر أو أكتر.','Numbers must be zero or more.'],
+set_bad_phone:['رقم التليفون لازم يبدأ بـ 0 ويكون 10 أو 11 رقم.','The phone must start with 0 and be 10 or 11 digits.'],
+d0:['الأحد','Sun'], d1:['الاثنين','Mon'], d2:['الثلاثاء','Tue'], d3:['الأربعاء','Wed'], d4:['الخميس','Thu'], d5:['الجمعة','Fri'], d6:['السبت','Sat'],
+sh_search:['ابحث في النواقص بالاسم أو المادة الفعالة…','Search shortages by name or ingredient…'],
+sh_count:['{n} دواء','{n} medicines'], pg_prev:['السابق','Previous'], pg_next:['التالي','Next'], pg_of:['صفحة {a} من {b}','Page {a} of {b}'],
+eye_show:['إظهار كلمة المرور','Show password'], eye_hide:['إخفاء كلمة المرور','Hide password'],
+notify_me:['بلغني لما يرجع','Notify me when it is back'], notify_ok:['هنبلغك أول ما الدوا يرجع عند الصيدلية دي.','We will let you know as soon as this pharmacy has it again.'],
+notify_need:['سجّل دخول عشان نبلغك.','Sign in so we can notify you.'], notify_fail:['مقدرناش نسجل الطلب. جرّب تاني.','Could not save the request. Try again.'],
+fp_link:['نسيت كلمة المرور؟','Forgot your password?'],
+recover_h:['استعادة كلمة المرور','Reset your password'],
+recover_note:['اكتب الإيميل اللي على حسابك، وهنبعتلك رابط تغيّر بيه كلمة المرور. الحسابات اللي بتدخل باسم مستخدم بس ملهاش إيميل حقيقي، فلو مش عارف الإيميل كلّم الإدارة تغيّرلك كلمة المرور.','Enter the email on your account and we will send you a link to set a new password. Accounts that only have a username have no real email, so if you do not have one, ask the admin to reset it for you.'],
+recover_btn:['ابعت الرابط','Send the link'], recover_sent:['لو الإيميل ده على حساب، الرابط اتبعت. شوف بريدك (وكمان السبام).','If that email is on an account, the link has been sent. Check your inbox and spam.'],
+recover_bad:['اكتب إيميل صحيح.','Enter a valid email.'],
+newpass_h:['كلمة مرور جديدة','New password'], newpass_btn:['احفظ كلمة المرور','Save the password'],
+newpass_ok:['كلمة المرور اتغيرت. تقدر تدخل بيها دلوقتي.','Your password is changed. You can sign in with it now.'],
+newpass_bad:['كلمة المرور 6 حروف على الأقل.','The password needs 6+ characters.'],
+newpass_none:['الرابط ده انتهت صلاحيته أو مش صحيح. اطلب رابط جديد.','This link is expired or not valid. Request a new one.']
+});
+Object.assign(TX, {
+ad_reset_h:['تغيير كلمة مرور حساب','Change an account password'],
+ad_reset_note:['للحسابات اللي ملهاش إيميل حقيقي (زي حسابات الصيدليات). اكتب كلمة مرور جديدة وادّيها لصاحب الحساب.','For accounts with no real email (such as the pharmacist accounts). Type a new password and give it to the account owner.'],
+ad_reset_acct:['الحساب','Account'], ad_reset_pw:['كلمة مرور جديدة (6 على الأقل)','New password (6+)'],
+ad_reset_go:['غيّر كلمة المرور','Change the password'],
+ad_reset_ok:['كلمة المرور اتغيرت. ادّيها لصاحب الحساب.','Password changed. Give it to the account owner.'],
+ad_reset_fail:['مش عرفنا نغيّر كلمة المرور. اتأكد إن دالة admin-reset معمولها Deploy.','Could not change the password. Make sure the admin-reset function is deployed.'],
+nt_push_on:['الإشعارات على الموبايل اتفعّلت.','Phone notifications are on.'],
+nt_push_off:['هنبلغك هنا في الموقع. لو عايز إشعار على الموبايل، اسمح بالإشعارات من المتصفح.','We will tell you here on the site. For a phone notification, allow notifications in the browser.'],
+nt_push_ios:['على الآيفون: ضيف الموقع للشاشة الرئيسية الأول، وبعدها الإشعارات هتشتغل.','On iPhone: add the site to your home screen first, then notifications work.']
 });
 function t(k, v){
   var a = TX[k]; var s = a ? a[LANG === 'ar' ? 0 : 1] : k;
@@ -156,6 +239,26 @@ function t(k, v){
 function nmRaw(o, f){ var a = LANG === 'ar'; var v = f ? o[f + (a ? 'Ar' : 'En')] : (a ? o.ar : o.en); return v === undefined || v === null ? '' : String(v); }
 function nm(o, f){ return esc(nmRaw(o, f)); }
 function num(n){ return LANG === 'ar' ? String(n).replace(/\d/g, function(d){return '٠١٢٣٤٥٦٧٨٩'[d];}) : String(n); }
+/* جمع عربي سليم: ١ صيدلية / صيدليتين / ٣ صيدليات / ١١ صيدلية */
+function arPlural(n, one, two, few, many){
+  var m = Math.abs(n) % 100;
+  if (m === 1) return one;
+  if (m === 2) return two;
+  if (m >= 3 && m <= 10) return few;
+  return many;
+}
+function phWord(n){ return arPlural(n, t('ar_one_ph'), t('ar_two_ph'), num(n) + ' صيدليات', num(n) + ' صيدلية'); }
+/* "متوفر في صيدليتين من ٣ صيدليات" بدل "متوفر في ٢ من ٣ صيدليات" */
+function sumLine(kind, n, total){
+  if (LANG !== 'ar') return t(kind === 'ok' ? 'sum_ok' : kind === 'low' ? 'sum_low' : 'sum_bad', {n:num(n), t:num(total)});
+  if (!n) return t('sum_bad');
+  var tail = (total > 1 && n < total) ? ' من ' + phWord(total) : '';
+  return (kind === 'ok' ? 'متوفر في ' : 'على وشك النفاد: كمية قليلة في ') + phWord(n) + tail;
+}
+function availN(n){
+  if (LANG !== 'ar') return t('avail_n', {n:num(n)});
+  return 'في ' + phWord(n);
+}
 function fs(x){
   var s = String(x.strength || '');
   if (LANG === 'ar') s = s.replace('mcg','مكجم').replace('mg','مجم').replace(/(\d) g$/,'$1 جم');
@@ -165,7 +268,13 @@ function el(id){ return document.getElementById(id); }
 function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 function medById(id){ for (var i=0;i<MEDS.length;i++) if (MEDS[i].id===id) return MEDS[i]; return null; }
 function phById(id){ for (var i=0;i<PHARMACIES.length;i++) if (PHARMACIES[i].id===id) return PHARMACIES[i]; return null; }
-function formName(m){ return FORMS[m.form] && m.form !== 'other' ? nm(FORMS[m.form]) : esc(m.formLabel || (FORMS[m.form] ? nmRaw(FORMS[m.form]) : '')); }
+function deliveryOn(pid){ var p = phById(pid); return !p || p.delivery !== false; }
+function formName(m){
+  if (m.form && m.form !== 'other' && FORMS[m.form]) return nm(FORMS[m.form]);
+  var k = formKeyFor(m.formLabel || '');
+  if (k !== 'other' && FORMS[k]) return nm(FORMS[k]);
+  return esc(m.formLabel || (m.form && FORMS[m.form] ? nmRaw(FORMS[m.form]) : '') || '');
+}
 function ingName(m){ return ING[m.ing] ? nm(ING[m.ing]) : esc(m.ingLabel || '-'); }
 function jget(k, d){ try { var v = JSON.parse(localStorage.getItem(k)); return v === null ? d : v; } catch(e){ return d; } }
 function jset(k, v){ localStorage.setItem(k, JSON.stringify(v)); }
@@ -173,11 +282,9 @@ function jset(k, v){ localStorage.setItem(k, JSON.stringify(v)); }
 /* ============ data layer: sample data + data entered by pharmacists ============ */
 var LOWQ = 5, MEDS = [], PHARMACIES = [], CITY = {};
 function copy(o){ var r = {}; for (var k in o) r[k] = o[k]; return r; }
-function sampleOn(){ return DBC.sample !== false; }
 function loadData(){
-  var so = sampleOn();
-  MEDS = (so ? SAMPLE_MEDS.map(function(m){ var c = copy(m); c.sample = true; return c; }) : []).concat(DBC.meds);
-  PHARMACIES = (so ? SAMPLE_PH.map(function(p){ var c = copy(p); c.sample = true; return c; }) : []).concat(DBC.phs);
+  MEDS = DBC.meds.slice();
+  PHARMACIES = DBC.phs.slice();
   CITY = copy(CITIES);
   DBC.phs.forEach(function(p){ if (!CITY[p.city]) CITY[p.city] = {en: p.cityLabel || p.city, ar: p.cityLabel || p.city}; });
 }
@@ -190,6 +297,7 @@ function cityKeyFor(label){
 function getOv(){ return DBC.stock; }
 function recOf(pid, mid){ var o = DBC.stock; return (o[pid] && o[pid][mid]) || null; }
 function syncErr(e){ try { toast(t('sync_err') + (e && e.message ? ': ' + e.message : '')); } catch(x){} }
+function saveErr(e){ var m = String((e && e.message) || ''); if (/set_my_pharmacy|does not exist|schema cache/i.test(m)) { try { toast(t('sql_need')); } catch(x){} } else syncErr(e); }
 function setRec(pid, mid, rec){
   var o = DBC.stock; o[pid] = o[pid] || {};
   if (rec === null){
@@ -205,14 +313,6 @@ function qStatus(q){ return q <= 0 ? 'out' : (q <= LOWQ ? 'low' : 'in'); }
 function stockOf(pid, mid){
   var r = recOf(pid, mid);
   if (r) return qStatus(r.q);
-  var p = phById(pid), m = medById(mid);
-  if (p && m && p.sample && m.sample){
-    if (ALL_OUT.indexOf(mid) > -1) return 'out';
-    if (SCARCE[mid]) return SCARCE[mid] === pid ? 'low' : 'out';
-    if (p.out.indexOf(mid) > -1) return 'out';
-    if (p.low.indexOf(mid) > -1) return 'low';
-    return 'in';
-  }
   return 'na';
 }
 function priceAt(pid, mid){
@@ -270,6 +370,10 @@ function formKeyFor(label){
   if (/inj|amp|حقن|امبول/.test(n)) return 'inj';
   if (/cream|oint|gel|كريم|مرهم|جل/.test(n)) return 'cream';
   if (/drop|نقط|قطره/.test(n)) return 'drops';
+  if (/suppos|لبوس|تحاميل/.test(n)) return 'supp';
+  if (/lotion|غسول|شامبو/.test(n)) return 'lotion';
+  if (/sachet|powder|أكياس|اكياس|مسحوق|فوار/.test(n)) return 'powder';
+  if (/spray|سبراي|بخاخ/.test(n)) return 'inhaler';
   return 'other';
 }
 function cleanStr(s, max){ return String(s === undefined || s === null ? '' : s).replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, max || 80); }
@@ -343,7 +447,9 @@ function search(query){
   if (!q) return [];
   var qt = q.split(' '), out = [];
   MEDS.forEach(function(m){
-    var words = norm([m.en, m.ar, ING[m.ing].en, ING[m.ing].ar, m.strength].join(' ')).split(' ');
+    /* مادة فعالة مش من القايمة كانت بتكسر البحث كله — بنرجع لاسمها زي ما هو */
+    var ing = ING[m.ing] || {en:m.ingLabel || '', ar:m.ingLabel || ''};
+    var words = norm([m.en, m.ar, ing.en, ing.ar, m.ingLabel || '', m.strength].join(' ')).split(' ');
     var total = 0, ok = true;
     qt.forEach(function(tok){ var s = tokenScore(tok, words); if (!s) ok = false; total += s; });
     if (ok) out.push({m:m, score: total / qt.length});
@@ -354,7 +460,7 @@ function search(query){
 
 /* ============ accounts (browser-only: not real security) ============ */
 /* ============ Supabase connection (shared database + accounts) ============ */
-var DBC = {meds:[], phs:[], stock:{}, sample:true, orders:[], msgs:[], accts:[]};
+var DBC = {meds:[], phs:[], stock:{}, orders:[], msgs:[], accts:[]};
 function sbJson(url, method, headers, body){
   return fetch(url, {method:method, headers:headers, body: body === undefined ? undefined : JSON.stringify(body)}).then(function(r){
     return r.text().then(function(tx){
@@ -416,23 +522,35 @@ function signOut(){
   try { var s = sess(); if (s) authCall('/logout', {}).catch(function(){}); } catch(e){}
   localStorage.removeItem('ty_sess'); localStorage.removeItem('ty_user');
 }
+var PH_COLS = 'id,owner,name,city,area,map_url,lat,lng,delivery,phone,open_time,close_time,closed_days,h24,delivery_fee,delivery_radius_km';
+function phObj(p){
+  var days = [];
+  if (p.closed_days !== null && p.closed_days !== undefined && String(p.closed_days) !== ''){
+    String(p.closed_days).split(',').forEach(function(x){ var d = parseInt(x, 10); if (!isNaN(d) && d >= 0 && d <= 6 && days.indexOf(d) < 0) days.push(d); });
+  }
+  return {id:p.id, owner:p.owner, en:p.name, ar:p.name, areaEn:p.area || '', areaAr:p.area || '', city:cityKeyFor(p.city), cityLabel:p.city,
+    map:p.map_url || '', lat:numOrNull(p.lat), lng:numOrNull(p.lng), delivery:(p.delivery === false ? false : true),
+    phone:p.phone || '', open:(p.open_time ? String(p.open_time).slice(0, 5) : ''), close:(p.close_time ? String(p.close_time).slice(0, 5) : ''),
+    closed:days, h24:!!p.h24, fee:numOrNull(p.delivery_fee), radius:numOrNull(p.delivery_radius_km)};
+}
 function loadPublic(){
   return Promise.all([
-    rest('settings', 'select=key,value'),
-    restAll('pharmacies', 'select=id,owner,name,city,area,map_url,lat,lng&order=created_at'),
+    restAll('pharmacies', 'select=' + PH_COLS + '&order=created_at').catch(function(){
+      return restAll('pharmacies', 'select=id,owner,name,city,area,map_url,lat,lng,delivery&order=created_at').catch(function(){
+        return restAll('pharmacies', 'select=id,owner,name,city,area,map_url,lat,lng&order=created_at').then(function(rows){ rows.forEach(function(r){ r.delivery = true; }); return rows; });
+      });
+    }),
     restAll('meds', 'select=id,name,ingredient,strength,form_label,price&order=created_at'),
     restAll('stock', 'select=pharmacy_id,med_id,qty,price,updated_at')
   ]).then(function(r){
-    DBC.sample = true;
-    (r[0] || []).forEach(function(x){ if (x.key === 'sample') DBC.sample = x.value !== 'off'; });
-    DBC.phs = r[1].map(function(p){ return {id:p.id, owner:p.owner, en:p.name, ar:p.name, areaEn:p.area || '', areaAr:p.area || '', city:cityKeyFor(p.city), cityLabel:p.city, map:p.map_url || '', lat:(p.lat === null || p.lat === undefined ? null : +p.lat), lng:(p.lng === null || p.lng === undefined ? null : +p.lng), h24:false, ago:0}; });
-    DBC.meds = r[2].map(medObj);
+    DBC.phs = (r[0] || []).map(phObj);
+    DBC.meds = r[1].map(medObj);
     DBC.stock = {};
-    r[3].forEach(function(x){ DBC.stock[x.pharmacy_id] = DBC.stock[x.pharmacy_id] || {}; DBC.stock[x.pharmacy_id][x.med_id] = {q:x.qty, p:(x.price === null ? null : +x.price), t:Date.parse(x.updated_at)}; });
+    r[2].forEach(function(x){ DBC.stock[x.pharmacy_id] = DBC.stock[x.pharmacy_id] || {}; DBC.stock[x.pharmacy_id][x.med_id] = {q:x.qty, p:(x.price === null ? null : +x.price), t:Date.parse(x.updated_at)}; });
   });
 }
 function rowToOrder(r){
-  return {id:r.id, med:r.med_id, ph:r.pharmacy_id, qty:r.qty, addr:r.address, who:r.customer_name, phone:r.customer_phone || '', price:(r.unit_price === null ? null : +r.unit_price),
+  return {id:r.id, med:r.med_id, ph:r.pharmacy_id, qty:r.qty, addr:r.address, items:(r.items || null), fulfil:(r.fulfil || ''), who:r.customer_name, phone:r.customer_phone || '', price:(r.unit_price === null ? null : +r.unit_price),
     mn:{en:r.med_name, ar:r.med_name_ar || r.med_name, strength:r.med_strength || ''}, pn:{en:r.pharmacy_name, ar:r.pharmacy_name_ar || r.pharmacy_name, areaEn:r.pharmacy_area || '', areaAr:r.pharmacy_area_ar || r.pharmacy_area || ''},
     status:r.status, times:r.times || [], t:Date.parse(r.created_at), pay:r.payment || 'cod', eta:(r.eta_min === null || r.eta_min === undefined ? null : r.eta_min), rx:r.rx_path || '', rxs:r.rx_status || '', rxn:r.rx_note || '', via:r.pay_via || '', ref:r.pay_ref || '', paid:!!r.paid};
 }
@@ -460,7 +578,7 @@ function gate(roles){
   var ok = hasRole(roles);
   var c = el('content'), g = el('gateMsg');
   if (c) c.style.display = ok ? '' : 'none';
-  if (g){ g.style.display = ok ? 'none' : ''; g.innerHTML = '<p>'+t('need_in')+'</p><a class="btn" href="index.html?stay=1">'+t('need_go')+'</a>'; }
+  if (g){ g.style.display = ok ? 'none' : ''; g.innerHTML = '<p>'+t('need_in')+'</p><a class="btn" href="login.html">'+t('need_go')+'</a>'; }
   return ok;
 }
 
@@ -474,6 +592,62 @@ function distKm(a, b){
   return 2 * 6371 * Math.asin(Math.sqrt(x));
 }
 function phDist(p){ return (USERLOC && p && typeof p.lat === 'number' && typeof p.lng === 'number') ? distKm(USERLOC, p) : null; }
+function hm2(s){ var m = /^(\d{1,2}):(\d{2})/.exec(String(s || '')); return m ? (+m[1]) * 60 + (+m[2]) : null; }
+/* true = open now, false = closed now, null = the pharmacy has not set its hours */
+function phOpen(p){
+  if (!p) return null;
+  if (p.h24) return true;
+  var o = hm2(p.open), c = hm2(p.close);
+  if (o === null || c === null) return null;
+  var d = new Date();
+  if (p.closed && p.closed.indexOf(d.getDay()) > -1) return false;
+  var m = d.getHours() * 60 + d.getMinutes();
+  if (c === o) return true;
+  return c > o ? (m >= o && m < c) : (m >= o || m < c);
+}
+function phHoursTxt(p){ if (!p) return ''; if (p.h24) return t('h24'); return (p.open && p.close) ? t('ph_hours', {a:esc(p.open), b:esc(p.close)}) : ''; }
+function phTags(p){
+  var h = '';
+  if (p.h24) h += '<span class="tag">' + t('h24') + '</span>';
+  var op = phOpen(p);
+  if (op === true) h += '<span class="tag ok">' + t('ph_open_now') + '</span>';
+  else if (op === false) h += '<span class="tag off">' + t('ph_closed_now') + '</span>';
+  return h;
+}
+function phCall(p){ return (p && p.phone) ? ' <a class="maplink" href="tel:' + esc(p.phone) + '">' + t('ph_call') + '</a>' : ''; }
+function dlvFee(pid){ var p = phById(pid); return (p && p.fee !== null && p.fee !== undefined && !isNaN(p.fee)) ? +p.fee : null; }
+function numOrNull(v){ return (v === null || v === undefined || v === '' || isNaN(+v)) ? null : +v; }
+var DAYS = [0, 1, 2, 3, 4, 5, 6];
+/* ---- Web Push: تسجيل الجهاز عشان "بلغني" يوصل إشعار على الموبايل ---- */
+function pushSupported(){ return ('serviceWorker' in navigator) && ('PushManager' in window) && !!window.VAPID_PUBLIC; }
+function b64ToU8(s){
+  var pad = '='.repeat((4 - (s.length % 4)) % 4), b = atob((s + pad).replace(/-/g, '+').replace(/_/g, '/')), out = new Uint8Array(b.length), i;
+  for (i = 0; i < b.length; i++) out[i] = b.charCodeAt(i);
+  return out;
+}
+function askPush(){
+  if (!pushSupported()) return Promise.resolve(false);
+  var s = sess(); if (!s) return Promise.resolve(false);
+  return navigator.serviceWorker.ready.then(function(reg){
+    return reg.pushManager.getSubscription().then(function(sub){
+      if (sub) return sub;
+      return Notification.requestPermission().then(function(p){
+        if (p !== 'granted') return null;
+        return reg.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:b64ToU8(window.VAPID_PUBLIC)});
+      });
+    }).then(function(sub){
+      if (!sub) return false;
+      var j = sub.toJSON(), k = j.keys || {};
+      return rest('push_subs', 'on_conflict=endpoint', {method:'POST', prefer:'resolution=merge-duplicates,return=minimal',
+        body:{customer:s.uid, endpoint:j.endpoint, p256dh:k.p256dh || '', auth:k.auth || ''}}).then(function(){ return true; });
+    });
+  }).catch(function(){ return false; });
+}
+function edgeCall(fn, body){
+  var s = sess();
+  return sbJson((window.EDGE || (SUPABASE_URL + '/functions/v1')) + '/' + fn, 'POST',
+    {apikey:SUPABASE_KEY, 'Content-Type':'application/json', Authorization:'Bearer ' + (s ? s.access_token : '')}, body);
+}
 function etaOf(km){ if (km === null) return null; var lo = Math.round((15 + km * 4) / 5) * 5; return {a:lo, b:lo + 15}; }
 function etaText(km){ var e = etaOf(km); return e ? t('eta_short', {a:num(e.a), b:num(e.b)}) : ''; }
 function kmText(km){ return t('km', {n:num(km < 10 ? km.toFixed(1) : Math.round(km))}); }
@@ -604,14 +778,58 @@ function notifScan(){
 /* ============ orders ============ */
 var STEPS = 5, FEE = 20;
 function orders(){ return DBC.orders; }
+/* ============ cart (one pharmacy per order) ============ */
+var CART = jget('ty_cart', {ph:null, items:[]});
+if (!CART || !CART.items) CART = {ph:null, items:[]};
+function cartSave(){ jset('ty_cart', CART); paintCart(); }
+function cartCount(){ var n = 0; CART.items.forEach(function(x){ n += x.q; }); return n; }
+function cartPrice(mid){
+  var pr = priceAt(CART.ph, mid);
+  if (pr === null || pr === undefined){ var m = medById(mid); pr = m && m.price !== null ? m.price : 0; }
+  return pr;
+}
+function cartTotal(){ var t = 0; CART.items.forEach(function(x){ t += cartPrice(x.m) * x.q; }); return t; }
+function cartAdd(pid, mid){
+  if (CART.ph && CART.ph !== pid && CART.items.length && !confirm(t('cart_other'))) return false;
+  if (CART.ph !== pid){ CART.ph = pid; CART.items = []; }
+  var f = null;
+  CART.items.forEach(function(x){ if (x.m === mid) f = x; });
+  if (f) f.q = Math.min(20, f.q + 1); else CART.items.push({m:mid, q:1});
+  cartSave(); return true;
+}
+function cartSetQty(mid, q){ CART.items.forEach(function(x){ if (x.m === mid) x.q = Math.max(0, Math.min(20, q)); }); CART.items = CART.items.filter(function(x){ return x.q > 0; }); if (!CART.items.length) CART.ph = null; cartSave(); }
+function cartRemove(mid){ CART.items = CART.items.filter(function(x){ return x.m !== mid; }); if (!CART.items.length) CART.ph = null; cartSave(); }
+function cartClear(){ CART.ph = null; CART.items = []; cartSave(); }
+function paintCart(){
+  var bar = el('cartBar'); if (!bar) return;
+  var n = cartCount();
+  if (!n){ bar.className = 'cartbar'; bar.innerHTML = ''; return; }
+  bar.className = 'cartbar show';
+  bar.innerHTML = '<div class="wrap"><b>'+t('cart_n', {n:num(n)})+'</b> <span class="cartsum">'+num(cartTotal())+' '+t('egp')+'</span>'+
+    '<button type="button" class="btn small" id="cartOpen">'+t('cart_open')+'</button>'+
+    '<button type="button" class="btn small ghost" id="cartClear">'+t('cart_clear')+'</button></div>';
+}
+
 function createOrder(mid, pid, qty, addr, opt){
   opt = opt || {};
-  var u = user(), m = medById(mid), p = phById(pid), s = sess();
-  var id = 'TY-' + (100000 + Math.floor(Math.random() * 899999)), price = priceAt(pid, mid), now = Date.now();
-  var e = etaOf(phDist(p));
-  var row = {id:id, customer:s.uid, customer_name:u.name, customer_phone:u.phone || null, pharmacy_id:pid, med_id:mid, qty:qty, address:addr, unit_price:price,
-    med_name:m.en, med_name_ar:m.ar, med_strength:m.strength || '', pharmacy_name:p.en, pharmacy_name_ar:p.ar, pharmacy_area:p.areaEn || '', pharmacy_area_ar:p.areaAr || '', status:0, times:[now],
-    payment:opt.pay === 'transfer' ? 'transfer' : 'cod', eta_min:e ? e.b : null};
+  var u = user(), p = phById(pid), s = sess();
+  var raw = (opt.items && opt.items.length) ? opt.items : [{m:mid, q:qty}];
+  var lines = [], tq = 0;
+  raw.forEach(function(it){
+    var m = medById(it.m) || {en:'?', ar:'?', strength:'', price:0};
+    var q = Math.max(1, Math.min(20, parseInt(it.q, 10) || 1));
+    var pr = priceAt(pid, it.m);
+    if (pr === null || pr === undefined) pr = (m.price === null || m.price === undefined) ? null : m.price;
+    lines.push({m:it.m, q:q, p:pr, n:m.en, a:m.ar, s:m.strength || ''});
+    tq += q;
+  });
+  var first = lines[0], fm = medById(first.m) || {en:'?', ar:'?', strength:''};
+  var id = 'TY-' + (100000 + Math.floor(Math.random() * 899999)), now = Date.now();
+  var dlv = opt.fulfil !== 'pickup' && deliveryOn(pid), e = dlv ? etaOf(phDist(p)) : null;
+  var row = {id:id, customer:s.uid, customer_name:u.name, customer_phone:u.phone || null, pharmacy_id:pid, med_id:first.m, qty:tq, address:(addr || t('pickup_addr')), unit_price:first.p,
+    med_name:fm.en, med_name_ar:fm.ar, med_strength:fm.strength || '', pharmacy_name:p.en, pharmacy_name_ar:p.ar, pharmacy_area:p.areaEn || '', pharmacy_area_ar:p.areaAr || '', status:0, times:[now],
+    payment:opt.pay === 'transfer' ? 'transfer' : 'cod', eta_min:e ? e.b : null, fulfil:dlv ? 'delivery' : 'pickup'};
+  if (lines.length > 1) row.items = lines;
   if (opt.pay === 'transfer'){ row.pay_via = opt.via; row.pay_ref = cleanStr(opt.ref, 60); row.paid = false; }
   if (opt.pay === 'card' && !PAY_CARD_READY) return Promise.reject(new Error(t('od_pay_card_h')));
   var up = Promise.resolve();
@@ -623,20 +841,67 @@ function createOrder(mid, pid, qty, addr, opt){
     row.created_at = new Date(now).toISOString(); DBC.orders.unshift(rowToOrder(row)); return id;
   });
 }
+
+/* RPC مش موجود = SQL لسه متشغّلش: نرجّع للطريقة القديمة ونقول للمستخدم */
+function rpcMissing(e){
+  var m = String((e && e.message) || '') + ' ' + String((e && e.code) || '');
+  return /does not exist|schema cache|PGRST202|42883|set_my_pharmacy/i.test(m);
+}
+
 function advanceOrder(id){
-  DBC.orders.forEach(function(o){
-    if (o.id === id && o.status < STEPS - 1 && o.rxs !== 'pending' && o.rxs !== 'rejected' && !(o.pay === 'transfer' && !o.paid)){
-      o.status++; o.times[o.status] = Date.now();
-      rest('orders', 'id=eq.' + encodeURIComponent(id), {method:'PATCH', prefer:'return=minimal', body:{status:o.status, times:o.times}}).catch(syncErr);
-    }
+  var o = findOrder(id); if (!o) return Promise.resolve();
+  var from = o.status;
+  if (from >= STEPS - 1 || o.rxs === 'pending' || o.rxs === 'rejected' || (o.pay === 'transfer' && !o.paid)) return Promise.resolve();
+  return rpc('advance_order', {p_order_id:id, p_from:from}).then(function(nv){
+    o.status = (typeof nv === 'number') ? nv : from + 1;
+    o.times = o.times || []; o.times[o.status] = Date.now();
+  }).catch(function(e){
+    if (!rpcMissing(e)){ syncErr(e); return; }
+    o.status = from + 1; o.times = o.times || []; o.times[o.status] = Date.now();
+    rest('orders', 'id=eq.' + encodeURIComponent(id), {method:'PATCH', prefer:'return=minimal', body:{status:o.status, times:o.times}}).catch(syncErr);
+    try { toast(t('sql_need')); } catch(x){}
   });
 }
+
+function cancelOrder(id){
+  var o = findOrder(id); if (!o) return Promise.resolve();
+  if (o.status !== 0){ toast(t('cancel_late')); return Promise.resolve(); }
+  if (!confirm(t('cancel_q'))) return Promise.resolve();
+  return rpc('cancel_order', {p_order_id:id}).then(function(){
+    o.status = 5; o.times = o.times || []; o.times[5] = Date.now();
+    toast(t('cancel_ok')); ordersRerender();
+  }).catch(function(e){
+    if (!rpcMissing(e)){ syncErr(e); return; }
+    o.status = 5; o.times = o.times || []; o.times[5] = Date.now();
+    rest('orders', 'id=eq.' + encodeURIComponent(id), {method:'PATCH', prefer:'return=minimal', body:{status:5, times:o.times}}).catch(syncErr);
+    try { toast(t('sql_need')); } catch(x){}
+    ordersRerender();
+  });
+}
+
 
 function ordMed(o){ return o.mn || medById(o.med) || {en:'?', ar:'?', strength:''}; }
 function mapLink(u){ return (u && /^https:\/\//.test(u)) ? ' <a class="maplink" href="'+esc(u)+'" target="_blank" rel="noopener"><svg width="13" height="15" viewBox="0 0 13 15" aria-hidden="true"><path d="M6.5 0A5.5 5.5 0 0 0 1 5.5C1 9.4 6.5 15 6.5 15S12 9.4 12 5.5A5.5 5.5 0 0 0 6.5 0zm0 7.6a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2z" fill="currentColor"/></svg> '+t('map_open')+'</a>' : ''; }
 function ordPh(o){ return o.pn || phById(o.ph) || {en:'?', ar:'?', areaEn:'', areaAr:''}; }
 function unitPrice(o){ var m = medById(o.med); return (o.price !== null && o.price !== undefined) ? o.price : (m && m.price ? m.price : 0); }
-function orderTotal(o){ return unitPrice(o) * o.qty + FEE; }
+/* سطور الطلب: سلة (items) أو دواء واحد */
+function ordLines(o){
+  if (o.items && o.items.length) return o.items;
+  var m = ordMed(o);
+  return [{m:o.med, q:o.qty, p:unitPrice(o), n:m.en, a:m.ar, s:m.strength || ''}];
+}
+function linePrice(x, o){ return (x.p === null || x.p === undefined) ? (o ? unitPrice(o) : 0) : +x.p; }
+function lineName(x, o){
+  if (x.n) return {en:x.n, ar:x.a || x.n, strength:x.s || ''};
+  return medById(x.m) || ordMed(o);
+}
+/* استلام من الصيدلية: اختيار العميل، وإلا إعداد الصيدلية */
+function orderPickup(o){ return o.fulfil ? o.fulfil === 'pickup' : !deliveryOn(o.ph); }
+function orderTotal(o){
+  var fee = orderPickup(o) ? 0 : FEE, t = 0;
+  ordLines(o).forEach(function(x){ t += linePrice(x, o) * (x.q || 0); });
+  return t + fee;
+}
 function fmtDate(ts){ return new Date(ts).toLocaleString(LANG === 'ar' ? 'ar-EG' : 'en-GB', {dateStyle:'medium', timeStyle:'short'}); }
 var SCOOT = '<svg viewBox="0 0 64 44" width="46" height="32" aria-hidden="true"><rect x="2" y="8" width="18" height="14" rx="4" fill="#14a09c"/><rect x="9" y="11" width="4" height="8" rx="1" fill="#fff"/><rect x="7" y="13" width="8" height="4" rx="1" fill="#fff"/><circle cx="34" cy="8" r="5" fill="#0b3563"/><path d="M26 14h12l5 12h-10l-3-5-4 5z" fill="#0b3563"/><path d="M12 28h30l6-2 4 2v4H14z" fill="#0b3563"/><circle cx="16" cy="36" r="6" fill="#0b3563"/><circle cx="48" cy="36" r="6" fill="#0b3563"/><circle cx="16" cy="36" r="2.4" fill="#fff"/><circle cx="48" cy="36" r="2.4" fill="#fff"/></svg>';
 function timeline(o){
@@ -649,13 +914,21 @@ function timeline(o){
 }
 function orderCard(o, withAdvance){
   var m = ordMed(o), p = ordPh(o), role = (user() || {}).role, blocked = o.rxs === 'pending' || o.rxs === 'rejected', unpaid = o.pay === 'transfer' && !o.paid;
-  var h = '<div class="card ord"><div class="ord-top"><div><b>'+nm(m)+' × '+num(o.qty)+'</b><div class="muted small">'+nm(p)+' · '+nm(p,'area')+mapLink((phById(o.ph) || {}).map)+'</div></div>'+
-    '<div class="ord-r"><span class="muted small">'+t('od_id')+'</span> <b>'+esc(o.id)+'</b><div class="muted small">'+esc(o.who)+'</div>'+(o.phone ? '<div class="small"><a href="tel:'+esc(o.phone)+'" dir="ltr"><b>'+esc(o.phone)+'</b></a></div>' : '')+'</div></div>'+timeline(o)+
+  var lines = ordLines(o), dead = o.status === 5;
+  var head = lines.length === 1 ? nm(lineName(lines[0], o)) + ' × ' + num(lines[0].q) : t('ord_items_n', {n:num(lines.length)});
+  var items = lines.length > 1 ? '<ul class="ordlines">' + lines.map(function(x){ var lm = lineName(x, o); return '<li><b>'+nm(lm)+'</b> <span class="muted small">'+esc(lm.strength || '')+'</span> <span>× '+num(x.q)+'</span> <span class="muted small">'+num(linePrice(x, o) * x.q)+' '+t('egp')+'</span></li>'; }).join('') + '</ul>' : '';
+  var h = '<div class="card ord'+(dead ? ' dead' : '')+'"><div class="ord-top"><div><b>'+head+'</b>'+items+'<div class="muted small">'+nm(p)+' · '+nm(p,'area')+mapLink((phById(o.ph) || {}).map)+'</div></div>'+
+    '<div class="ord-r"><span class="muted small">'+t('od_id')+'</span> <b>'+esc(o.id)+'</b><div class="muted small">'+esc(o.who)+'</div>'+(o.phone ? '<div class="small"><a href="tel:'+esc(o.phone)+'" dir="ltr"><b>'+esc(o.phone)+'</b></a></div>' : '')+'</div></div>'+
+    (dead ? '<p class="deadline"><b>'+t('os5')+'</b></p>' : timeline(o))+
+    '<p class="muted small"><b>'+t(orderPickup(o) ? 'fulfil_pick' : 'fulfil_dlv')+'</b>'+(orderPickup(o) ? '' : ': '+esc(o.addr || ''))+'</p>'+
     (o.eta && o.status < STEPS - 1 ? '<p class="muted small">'+t('or_eta', {n:num(o.eta)})+'</p>' : '')+
+
     '<p class="muted small">'+t('or_pay')+': '+t('pay_' + (o.pay || 'cod'))+(o.pay === 'transfer' ? ' ('+t('via_' + o.via)+(o.ref ? ', '+t('pay_ref_l')+': <b dir="ltr">'+esc(o.ref)+'</b>' : '')+') · <b>'+t(o.paid ? 'pay_ok' : 'pay_wait')+'</b>' : '')+(unpaid && role === 'pharmacist' ? ' <button type="button" class="btn small" data-paid="'+esc(o.id)+'">'+t('pay_confirm')+'</button>' : '')+'</p>'+rxBlock(o, role)+
     '<div class="ord-foot"><span>'+t('od_total')+': <b>'+num(orderTotal(o))+' '+t('egp')+'</b></span><span class="acts">';
   if (withAdvance){
-    h += blocked ? '<span class="muted small">'+t(o.rxs === 'pending' ? 'rx_review_first' : 'rx_rej_stop')+'</span>' : unpaid ? '<span class="muted small">'+t('pay_confirm_first')+'</span>' : o.status < STEPS - 1 ? '<button type="button" class="btn small" data-adv="'+esc(o.id)+'">'+t('next_step', {s:t('os'+(o.status+1))})+'</button>' : '<span class="pill in">'+t('done')+'</span>';
+    h += dead ? '<span class="pill out">'+t('os5')+'</span>' : blocked ? '<span class="muted small">'+t(o.rxs === 'pending' ? 'rx_review_first' : 'rx_rej_stop')+'</span>' : unpaid ? '<span class="muted small">'+t('pay_confirm_first')+'</span>' : o.status < STEPS - 1 ? '<button type="button" class="btn small" data-adv="'+esc(o.id)+'">'+t('next_step', {s:t('os'+(o.status+1))})+'</button>' : '<span class="pill in">'+t('done')+'</span>';
+  } else if (role === 'patient' && o.status === 0){
+    h += '<button type="button" class="btn small ghost" data-cancel="'+esc(o.id)+'">'+t('cancel_btn')+'</button>';
   }
   return h + '<a class="btn small ghost" href="receipt.html?o='+esc(o.id)+'">'+t('or_receipt')+'</a></span></div>'+chatBlock(o, role)+'</div>';
 }
@@ -809,25 +1082,95 @@ function download(name, text, mime){
   setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500);
 }
 
+/* ============ OCR: read a prescription photo inside the browser ============ */
+var OCR = {busy:false, worker:null, lang:'ara+eng'};
+var OCR_CDN = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
+function loadScript(src){
+  return new Promise(function(res, rej){
+    var x = document.createElement('script');
+    x.src = src; x.onload = function(){ res(); }; x.onerror = function(){ rej(new Error('cdn')); };
+    document.head.appendChild(x);
+  });
+}
+/* كلام الروشتة -> أسماء أدوية معروفة (بنستخدم نفس البحث اللي بيسامح الأخطاء) */
+function ocrScan(text){
+  var out = [], seen = {};
+  String(text || '').split(/[\n\r]+/).forEach(function(line){
+    var clean = line.replace(/[0-9٠-٩]/g, ' ').replace(/[^\u0600-\u06FFa-zA-Z\s.\-]/g, ' ').replace(/\s+/g, ' ').trim();
+    if (clean.length < 3) return;
+    var tries = [clean], w = clean.split(' ');
+    for (var i = 0; i < w.length; i++){
+      if (w[i].length >= 4) tries.push(w[i]);
+      if (i + 1 < w.length && w[i].length >= 3 && w[i + 1].length >= 3) tries.push(w[i] + ' ' + w[i + 1]);
+    }
+    for (var j = 0; j < tries.length; j++){
+      var t0 = tries[j]; if (t0.replace(/\s/g, '').length < 4) continue;
+      var r = search(t0);
+      if (r && r.length){
+        var m = r[0];
+        if (!seen[m.id]){ seen[m.id] = 1; out.push({m:m, raw:t0}); }
+        break;
+      }
+    }
+  });
+  return out.slice(0, 6);
+}
+function ocrPaint(text){
+  var st = el('rxStatus'), out = el('rxOut');
+  if (!st || !out) return;
+  var hits = ocrScan(text);
+  if (!String(text || '').trim()){ st.textContent = t('ocr_none'); out.innerHTML = ''; return; }
+  if (!hits.length){ st.textContent = t('ocr_nomatch'); out.innerHTML = ''; return; }
+  st.textContent = '';
+  out.innerHTML = '<p><b>'+t('ocr_found')+'</b></p><div class="ocrchips">' + hits.map(function(h){
+    return '<button type="button" class="chip" data-id="'+esc(h.m.id)+'">'+nm(h.m)+'</button>';
+  }).join('') + '</div>';
+}
+function runOCR(file){
+  var st = el('rxStatus'), out = el('rxOut'), btn = el('rxPick');
+  if (!st || !out) return Promise.resolve();
+  out.innerHTML = '';
+  if (!file) return Promise.resolve();
+  if (!/^image\//.test(file.type || '')){ st.textContent = t('ocr_img_only'); return Promise.resolve(); }
+  if (OCR.busy) return Promise.resolve();
+  OCR.busy = true; if (btn) btn.disabled = true;
+  st.textContent = t('ocr_wait');
+  return loadScript(OCR_CDN).then(function(){
+    if (!window.Tesseract) throw new Error('no-tesseract');
+    if (OCR.worker) return OCR.worker;
+    return Tesseract.createWorker(OCR.lang, 1).then(function(w){ OCR.worker = w; return w; });
+  }).then(function(w){
+    return w.recognize(file);
+  }).then(function(res){
+    var txt = (res && res.data && res.data.text) || '';
+    OCR.lastText = txt;
+    ocrPaint(txt);
+  }).catch(function(){
+    st.textContent = t('ocr_fail');
+  }).then(function(){
+    OCR.busy = false; if (btn) btn.disabled = false;
+  });
+}
+
 /* ============ layout ============ */
 function renderChrome(){
   var page = document.body.getAttribute('data-page'), u = user();
-  var links = [['home','finder.html','nav_find'],['short','shortages.html','nav_short'],['contact','contact.html','nav_contact']];
+  var links = [['home','finder.html','nav_find'],['map','map.html','nav_map'],['short','shortages.html','nav_short'],['contact','contact.html','nav_contact']];
   if (u && u.role === 'patient') links.push(['orders','orders.html','nav_orders'], ['health','health.html','nav_health']);
   if (u && u.role === 'pharmacist') links.push(['pharm','pharmacist.html','nav_ph']);
   if (u && u.role === 'admin') links.push(['admin','admin.html','nav_admin']);
   if (page === 'auth') links = [];
   var nav = links.map(function(l){ return '<a href="'+l[1]+'"'+(l[0]===page?' class="on"':'')+'>'+t(l[2])+'</a>'; }).join('');
   var auth = u ? '<span class="who">'+esc(u.name)+' <em>'+t('role_'+u.role)+'</em></span><button type="button" class="lang" id="outBtn">'+t('signout')+'</button>'
-               : '<a class="lang solid" href="index.html?stay=1">'+t('signin')+'</a>';
+               : '<a class="lang solid" href="login.html">'+t('signin')+'</a>';
   var bell = (u && (u.role === 'patient' || u.role === 'pharmacist')) ? '<span class="bellw"><button type="button" class="bellb" id="bell" aria-label="'+t('nt_h')+'"><svg width="18" height="20" viewBox="0 0 18 20" aria-hidden="true"><path d="M9 20a2.2 2.2 0 0 0 2.2-2.2H6.8A2.2 2.2 0 0 0 9 20zm7-6V9a7 7 0 0 0-5.2-6.8V1.5a1.8 1.8 0 0 0-3.6 0v.7A7 7 0 0 0 2 9v5L0 16v1h18v-1z" fill="currentColor"/></svg><b id="bellN" style="display:none"></b></button><div class="bellp" id="bellP"></div></span>' : '';
   el('hdr').innerHTML = '<header class="top"><div class="wrap bar">'+
     '<a class="brand" href="finder.html" aria-label="'+t('brand')+'"><img class="logo" src="logo.png" alt="'+t('brand')+'"></a>'+
     '<button type="button" class="burger" id="burger" aria-label="'+t('menu')+'" aria-expanded="false"><span></span><span></span><span></span></button>'+
     '<div class="panel" id="panel"><nav>'+nav+'</nav><div class="tools">'+bell+auth+'<button class="lang" id="langBtn" type="button">'+t('lang')+'</button></div></div></div></header>';
-  el('ftr').innerHTML = '<footer><div class="wrap"><img class="flogo" src="logo.png" alt=""><p class="safe">'+t('safety')+'</p>'+(sampleOn() ? '<p class="small">'+t('ftr_sample')+'</p>' : '')+'<p class="small"><a class="flink" href="about.html">'+t('nav_about')+'</a></p></div></footer>';
+  el('ftr').innerHTML = '<footer><div class="wrap"><img class="flogo" src="logo.png" alt=""><p class="safe">'+t('safety')+'</p>'+'<p class="small"><a class="flink" href="about.html">'+t('nav_about')+'</a></p></div></footer>';
   el('langBtn').onclick = function(){ LANG = LANG === 'ar' ? 'en' : 'ar'; localStorage.setItem('ty_lang', LANG); applyLang(); };
-  var ob = el('outBtn'); if (ob) ob.onclick = function(){ signOut(); location.href = 'index.html?stay=1'; };
+  var ob = el('outBtn'); if (ob) ob.onclick = function(){ signOut(); location.href = 'login.html'; };
   paintBell();
   el('burger').onclick = function(){ var o = el('panel').classList.toggle('open'); el('burger').setAttribute('aria-expanded', o); };
 }
@@ -847,6 +1190,8 @@ function applyLang(){
   for (i=0;i<n.length;i++) n[i].textContent = t(n[i].getAttribute('data-i18n'));
   n = document.querySelectorAll('[data-i18n-ph]');
   for (i=0;i<n.length;i++) n[i].setAttribute('placeholder', t(n[i].getAttribute('data-i18n-ph')));
+  n = document.querySelectorAll('[data-i18n-aria]');
+  for (i=0;i<n.length;i++) n[i].setAttribute('aria-label', t(n[i].getAttribute('data-i18n-aria')));
   fillCities();
   var P = PAGES[document.body.getAttribute('data-page')];
   if (P && P.render) P.render();
@@ -868,35 +1213,85 @@ function toast(msg){
 var PAGES = {};
 var curMed = null;
 
+var FILT = jget('ty_filt', {avail:false, near:false, max:'', sort:'dist'});
+if (!FILT || typeof FILT !== 'object') FILT = {avail:false, near:false, max:'', sort:'dist'};
+function filtSave(){ jset('ty_filt', FILT); }
+
 PAGES.home = {
+  mode: 'single', pharm: null, lines: [],
   init: function(){
-    el('q').addEventListener('input', function(){ curMed = null; PAGES.home.render(); });
-    el('city').addEventListener('change', PAGES.home.render);
-    el('searchForm').addEventListener('submit', function(e){ e.preventDefault(); var r = search(el('q').value); if (r.length) PAGES.home.pick(r[0].id); });
+    var P = PAGES.home;
+    el('q').addEventListener('input', function(){ curMed = null; P.render(); });
+    el('city').addEventListener('change', P.render);
+    el('searchForm').addEventListener('submit', function(e){ e.preventDefault(); var r = search(el('q').value); if (r.length) P.pick(r[0].id); });
     document.addEventListener('click', function(e){
-      var b = e.target.closest ? e.target.closest('[data-id]') : null;
-      if (b) PAGES.home.pick(b.getAttribute('data-id'));
-      var o = e.target.closest ? e.target.closest('[data-order]') : null;
-      if (o) PAGES.home.openOrder(o.getAttribute('data-order'));
-      if (e.target.closest && e.target.closest('[data-locate]')){
+      var T = function(sel){ return e.target.closest ? e.target.closest(sel) : null; }, b;
+      if ((b = T('[data-id]'))) P.pick(b.getAttribute('data-id'));
+      if ((b = T('[data-order]'))) P.openOrder(b.getAttribute('data-order'));
+      if ((b = T('[data-cart]'))){ if (cartAdd(b.getAttribute('data-cart'), curMed)) toast(t('cart_added')); return; }
+      if ((b = T('[data-ff]'))){
+        var f = b.getAttribute('data-ff');
+        if (f === 'reset'){ FILT = {avail:false, near:false, max:'', sort:FILT.sort}; }
+        else FILT[f] = !FILT[f];
+        filtSave(); P.result(); return;
+      }
+      if ((b = T('[data-lrm]'))){ var rm = b.getAttribute('data-lrm'); P.lines = P.lines.filter(function(x){ return x.m !== rm; }); if (P.mode === 'cart') cartRemove(rm); P.paintLines(); P.sum(); return; }
+      if (e.target.id === 'cartOpen'){ P.openCart(); return; }
+      if (e.target.id === 'cartClear'){ cartClear(); return; }
+      if (T('[data-locate]')){
         if (!navigator.geolocation){ toast(t('loc_deny')); return; }
-        navigator.geolocation.getCurrentPosition(function(pos){ USERLOC = {lat:Math.round(pos.coords.latitude * 1000) / 1000, lng:Math.round(pos.coords.longitude * 1000) / 1000}; jset('ty_loc', USERLOC); PAGES.home.render(); }, function(){ toast(t('loc_deny')); }, {timeout:10000, maximumAge:600000});
+        navigator.geolocation.getCurrentPosition(function(pos){ USERLOC = {lat:Math.round(pos.coords.latitude * 1000) / 1000, lng:Math.round(pos.coords.longitude * 1000) / 1000}; jset('ty_loc', USERLOC); P.render(); }, function(){ toast(t('loc_deny')); }, {timeout:10000, maximumAge:600000});
       }
       if (e.target.id === 'odCancel' || e.target.id === 'odBack' || e.target.id === 'odBox') el('odBox').style.display = 'none';
+      if ((b = T('[data-notify]'))){
+        var uu = user(), ss = sess();
+        if (!uu || !ss){ toast(t('notify_need')); setTimeout(function(){ location.href = 'login.html?next=' + encodeURIComponent('finder.html?m=' + (curMed || '')); }, 900); return; }
+        var mid = curMed, pid2 = b.getAttribute('data-notify');
+        rest('alerts', 'on_conflict=customer,med_id,pharmacy_id', {method:'POST', prefer:'resolution=merge-duplicates,return=minimal', body:{customer:ss.uid, med_id:mid, pharmacy_id:pid2}}).then(function(){
+          toast(t('notify_ok'));
+          askPush().then(function(on){ if (on) toast(t('nt_push_on')); });
+        }).catch(function(){ toast(t('notify_fail')); });
+        return;
+      }
     });
-    document.addEventListener('change', function(e){ if (e.target.name === 'odPay') el('odTr').style.display = e.target.value === 'transfer' ? '' : 'none'; });
-    el('odQty').addEventListener('change', function(){ var up = priceAt(el('odForm').getAttribute('data-ph'), el('odForm').getAttribute('data-med')); el('odSum').textContent = up !== null ? t('od_sum', {n:num(up * parseInt(el('odQty').value, 10) + FEE)}) : ''; });
+    document.addEventListener('change', function(e){
+      if (e.target.name === 'odPay') el('odTr').style.display = e.target.value === 'transfer' ? '' : 'none';
+      if (e.target.name === 'odFul') P.addrToggle();
+      if (e.target.id === 'fMax'){ FILT.max = toNum(e.target.value); filtSave(); P.result(); }
+      if (e.target.id === 'fSort'){ FILT.sort = e.target.value; filtSave(); P.result(); }
+      if (e.target.getAttribute && e.target.getAttribute('data-lq')){
+        var mid = e.target.getAttribute('data-lq'), q = Math.max(1, Math.min(20, parseInt(e.target.value, 10) || 1));
+        P.lines.forEach(function(x){ if (x.m === mid) x.q = q; });
+        if (P.mode === 'cart'){ cartSetQty(mid, q); if (!CART.items.length){ el('odBox').style.display = 'none'; return; } }
+        P.paintLines(); P.sum();
+      }
+    });
     el('odForm').addEventListener('submit', function(e){
       e.preventDefault();
-      var f = el('odForm'), addr = el('odAddr').value.trim(), file = el('odFile').files[0], btn = el('odGo'), er = el('odErr');
+      var file = el('odFile').files[0], btn = el('odGo'), er = el('odErr'), pid = P.pharm, lines = P.lines, dlv = P.isDlv(), addr = '';
       er.textContent = '';
-      if (!addr){ el('odAddr').focus(); return; }
-      btn.disabled = true;
+      if (!pid || !lines.length){ er.textContent = t('cart_empty'); return; }
+      if (dlv){
+        var st = cleanStr(el('odStreet').value, 80), ar = cleanStr(el('odArea').value, 60), bl = cleanStr(el('odBldg').value, 40), ld = cleanStr(el('odLand').value, 80), nt = cleanStr(el('odNotes').value, 140);
+        if (!st || !ar || !bl){ er.textContent = t('addr_need'); el(!st ? 'odStreet' : !ar ? 'odArea' : 'odBldg').focus(); return; }
+        addr = [st, ar, 'عمارة ' + bl].join('، ') + (ld ? ' — ' + ld : '') + (nt ? ' — ' + nt : '');
+        jset('ty_addr', {st:st, ar:ar, bl:bl, ld:ld});
+      } else addr = t('pickup_addr');
       var pay = document.querySelector('input[name=odPay]:checked').value, viaEl = document.querySelector('input[name=odVia]:checked'), ref = el('odRef').value.trim();
-      if (pay === 'transfer' && (!viaEl || !ref)){ btn.disabled = false; er.textContent = t('od_ref_need'); el('odRef').focus(); return; }
-      createOrder(f.getAttribute('data-med'), f.getAttribute('data-ph'), parseInt(el('odQty').value, 10), addr.slice(0, 200), {file:file, pay:pay, via:viaEl ? viaEl.value : '', ref:ref}).then(function(id){ location.href = 'orders.html?new=' + id; }).catch(function(err){ btn.disabled = false; er.textContent = (err && err.message) || t('sync_err'); });
+      if (pay === 'transfer' && (!viaEl || !ref)){ er.textContent = t('od_ref_need'); el('odRef').focus(); return; }
+      btn.disabled = true;
+      createOrder(null, pid, 0, addr, {items:lines, fulfil:dlv ? 'delivery' : 'pickup', file:file, pay:pay, via:viaEl ? viaEl.value : '', ref:ref}).then(function(id){
+        if (P.mode === 'cart') cartClear();
+        el('odBox').style.display = 'none';
+        location.href = 'orders.html?new=' + id;
+      }).catch(function(err){ btn.disabled = false; er.textContent = (err && err.message) || t('sync_err'); });
     });
-    var m = /[?&]m=([a-z0-9]+)/.exec(location.search);
+    if (el('rxPick')) el('rxPick').addEventListener('click', function(){ el('rxFile').click(); });
+    if (el('rxFile')) el('rxFile').addEventListener('change', function(){
+      var f = el('rxFile').files[0]; el('rxFile').value = '';
+      runOCR(f);
+    });
+    var m = /[?&]m=([a-z0-9-]+)/.exec(location.search);
     if (m && medById(m[1])) curMed = m[1];
   },
   pick: function(id, noScroll){
@@ -913,31 +1308,51 @@ PAGES.home = {
       if (!res.length){ sug.innerHTML = '<div class="nomatch"></div>'; sug.firstChild.textContent = t('no_match'); }
       else sug.innerHTML = res.map(function(m){ return '<button type="button" class="sg" data-id="'+esc(m.id)+'"><b>'+nm(m)+'</b><span>'+ingName(m)+' · '+fs(m)+'</span></button>'; }).join('');
     }
-    var pop = ['dolcet','clavira','diclorapid','thyrora','ventix'].filter(function(id){ return medById(id); });
-    el('chips').innerHTML = pop.length ? '<span>'+t('popular')+'</span>' + pop.map(function(id){ return '<button type="button" class="chip" data-id="'+id+'">'+nm(medById(id))+'</button>'; }).join('') : '';
+    var pop = MEDS.slice(0, 5).map(function(m){ return m.id; });
+    el('chips').innerHTML = pop.length ? '<span>'+t('popular')+'</span>' + pop.map(function(id){ return '<button type="button" class="chip" data-id="'+esc(id)+'">'+nm(medById(id))+'</button>'; }).join('') : '';
     el('story').style.display = curMed ? 'none' : '';
     PAGES.home.result();
+    paintCart();
   },
   result: function(){
     var box = el('result');
     if (!curMed || !medById(curMed)){ box.innerHTML = ''; return; }
     var m = medById(curMed), city = el('city').value, st = stats(m.id, city), avail = st.in + st.low;
     var cls = st.in > 0 ? 'ok' : (st.low > 0 ? 'warn' : 'bad');
-    var sumTxt = st.in > 0 ? t('sum_ok', {n:num(st.in), t:num(st.total)}) : (st.low > 0 ? t('sum_low', {n:num(st.low), t:num(st.total)}) : t('sum_bad'));
+    var sumTxt = sumLine(st.in > 0 ? 'ok' : (st.low > 0 ? 'low' : 'bad'), st.in > 0 ? (st.in + st.low) : st.low, st.total);
     var mp = minPrice(m.id, city);
-    var h = '<div class="card med rv in"><div class="medhead"><div><h2>'+nm(m)+(m.sample?' <span class="tag">'+t('sample')+'</span>':'')+'</h2><p class="muted">'+t('active')+': <b>'+ingName(m)+'</b></p></div>'+
+    var h = '<div class="card med rv in"><div class="medhead"><div><h2>'+nm(m)+'</h2><p class="muted">'+t('active')+': <b>'+ingName(m)+'</b></p></div>'+
       '<div class="price">'+(mp === null ? '-' : num(mp)+' <small>'+t('egp')+'</small>')+'<em>'+t('price')+'</em></div></div>'+
       '<div class="facts"><span>'+t('strength')+': <b>'+fs(m)+'</b></span><span>'+t('form')+': <b>'+formName(m)+'</b></span>'+(m.rx ? '<span class="rx">'+t('rx')+'. '+t('rx_hint')+'</span>' : '')+'</div>'+
       '<div class="banner '+cls+'"><b>'+sumTxt+'</b></div></div>';
-    var ph = phList(city).filter(function(p){ return stockOf(p.id, m.id) !== 'na'; }).sort(function(a, b){ var o = {in:0, low:1, out:2}, da = phDist(a), db = phDist(b); return o[stockOf(a.id, m.id)] - o[stockOf(b.id, m.id)] || (da === null ? 1e9 : da) - (db === null ? 1e9 : db) || agoMin(a.id, m.id) - agoMin(b.id, m.id); });
-    var near = null; if (USERLOC) ph.forEach(function(p){ if (!near && !p.sample && stockOf(p.id, m.id) !== 'out' && priceAt(p.id, m.id) !== null && phDist(p) !== null) near = p; });
+    var ph = phList(city).filter(function(p){ return stockOf(p.id, m.id) !== 'na'; }).filter(function(p){
+      if (FILT.avail && stockOf(p.id, m.id) === 'out') return false;
+      var pr = priceAt(p.id, m.id);
+      if (FILT.max && (pr === null || pr > FILT.max)) return false;
+      if (FILT.near && phDist(p) === null) return false;
+      return true;
+    }).sort(function(a, b){
+      var da = phDist(a), db = phDist(b), pa = priceAt(a.id, m.id), pb = priceAt(b.id, m.id), o = {in:0, low:1, out:2};
+      if (FILT.sort === 'price') return (pa === null ? 1e9 : pa) - (pb === null ? 1e9 : pb) || (da === null ? 1e9 : da) - (db === null ? 1e9 : db);
+      if (FILT.sort === 'name') return nmRaw(a).localeCompare(nmRaw(b), 'ar');
+      return o[stockOf(a.id, m.id)] - o[stockOf(b.id, m.id)] || (da === null ? 1e9 : da) - (db === null ? 1e9 : db) || agoMin(a.id, m.id) - agoMin(b.id, m.id);
+    });
+    var near = null; if (USERLOC) ph.forEach(function(p){ if (!near && stockOf(p.id, m.id) !== 'out' && priceAt(p.id, m.id) !== null && phDist(p) !== null) near = p; });
     var nb = near ? '<div class="nearest"><div><b>'+t('near_h')+'</b><div>'+nm(near)+' · '+nm(near,'area')+' · '+kmText(phDist(near))+'</div><div class="small">'+t('eta_t', {a:num(etaOf(phDist(near)).a), b:num(etaOf(phDist(near)).b)})+'</div><div class="muted small">'+t('eta_note')+'</div></div><button type="button" class="btn small" data-order="'+esc(near.id)+'">'+t('order_btn')+'</button></div>' : '';
     var lb = USERLOC ? '<p class="muted small">'+t('loc_on')+' '+t('loc_note')+'</p>' : '<p><button type="button" class="btn small ghost" data-locate="1">'+t('loc_btn')+'</button> <span class="muted small">'+t('loc_note')+'</span></p>';
-    var hp = '<div class="card rv in"><h3>'+t('pharm_title')+'</h3>'+lb+nb+'<div class="plist">' + (ph.length ? ph.map(function(p){
-      var s = stockOf(p.id, m.id), pr = priceAt(p.id, m.id);
-      return '<div class="prow '+s+'"><div><b>'+nm(p)+'</b> '+(p.h24?'<span class="tag">'+t('h24')+'</span>':'')+(p.sample?'<span class="tag soft">'+t('sample')+'</span>':'')+'<div class="muted">'+nm(p,'area')+' · '+nm(CITY[p.city] || {en:'',ar:''})+mapLink(p.map)+(pr !== null ? ' · '+num(pr)+' '+t('egp') : '')+(phDist(p) !== null ? ' · '+kmText(phDist(p))+' · '+etaText(phDist(p)) : '')+'</div></div>'+
-        '<div class="pr-r">'+pill(s)+'<div class="muted small">'+t('upd')+': '+agoText(agoMin(p.id, m.id))+'</div>'+(s !== 'out' && pr !== null ? (p.sample ? '<div class="muted small">'+t('no_order_sample')+'</div>' : '<button type="button" class="btn small" data-order="'+esc(p.id)+'">'+t('order_btn')+'</button>') : '')+'</div></div>';
-    }).join('') : '<p class="muted">'+t('sum_bad')+'</p>') + '</div><p class="muted small">'+t('confirm')+'</p></div>';
+    var fb = '<div class="fbar">'+
+      '<button type="button" class="chip'+(FILT.avail?' on':'')+'" data-ff="avail">'+t('filt_avail')+'</button>'+
+      '<button type="button" class="chip'+(FILT.near?' on':'')+'" data-ff="near">'+t('filt_near')+'</button>'+
+      '<label class="fmax">'+t('filt_max')+' <input id="fMax" type="number" min="0" step="5" value="'+(FILT.max === '' || FILT.max === null ? '' : FILT.max)+'"></label>'+
+      '<label class="fsort">'+t('sort_by')+' <select id="fSort">'+[['dist','sort_dist'],['price','sort_price'],['name','sort_name']].map(function(x){ return '<option value="'+x[0]+'"'+(FILT.sort===x[0]?' selected':'')+'>'+t(x[1])+'</option>'; }).join('')+'</select></label>'+
+      ((FILT.avail || FILT.near || FILT.max) ? '<button type="button" class="chip" data-ff="reset">'+t('filt_reset')+'</button>' : '')+
+      '</div>';
+    var hp = '<div class="card rv in"><h3>'+t('pharm_title')+'</h3>'+lb+nb+fb+'<div class="plist">' + (ph.length ? ph.map(function(p){
+      var s = stockOf(p.id, m.id), pr = priceAt(p.id, m.id), fe = dlvFee(p.id);
+      var meta = [nm(p,'area'), nm(CITY[p.city] || {en:'',ar:''}), t('dlv_tag') + ' · ' + t('pick_tag'), phHoursTxt(p), (pr !== null ? num(pr)+' '+t('egp') : ''), (fe !== null ? t('dlv_fee_short', {n:num(fe)}) : ''), (phDist(p) !== null ? kmText(phDist(p)) : '')].filter(function(x){ return !!x; }).join(' · ');
+      return '<div class="prow '+s+'"><div><b>'+nm(p)+'</b> '+phTags(p)+phCall(p)+'<div class="muted">'+meta+mapLink(p.map)+(phDist(p) !== null ? ' · '+etaText(phDist(p)) : '')+'</div></div>'+
+        '<div class="pr-r">'+pill(s)+'<div class="muted small">'+t('upd')+': '+agoText(agoMin(p.id, m.id))+'</div>'+(s !== 'out' && pr !== null ? '<div class="acts"><button type="button" class="btn small" data-order="'+esc(p.id)+'">'+t('order_btn')+'</button><button type="button" class="btn small ghost" data-cart="'+esc(p.id)+'" title="'+t('cart_add')+'" aria-label="'+t('cart_add')+'">+</button></div>' : (s === 'out' ? '<div class="acts"><button type="button" class="btn small ghost" data-notify="'+esc(p.id)+'">'+t('notify_me')+'</button></div>' : ''))+'</div></div>';
+    }).join('') : '<p class="muted">'+t(avail ? 'filt_none' : 'sum_bad')+'</p>') + '</div><p class="muted small">'+t('confirm')+'</p></div>';
     var sub = substitutes(m, city);
     var hs = '<div class="card subs rv in"><h3>'+t('sub_title')+'</h3><h4>'+t('sub_exact')+'</h4>';
     if (sub.exact.length){
@@ -945,7 +1360,7 @@ PAGES.home = {
         var n = availCount(x.id, city), px = minPrice(x.id, city), d = (px !== null && mp !== null) ? px - mp : null;
         var diff = d === null ? '-' : d < 0 ? t('cheaper', {n:num(-d)}) : d > 0 ? t('pricier', {n:num(d)}) : t('same_price');
         return '<tr class="'+(n?'':'dim')+'"><td data-l="'+t('col_name')+'"><b>'+nm(x)+'</b></td><td data-l="'+t('col_spec')+'">'+fs(x)+' · '+formName(x)+'</td><td data-l="'+t('col_price')+'">'+(px === null ? '-' : num(px)+' '+t('egp'))+'</td>'+
-          '<td data-l="'+t('col_diff')+'" class="'+(d !== null && d<0?'good':'')+'">'+diff+'</td><td data-l="'+t('col_stock')+'">'+(n ? '<span class="pill in">'+t('avail_n', {n:num(n)})+'</span>' : '<span class="pill out">'+t('not_avail')+'</span>')+'</td>'+
+          '<td data-l="'+t('col_diff')+'" class="'+(d !== null && d<0?'good':'')+'">'+diff+'</td><td data-l="'+t('col_stock')+'">'+(n ? '<span class="pill in">'+availN(n)+'</span>' : '<span class="pill out">'+t('not_avail')+'</span>')+'</td>'+
           '<td><button type="button" class="btn small" data-id="'+esc(x.id)+'">'+t('view')+'</button></td></tr>';
       }).join('') + '</tbody></table>';
     } else hs += '<p class="muted">'+t('sub_none')+'</p>';
@@ -955,19 +1370,65 @@ PAGES.home = {
     hs += '<p class="note">'+t('sub_note')+'</p></div>';
     box.innerHTML = h + (avail === 0 ? hs + hp : hp + hs);
   },
+  linePriceAt: function(pid, mid){
+    var pr = priceAt(pid, mid);
+    if (pr === null || pr === undefined){ var m = medById(mid); pr = (m && m.price !== null && m.price !== undefined) ? m.price : 0; }
+    return pr;
+  },
+  isDlv: function(){
+    var pid = PAGES.home.pharm;
+    if (!pid || !deliveryOn(pid)) return false;
+    var r = document.querySelector('input[name=odFul]:checked');
+    return !r || r.value !== 'pickup';
+  },
+  sum: function(){
+    var pid = PAGES.home.pharm, tot = 0, dl = PAGES.home.isDlv();
+    PAGES.home.lines.forEach(function(x){ tot += PAGES.home.linePriceAt(pid, x.m) * x.q; });
+    var fe = dl ? (dlvFee(pid) === null ? FEE : dlvFee(pid)) : 0;
+    if (el('odSum')) el('odSum').textContent = dl ? t('od_sum_fee', {n:num(tot + fe), f:num(fe)}) : t('od_sum_pick', {n:num(tot)});
+  },
+  paintLines: function(){
+    var pid = PAGES.home.pharm;
+    el('odItems').innerHTML = PAGES.home.lines.map(function(x){
+      var m = medById(x.m) || {en:'?', ar:'?', strength:''}, pr = PAGES.home.linePriceAt(pid, x.m);
+      return '<div class="odline"><div class="oln"><b>'+nm(m)+'</b> <span class="muted small">'+esc(m.strength || '')+'</span></div>'+
+        '<input type="number" min="1" max="20" value="'+x.q+'" data-lq="'+esc(x.m)+'" aria-label="'+t('od_qty')+'">'+
+        '<span class="lp">'+num(pr * x.q)+' '+t('egp')+'</span>'+
+        (PAGES.home.lines.length > 1 ? '<button type="button" class="btn small ghost" data-lrm="'+esc(x.m)+'" aria-label="'+t('od_rm')+'">×</button>' : '')+'</div>';
+    }).join('');
+  },
+  addrToggle: function(){
+    var dl = PAGES.home.isDlv();
+    el('odAddrBox').style.display = dl ? '' : 'none';
+    el('odPick').style.display = dl ? 'none' : '';
+    if (el('odH') && PAGES.home.pharm) el('odH').textContent = dl ? t('od_h') : t('pickup');
+    PAGES.home.sum();
+  },
   openOrder: function(pid){
     var u = user(), m = medById(curMed), p = phById(pid);
-    if (p && p.sample) return;
+    if (!m || !p) return;
+    PAGES.home.mode = 'single'; PAGES.home.pharm = pid; PAGES.home.lines = [{m:m.id, q:1}];
+    PAGES.home.show(pid, nmRaw(m) + ' · ' + nmRaw(p));
+  },
+  openCart: function(){
+    if (!CART.ph || !CART.items.length){ toast(t('cart_empty')); return; }
+    var p = phById(CART.ph); if (!p){ cartClear(); return; }
+    PAGES.home.mode = 'cart'; PAGES.home.pharm = CART.ph;
+    PAGES.home.lines = CART.items.map(function(x){ return {m:x.m, q:x.q}; });
+    PAGES.home.show(CART.ph, t('cart') + ' · ' + nmRaw(p));
+  },
+  show: function(pid, title){
+    var u = user(), p = phById(pid);
     el('odBox').style.display = 'flex';
     if (!u || u.role !== 'patient'){
       el('odForm').style.display = 'none'; el('odNeed').style.display = '';
-      el('odSign').setAttribute('href', 'index.html?stay=1&next=' + encodeURIComponent('finder.html?m=' + m.id));
+      el('odSign').setAttribute('href', 'login.html?next=' + encodeURIComponent('finder.html?m=' + (curMed || '')));
       return;
     }
     el('odNeed').style.display = 'none'; el('odForm').style.display = '';
-    el('odForm').setAttribute('data-med', m.id); el('odForm').setAttribute('data-ph', pid);
-    el('odTitle').textContent = nmRaw(m) + ' · ' + nmRaw(p);
-    el('odRx').style.display = m.rx ? '' : 'none';
+    el('odTitle').textContent = title;
+    var m0 = medById(PAGES.home.lines[0].m) || {};
+    el('odRx').style.display = m0.rx ? '' : 'none';
     el('odFile').value = ''; el('odErr').textContent = ''; el('odGo').disabled = false; el('odRef').value = '';
     document.querySelector('input[name=odPay][value=cod]').checked = true; el('odTr').style.display = 'none';
     el('odTrBox').innerHTML = '<p class="muted small">...</p>';
@@ -976,34 +1437,62 @@ PAGES.home = {
       var rad = document.querySelector('input[name=odPay][value=transfer]'); rad.disabled = !list.length;
       el('odTrBox').innerHTML = list.length ? list.map(function(v, i){ return '<label class="chk"><input type="radio" name="odVia" value="'+v[0]+'"'+(i === 0 ? ' checked' : '')+'> <span>'+t(v[1])+': <b dir="ltr">'+esc(pn[v[0]])+'</b></span></label>'; }).join('') + '<p class="muted small">'+t('od_pay_tr_h')+'</p>' : '<p class="muted small">'+t('od_pay_tr_none')+'</p>';
     });
-    var e = etaOf(phDist(p)), up = priceAt(pid, m.id);
-    el('odEta').innerHTML = e ? t('eta_t', {a:num(e.a), b:num(e.b)}) + '<br><small class="muted">' + t('eta_note') + '</small>' : '';
-    el('odSum').textContent = up !== null ? t('od_sum', {n:num(up * parseInt(el('odQty').value, 10) + FEE)}) : '';
+    var dl = deliveryOn(pid), e = dl ? etaOf(phDist(p)) : null;
+    if (el('odH')) el('odH').textContent = dl ? t('od_h') : t('pickup');
+    el('odFulfilBox').style.display = dl ? '' : 'none';
+    var rd = document.querySelector('input[name=odFul][value=delivery]'); if (rd) rd.checked = true;
+    var la = jget('ty_addr', {}) || {};
+    if (el('odStreet')) el('odStreet').value = la.st || '';
+    if (el('odArea')) el('odArea').value = la.ar || '';
+    if (el('odBldg')) el('odBldg').value = la.bl || '';
+    if (el('odLand')) el('odLand').value = la.ld || '';
+    if (el('odNotes')) el('odNotes').value = '';
+    var fee = dlvFee(pid), feeNote = (dl && fee === null) ? '<br><small class="muted">' + t('dlv_fee_ask') + '</small>' : (dl ? '<br><small class="muted">' + t('dlv_fee_short', {n:num(fee)}) + '</small>' : '');
+    el('odEta').innerHTML = dl ? ((e ? t('eta_t', {a:num(e.a), b:num(e.b)}) + '<br><small class="muted">' + t('eta_note') + '</small>' : '') + feeNote) : '';
+    PAGES.home.paintLines();
+    PAGES.home.addrToggle();
   }
 };
 
 PAGES.short = {
-  filt: 'all',
+  filt: 'all', q: '', page: 0, PER: 20,
   init: function(){
-    el('city').addEventListener('change', PAGES.short.render);
-    document.addEventListener('click', function(e){ var b = e.target.closest ? e.target.closest('[data-f]') : null; if (b){ PAGES.short.filt = b.getAttribute('data-f'); PAGES.short.render(); } });
+    var P = PAGES.short;
+    el('city').addEventListener('change', function(){ P.page = 0; P.render(); });
+    var box = el('shQ');
+    if (box) box.addEventListener('input', function(){ P.q = this.value; P.page = 0; P.render(); });
+    document.addEventListener('click', function(e){
+      var b = e.target.closest ? e.target.closest('[data-f],[data-pg]') : null; if (!b) return;
+      if (b.hasAttribute('data-f')){ P.filt = b.getAttribute('data-f'); P.page = 0; }
+      else { P.page = Math.max(0, P.page + parseInt(b.getAttribute('data-pg'), 10)); }
+      P.render();
+    });
   },
   render: function(){
-    var city = el('city').value, f = PAGES.short.filt, rows = [];
+    var P = PAGES.short, city = el('city').value, f = P.filt, q = norm(P.q || ''), rows = [];
     MEDS.forEach(function(m){
       var n = availCount(m.id, city), st = n === 0 ? 'out' : (n <= 2 ? 'low' : null);
       if (!st) return;
+      if (q && norm(m.en + ' ' + m.ar + ' ' + (m.ingLabel || '') + ' ' + ingName(m)).indexOf(q) < 0) return;
       var alts = substitutes(m, city).exact.filter(function(x){ return availCount(x.id, city) > 0; }).length;
       rows.push({m:m, n:n, st:st, alts:alts});
     });
     rows.sort(function(a, b){ return (a.st === 'out' ? 0 : 1) - (b.st === 'out' ? 0 : 1) || a.n - b.n; });
     if (f !== 'all') rows = rows.filter(function(r){ return r.st === f; });
     el('shFilters').innerHTML = [['all','f_all'],['out','f_out'],['low','f_low']].map(function(x){ return '<button type="button" class="chip'+(f===x[0]?' on':'')+'" data-f="'+x[0]+'">'+t(x[1])+'</button>'; }).join('');
-    el('shBody').innerHTML = rows.length ? rows.map(function(r){
+    var pages = Math.max(1, Math.ceil(rows.length / P.PER));
+    if (P.page > pages - 1) P.page = pages - 1;
+    var slice = rows.slice(P.page * P.PER, P.page * P.PER + P.PER);
+    el('shBody').innerHTML = slice.length ? slice.map(function(r){
       return '<tr><td data-l="'+t('col_name')+'"><b>'+nm(r.m)+'</b><div class="muted small">'+ingName(r.m)+' · '+fs(r.m)+'</div></td><td data-l="'+t('col_stock')+'">'+pill(r.st)+'</td>'+
         '<td data-l="'+t('col_pharm')+'">'+num(r.n)+'</td><td data-l="'+t('col_alt')+'"><span class="pill '+(r.alts?'in':'out')+'">'+num(r.alts)+'</span></td>'+
         '<td><a class="btn small" href="finder.html?m='+esc(r.m.id)+(LANG==='en'?'&lang=en':'')+'">'+t('view')+'</a></td></tr>';
     }).join('') : '<tr><td colspan="5" class="muted">'+t('sh_empty')+'</td></tr>';
+    var pg = el('shPager');
+    if (pg) pg.innerHTML = rows.length ? '<span class="muted small">'+t('sh_count', {n:num(rows.length)})+'</span><span class="pgbtns">'+
+      '<button type="button" class="btn small ghost" data-pg="-1"'+(P.page <= 0 ? ' disabled' : '')+'>'+t('pg_prev')+'</button>'+
+      '<span class="muted small">'+t('pg_of', {a:num(P.page + 1), b:num(pages)})+'</span>'+
+      '<button type="button" class="btn small ghost" data-pg="1"'+(P.page >= pages - 1 ? ' disabled' : '')+'>'+t('pg_next')+'</button></span>' : '';
   }
 };
 
@@ -1142,7 +1631,12 @@ PAGES.health = {
 
 PAGES.orders = {
   init: function(){
-    document.addEventListener('click', function(e){ var b = e.target.closest ? e.target.closest('[data-adv]') : null; if (b){ advanceOrder(b.getAttribute('data-adv')); PAGES.orders.render(); } });
+    document.addEventListener('click', function(e){
+      var b = e.target.closest ? e.target.closest('[data-adv]') : null;
+      if (b){ advanceOrder(b.getAttribute('data-adv')).then(function(){ PAGES.orders.render(); }); }
+      var c = e.target.closest ? e.target.closest('[data-cancel]') : null;
+      if (c) cancelOrder(c.getAttribute('data-cancel'));
+    });
   },
   render: function(){
     if (!gate(['patient'])) return;
@@ -1161,11 +1655,12 @@ PAGES.receipt = {
     orders().forEach(function(x){ if (m && x.id === m[1]) o = x; });
     var u = user();
     if (!o || (u.role === 'patient' && o.who !== u.name) || (u.role === 'pharmacist' && o.ph !== u.ph)){ el('rcBody').innerHTML = '<p>'+t('rc_none')+'</p>'; return; }
-    var med = ordMed(o), p = ordPh(o), up = unitPrice(o);
+    var p = ordPh(o), lines = ordLines(o);
     el('rcBody').innerHTML = '<div class="paper"><div class="paper-top"><img src="logo.png" alt="'+t('brand')+'"><div><h2>'+t('rc_h')+'</h2><b>'+esc(o.id)+'</b></div></div>'+
-      '<dl><dt>'+t('od_date')+'</dt><dd>'+fmtDate(o.t)+'</dd><dt>'+t('od_patient')+'</dt><dd>'+esc(o.who)+'</dd><dt>'+t('od_pharm')+'</dt><dd>'+nm(p)+' · '+nm(p,'area')+'</dd><dt>'+t('od_status')+'</dt><dd>'+t('os'+o.status)+'</dd><dt>'+t('or_pay')+'</dt><dd>'+t('pay_' + (o.pay || 'cod'))+'</dd></dl>'+
-      '<table class="rtbl"><tr><th>'+t('od_item')+'</th><th>'+t('col_price')+'</th><th>×</th><th></th></tr><tr><td>'+nm(med)+' ('+fs(med)+')</td><td>'+num(up)+'</td><td>'+num(o.qty)+'</td><td>'+num(up*o.qty)+'</td></tr>'+
-      '<tr><td colspan="3">'+t('od_fee')+'</td><td>'+num(FEE)+'</td></tr><tr class="tot"><td colspan="3">'+t('od_total')+' ('+t('egp')+')</td><td>'+num(orderTotal(o))+'</td></tr></table>'+
+      '<dl><dt>'+t('od_date')+'</dt><dd>'+fmtDate(o.t)+'</dd><dt>'+t('od_patient')+'</dt><dd>'+esc(o.who)+'</dd><dt>'+t('od_pharm')+'</dt><dd>'+nm(p)+' · '+nm(p,'area')+'</dd><dt>'+t('od_status')+'</dt><dd>'+t('os'+o.status)+'</dd><dt>'+t('or_pay')+'</dt><dd>'+t('pay_' + (o.pay || 'cod'))+'</dd><dt>'+t('fulfil_h')+'</dt><dd>'+t(orderPickup(o) ? 'fulfil_pick' : 'fulfil_dlv')+(orderPickup(o) ? '' : ': '+esc(o.addr || ''))+'</dd></dl>'+
+      '<table class="rtbl"><tr><th>'+t('od_item')+'</th><th>'+t('col_price')+'</th><th>×</th><th></th></tr>'+
+      lines.map(function(x){ var lm = lineName(x, o); return '<tr><td>'+nm(lm)+' ('+fs(lm)+')</td><td>'+num(linePrice(x, o))+'</td><td>'+num(x.q)+'</td><td>'+num(linePrice(x, o) * x.q)+'</td></tr>'; }).join('')+
+      (orderPickup(o) ? '<tr><td colspan="3">'+t('pickup_fee')+'</td><td>'+num(0)+'</td></tr>' : '<tr><td colspan="3">'+t('od_fee')+'</td><td>'+num(FEE)+'</td></tr>')+'<tr class="tot"><td colspan="3">'+t('od_total')+' ('+t('egp')+')</td><td>'+num(orderTotal(o))+'</td></tr></table>'+
       '<p class="muted small">'+t('rc_demo')+'</p><p class="safe small">'+t('safety')+'</p></div>'+
       '<div class="noprint acts"><button type="button" class="btn" onclick="window.print()">'+t('rc_print')+'</button> <a class="btn ghost" href="'+(u.role === 'patient' ? 'orders.html' : homeFor(u))+'">'+t('back')+'</a></div>';
   }
@@ -1198,7 +1693,7 @@ PAGES.pharm = {
       var u = user(); if (!u) return;
       var T = function(sel){ return e.target.closest ? e.target.closest(sel) : null; }, b;
       if ((b = T('[data-tab]'))){ P.tab = b.getAttribute('data-tab'); P.render(); }
-      if ((b = T('[data-adv]'))){ advanceOrder(b.getAttribute('data-adv')); P.render(); }
+      if ((b = T('[data-adv]'))){ advanceOrder(b.getAttribute('data-adv')).then(function(){ P.render(); }); }
       if ((b = T('[data-rm]'))){ setRec(u.ph, b.getAttribute('data-rm'), null); P.render(); toast(t('ph_saved')); }
       if (T('#pnSave')){
         var v = {vodafone:cleanWallet(el('pnVf').value), orange:cleanWallet(el('pnOr').value), we:cleanWallet(el('pnWe').value), bank:cleanStr(el('pnBk').value, 60)}, er = el('pnErr');
@@ -1206,7 +1701,36 @@ PAGES.pharm = {
         if (!walletOk(v.vodafone) || !walletOk(v.orange) || !walletOk(v.we) || (v.bank && v.bank.length < 3)){ er.textContent = t('pn_bad'); return; }
         rest('pharmacy_pay', 'on_conflict=pharmacy_id', {method:'POST', prefer:'resolution=merge-duplicates,return=minimal', body:{pharmacy_id:u.ph, vodafone:v.vodafone || null, orange:v.orange || null, we:v.we || null, bank:v.bank || null, updated_at:new Date().toISOString()}}).then(function(){ delete PAYNUM[u.ph]; toast(t('pn_saved')); }).catch(syncErr);
       }
-      if (T('#tplBtn')) download('teryaq-template.csv', '\uFEFFname,active ingredient,strength,form,price,quantity\r\nExample medicine A,Paracetamol,500 mg,Tablets,30,40\r\nExample medicine B,Ibuprofen,400 mg,Tablets,45,0\r\n', 'text/csv');
+      if (T('#dlvBtn')){
+        var nv = !deliveryOn(u.ph);
+        rpc('set_my_pharmacy', {p_delivery:nv}).then(function(){
+          var pp = phById(u.ph); if (pp) pp.delivery = nv; PAGES.pharm.render(); toast(t('del_saved'));
+        }).catch(saveErr);
+      }
+      if (T('#setSave')){
+        var er2 = el('setErr'), phv = cleanStr(el('setPhone').value, 20).replace(/[\u0660-\u0669]/g, function(c){ return '٠١٢٣٤٥٦٧٨٩'.indexOf(c); }), op = cleanStr(el('setOpen').value, 5), cl = cleanStr(el('setClose').value, 5), fv = String(el('setFee').value || '').trim(), rv = String(el('setRadius').value || '').trim(), h24 = el('setH24').checked;
+        er2.textContent = '';
+        if ((op && !/^([01]?\d|2[0-3]):[0-5]\d$/.test(op)) || (cl && !/^([01]?\d|2[0-3]):[0-5]\d$/.test(cl))){ er2.textContent = t('set_bad_time'); return; }
+        if ((fv !== '' && !(toNum(fv) >= 0)) || (rv !== '' && !(toNum(rv) >= 0))){ er2.textContent = t('set_bad_num'); return; }
+        if (phv && !/^0\d{9,10}$/.test(phv)){ er2.textContent = t('set_bad_phone'); return; }
+        var days = []; document.querySelectorAll('#setDays input[name=setday]:checked').forEach(function(x){ days.push(+x.value); });
+        var body = {p_phone: phv || null, p_open: op || null, p_close: cl || null, p_closed: days.length ? days.join(',') : '', p_h24: h24, p_fee: fv === '' ? null : toNum(fv), p_radius: rv === '' ? null : toNum(rv)};
+        rpc('set_my_pharmacy', body).then(function(){
+          var q2 = phById(u.ph); if (q2){ q2.phone = phv; q2.open = op; q2.close = cl; q2.closed = days; q2.h24 = h24; q2.fee = fv === '' ? null : toNum(fv); q2.radius = rv === '' ? null : toNum(rv); }
+          PAGES.pharm.render(); toast(t('set_saved'));
+        }).catch(saveErr);
+      }
+      if (T('#locSave')){
+        var raw = cleanStr(el('locIn').value, 400), er = el('locErr'), isUrl = /^https?:\/\//i.test(raw);
+        er.textContent = '';
+        var co = raw ? coordsFrom(isUrl ? raw : null, isUrl ? null : raw) : null;
+        if (!co || co === 'bad'){ er.textContent = t('loc_bad'); return; }
+        rpc('set_my_pharmacy', {p_lat:co.lat, p_lng:co.lng, p_map:(isUrl ? raw : null)}).then(function(){
+          var pp = phById(u.ph); if (pp){ pp.lat = co.lat; pp.lng = co.lng; if (isUrl) pp.map = raw; }
+          el('locIn').value = ''; PAGES.pharm.render(); toast(t('loc_ok'));
+        }).catch(saveErr);
+      }
+      if (T('#tplBtn')) download('teryaq-template.csv', '\uFEFFname,active ingredient,strength,form,price,quantity\r\nParacetamol 500,Paracetamol,500 mg,Tablets,30,40\r\nIbuprofen 400,Ibuprofen,400 mg,Tablets,45,0\r\n', 'text/csv');
       if (T('#csvBtn')) download('my-medicines.csv', myItemsCsv(u.ph), 'text/csv');
       if (T('#imCancel')){ P.pending = null; P.render(); }
       if (T('#imGo') && P.pending){
@@ -1230,11 +1754,28 @@ PAGES.pharm = {
     var u = user(), P = PAGES.pharm, p = phById(u.ph);
     if (!p){ el('phName').textContent = '?'; return; }
     el('phName').textContent = nmRaw(p) + ' · ' + nmRaw(p, 'area');
-    el('phTabs').innerHTML = [['stock','ph_stock'],['import','im_h'],['orders','ph_orders'],['pay','ph_pay_tab']].map(function(x){ return '<button type="button" class="chip'+(P.tab===x[0]?' on':'')+'" data-tab="'+x[0]+'">'+t(x[1])+'</button>'; }).join('');
+    el('phTabs').innerHTML = [['stock','ph_stock'],['import','im_h'],['orders','ph_orders'],['pay','ph_pay_tab'],['settings','set_h']].map(function(x){ return '<button type="button" class="chip'+(P.tab===x[0]?' on':'')+'" data-tab="'+x[0]+'">'+t(x[1])+'</button>'; }).join('');
     el('phStock').style.display = P.tab === 'stock' ? '' : 'none';
     el('phImport').style.display = P.tab === 'import' ? '' : 'none';
     el('phOrders').style.display = P.tab === 'orders' ? '' : 'none';
     el('phPay').style.display = P.tab === 'pay' ? '' : 'none';
+    el('phSet').style.display = P.tab === 'settings' ? '' : 'none';
+    if (P.tab === 'settings'){
+      var dl = deliveryOn(u.ph), pp = p || {};
+      el('dlvBtn').textContent = dl ? t('del_state_on') : t('del_state_off');
+      el('dlvBtn').className = 'btn' + (dl ? '' : ' ghost');
+      el('locErr').textContent = '';
+      var has = typeof pp.lat === 'number' && typeof pp.lng === 'number';
+      el('setPhone').value = pp.phone || '';
+      el('setOpen').value = pp.open || '';
+      el('setClose').value = pp.close || '';
+      el('setFee').value = (pp.fee === null || pp.fee === undefined) ? '' : pp.fee;
+      el('setRadius').value = (pp.radius === null || pp.radius === undefined) ? '' : pp.radius;
+      el('setH24').checked = !!pp.h24;
+      el('setErr').textContent = '';
+      el('setDays').innerHTML = DAYS.map(function(d){ return '<label class="chk"><input type="checkbox" name="setday" value="'+d+'"'+((pp.closed || []).indexOf(d) > -1 ? ' checked' : '')+'> <span>'+t('d'+d)+'</span></label>'; }).join('');
+      el('locCur').innerHTML = has ? t('loc_cur') + ' <b dir="ltr">' + esc(pp.lat) + ', ' + esc(pp.lng) + '</b> <a class="maplink" href="' + esc(pp.map || ('https://www.google.com/maps?q=' + pp.lat + ',' + pp.lng)) + '" target="_blank" rel="noopener">' + t('map_open') + '</a>' : t('loc_none');
+    }
     if (P.tab === 'pay' && !P.payLoaded){ P.payLoaded = true; delete PAYNUM[u.ph]; loadPay(u.ph).then(function(pn){ el('pnVf').value = pn.vodafone || ''; el('pnOr').value = pn.orange || ''; el('pnWe').value = pn.we || ''; el('pnBk').value = pn.bank || ''; }); }
     var f = norm(el('phFilter').value), mine = [];
     var o = getOv()[u.ph] || {};
@@ -1269,12 +1810,24 @@ PAGES.admin = {
     document.addEventListener('click', function(e){
       var T = function(sel){ return e.target.closest ? e.target.closest(sel) : null; }, b;
       if ((b = T('[data-del]'))){ rest('messages', 'id=eq.' + encodeURIComponent(b.getAttribute('data-del')), {method:'DELETE'}).then(reload).catch(syncErr); }
-      if ((b = T('[data-adv]'))){ advanceOrder(b.getAttribute('data-adv')); A.render(); }
+      if ((b = T('[data-adv]'))){ advanceOrder(b.getAttribute('data-adv')).then(function(){ A.render(); }); }
+      if (T('#rsGo')){
+        var sel = el('rsAcct'), pw = el('rsPass').value || '', er3 = el('rsErr');
+        er3.textContent = '';
+        if (!sel.value){ er3.textContent = t('ad_none'); return; }
+        if (pw.length < 6){ er3.textContent = t('au_short'); return; }
+        var goB = el('rsGo'); goB.disabled = true;
+        edgeCall('admin-reset', {user_id:sel.value, new_password:pw}).then(function(r){
+          goB.disabled = false;
+          if (r && r.ok){ el('rsPass').value = ''; toast(t('ad_reset_ok')); }
+          else { er3.textContent = t('ad_reset_fail') + (r && r.error ? ' (' + r.error + ')' : ''); }
+        }).catch(function(e){ goB.disabled = false; er3.textContent = t('ad_reset_fail') + (e && e.message ? ' (' + e.message + ')' : ''); });
+        return;
+      }
       if ((b = T('[data-delacct]'))){
         if (!window.confirm(t('ad_confirm_del'))) return;
         rpc('delete_pharmacist', {p_user:b.getAttribute('data-delacct')}).then(reload).catch(syncErr);
       }
-      if (T('#adSample')){ rest('settings', 'on_conflict=key', {method:'POST', prefer:'resolution=merge-duplicates,return=minimal', body:{key:'sample', value:sampleOn() ? 'off' : 'on'}}).then(reload).catch(syncErr); }
     });
     el('pmForm').addEventListener('submit', function(e){
       e.preventDefault();
@@ -1306,6 +1859,8 @@ PAGES.admin = {
     var msgs = DBC.msgs, ords = orders(), out = 0, o = getOv();
     MEDS.forEach(function(m){ if (availCount(m.id) === 0) out++; });
     el('adStats').innerHTML = '<div><b>'+num(ords.length)+'</b><span>'+t('st_orders')+'</span></div><div><b>'+num(msgs.length)+'</b><span>'+t('st_msgs')+'</span></div><div class="r"><b>'+num(out)+'</b><span>'+t('st_out')+'</span></div>';
+    var rs = el('rsAcct');
+    if (rs) rs.innerHTML = DBC.accts.length ? DBC.accts.map(function(a){ var p2 = phById(a.pharmacy_id); return '<option value="'+esc(a.id)+'">'+esc(a.username)+(p2 ? ' · '+nm(p2) : '')+'</option>'; }).join('') : '<option value="">'+t('ad_none')+'</option>';
     el('adAccts').innerHTML = DBC.accts.length ? DBC.accts.map(function(a){
       var p = phById(a.pharmacy_id), n = o[a.pharmacy_id] ? Object.keys(o[a.pharmacy_id]).length : 0;
       return '<div class="msg"><div><b>'+esc(a.username)+'</b> <span class="muted small">'+(p ? nm(p)+' · '+nm(p,'area') : '')+' · '+t('ad_items', {n:num(n)})+'</span></div><button type="button" class="btn small ghost" data-delacct="'+esc(a.id)+'">'+t('ad_del')+'</button></div>';
@@ -1314,12 +1869,76 @@ PAGES.admin = {
       return '<div class="msg"><div><b>'+esc(m.name)+'</b> <span class="muted small">'+esc(m.reach || '')+' · '+fmtDate(Date.parse(m.created_at))+'</span><p>'+esc(m.text)+'</p></div><button type="button" class="btn small ghost" data-del="'+esc(m.id)+'">'+t('ad_del')+'</button></div>';
     }).join('') : '<p class="muted">'+t('ad_none')+'</p>';
     el('adOrds').innerHTML = ords.length ? ords.map(function(x){ return orderCard(x, true); }).join('') : '<p class="muted">'+t('ad_none')+'</p>';
-    el('adSample').textContent = t(sampleOn() ? 'ad_sample_off' : 'ad_sample_on');
+  }
+};
+
+/* ---- map of every pharmacy (Leaflet) ---- */
+PAGES.map = {
+  init: function(){
+    document.addEventListener('click', function(e){
+      var b = e.target.closest ? e.target.closest('[data-locate]') : null;
+      if (!b) return;
+      if (!navigator.geolocation){ toast(t('loc_deny')); return; }
+      toast(t('loc_wait'));
+      navigator.geolocation.getCurrentPosition(function(pos){
+        USERLOC = {lat:Math.round(pos.coords.latitude * 1000) / 1000, lng:Math.round(pos.coords.longitude * 1000) / 1000};
+        jset('ty_loc', USERLOC); PAGES.map.render();
+      }, function(){ toast(t('loc_deny')); }, {timeout:10000, maximumAge:600000});
+    });
+  },
+  render: function(){
+    var box = el('mapBox'); if (!box) return;
+    var all = PHARMACIES.slice();
+    var withLoc = all.filter(function(p){ return typeof p.lat === 'number' && typeof p.lng === 'number'; });
+    var noLoc = all.filter(function(p){ return !(typeof p.lat === 'number' && typeof p.lng === 'number'); });
+    withLoc.sort(function(a, b){ var da = phDist(a), db = phDist(b); return (da === null ? 1e9 : da) - (db === null ? 1e9 : db); });
+    el('mapList').innerHTML = withLoc.length ? withLoc.map(function(p){
+      var km = phDist(p), n = 0;
+      MEDS.forEach(function(m){ if (stockOf(p.id, m.id) !== 'na') n++; });
+      return '<div class="prow in"><div><b>'+nm(p)+'</b><div class="muted small">'+nm(p,'area')+' · '+nm(CITY[p.city] || {en:'',ar:''})+(km !== null ? ' · '+kmText(km) : '')+' · '+t('ad_items', {n:num(n)})+'</div></div>'+
+        '<div class="pr-r"><a class="btn small ghost" href="'+esc(p.map || ('https://www.google.com/maps?q=' + p.lat + ',' + p.lng))+'" target="_blank" rel="noopener">'+t('map_go')+'</a>'+
+        '<a class="btn small" href="finder.html">'+t('view')+'</a></div></div>';
+    }).join('') : '<p class="muted">'+t('map_none')+'</p>';
+    el('mapNoLoc').innerHTML = noLoc.length ? '<h4>'+t('map_noloc')+'</h4>' + noLoc.map(function(p){
+      return '<div class="prow"><div><b>'+nm(p)+'</b> <span class="muted small">'+nm(p,'area')+' · '+nm(CITY[p.city] || {en:'',ar:''})+'</span></div><div class="pr-r"><a class="btn small" href="finder.html">'+t('view')+'</a></div></div>';
+    }).join('') : '';
+    if (!window.L){ el('mapNote').textContent = t('pwa_off'); return; }
+    el('mapNote').textContent = '';
+    var map = PAGES.map.m;
+    if (!map){
+      var c = USERLOC || {lat:31.2001, lng:29.9187};
+      map = PAGES.map.m = L.map('mapBox').setView([c.lat, c.lng], USERLOC ? 13 : 11);
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, attribution:'&copy; OpenStreetMap'}).addTo(map);
+    }
+    if (PAGES.map.layer) map.removeLayer(PAGES.map.layer);
+    PAGES.map.layer = L.layerGroup().addTo(map);
+    withLoc.forEach(function(p){
+      var km = phDist(p);
+      var extra = [phHoursTxt(p), (p.phone ? '<a href="tel:'+esc(p.phone)+'">'+esc(p.phone)+'</a>' : '')].filter(function(x){ return !!x; }).join(' · ');
+      L.marker([p.lat, p.lng]).addTo(PAGES.map.layer).bindPopup('<b>'+nm(p)+'</b><br>'+nm(p,'area')+(km !== null ? ' · '+kmText(km) : '')+(extra ? '<br>'+extra : '')+
+        '<br><a href="'+esc(p.map || ('https://www.google.com/maps?q=' + p.lat + ',' + p.lng))+'" target="_blank" rel="noopener">'+t('map_go')+'</a>');
+    });
+    if (USERLOC){
+      L.circleMarker([USERLOC.lat, USERLOC.lng], {radius:8, color:'#14a09c', weight:3, fillColor:'#14a09c', fillOpacity:.85}).addTo(PAGES.map.layer).bindPopup(t('map_you'));
+      map.setView([USERLOC.lat, USERLOC.lng], 13);
+    }
+    setTimeout(function(){ map.invalidateSize(); }, 60);
   }
 };
 
 document.addEventListener('DOMContentLoaded', function(){
   var page = document.body.getAttribute('data-page'), P = PAGES[page];
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('[data-eye]') : null; if (!b) return;
+    var inp = el(b.getAttribute('data-eye')); if (!inp) return;
+    var show = inp.type === 'password';
+    inp.type = show ? 'text' : 'password';
+    b.setAttribute('aria-label', t(show ? 'eye_hide' : 'eye_show'));
+    b.classList.toggle('on', show);
+  });
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname))){
+    navigator.serviceWorker.register('sw.js').catch(function(){});
+  }
   boot().then(function(){
     loadData();
     if (page === 'auth' && user() && sess() && !/[?&]stay/.test(location.search)){ location.replace(homeFor(user())); return; }
