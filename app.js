@@ -183,7 +183,17 @@ rx_sel:['مختار','Selected'],
 rx_ai_ok:['اتقرأت بموديل الرؤية. راجعها بنفسك قبل ما تطلب.','Read with the vision model. Check it yourself before ordering.'],
 rx_vision_off:['قراءة الصورة بالذكاء الاصطناعي مش متفعّلة عندنا، فبنقرا النص بس وثقة القراءة قليلة، والصيدلي بيراجع.','AI photo reading is not switched on here, so we only read the text, the confidence is low and the pharmacist reviews it.'],
 rx_vision_fail:['موديل الرؤية مقدرش يقرا الصورة، فجرّبنا قراءة النص. الصيدلي هيراجع.','The vision model could not read the photo, so we tried reading the text. The pharmacist will review.'],
-rx_brand:['الاسم','Brand'], rx_str:['التركيز','Strength'], rx_form:['الشكل','Form'], rx_conf:['الثقة','Confidence']
+rx_brand:['الاسم','Brand'], rx_str:['التركيز','Strength'], rx_form:['الشكل','Form'], rx_conf:['الثقة','Confidence'],
+ocr_timeout:['القراءة خدت وقت أطول من المتوقع ووقفت. جرّب تاني، أو اكتب اسم الدوا بنفسك، أو اسأل الصيدلي.','Reading took longer than expected and stopped. Try again, or type the medicine name yourself, or ask the pharmacist.'],
+ocr_retry:['جرّب تاني','Try again'],
+ocr_retry_h:['لو فشلت تاني، اكتب اسم الدوا أو اسأل الصيدلي.','If it fails again, type the medicine name or ask the pharmacist.'],
+ocr_nosupport:['المتصفح ده مش قادر يقرا الصور. اكتب اسم الدوا أو اسأل الصيدلي.','This browser cannot read photos. Type the medicine name or ask the pharmacist.'],
+short_qty_ph:['{q} في {p}','{q} at {p}'],
+of_ph:['من {p}','of {p}'],
+sum_ok:['متوفر في {p}','In stock at {p}'],
+sum_low:['على وشك النفاد في {p}','Almost out at {p}'],
+sum_ok_q:['متوفر: {q} في {p}','In stock: {q} at {p}'],
+sum_low_q:['على وشك النفاد: {q} في {p}','Running low: {q} at {p}']
 });
 
 (function(o){ for (var k in o) TX[k] = o[k]; })({
@@ -356,16 +366,19 @@ function arPlural(n, one, two, few, many){
   return many;
 }
 function phWord(n){ return arPlural(n, t('ar_one_ph'), t('ar_two_ph'), num(n) + ' صيدليات', num(n) + ' صيدلية'); }
+/* جمع العبوات صح: ١ عبوة / عبوتين / ٣ عبوات / ٦٧ عبوة */
+function packPhrase(n){
+  n = Math.round(+n || 0);
+  if (LANG !== 'ar') return num(n) + ' ' + enPlural(n, 'pack', 'packs');
+  return arPlural(n, num(n) + ' عبوة', 'عبوتين', num(n) + ' عبوات', num(n) + ' عبوة');
+}
 /* "متوفر في صيدليتين من ٣ صيدليات" بدل "متوفر في ٢ من ٣ صيدليات" */
-function sumLine(kind, n, total){
-  if (LANG !== 'ar'){
-    if (!n) return t('sum_bad');
-    var w = enPlural(total, 'pharmacy', 'pharmacies');
-    return (kind === 'ok' ? 'In stock at ' : 'Almost out: small quantity at ') + num(n) + ' of ' + num(total) + ' ' + w;
-  }
+/* v24: الكمية (عبوات) هي الأساس، وعدد الصيدليات بيتبني عليها مش العكس */
+function sumLine(kind, n, total, qty){
   if (!n) return t('sum_bad');
-  var tail = (total > 1 && n < total) ? ' من ' + phWord(total) : '';
-  return (kind === 'ok' ? 'متوفر في ' : 'على وشك النفاد: كمية قليلة في ') + phWord(n) + tail;
+  var tail = (total > 1 && n < total) ? ' ' + t('of_ph', {p:phWord(total)}) : '';
+  if (qty === null || qty === undefined) return kind === 'ok' ? t('sum_ok', {p:phWord(n)}) : t('sum_low', {p:phWord(n)});
+  return t(kind === 'ok' ? 'sum_ok_q' : 'sum_low_q', {q:packPhrase(qty), p:phWord(n)}) + tail;
 }
 function enPlural(n, one, many){ return Number(n) === 1 ? one : many; }
 function availN(n){
@@ -1668,6 +1681,32 @@ function ocrPaint(text, note){
   if (!hits.length){ st.textContent = t('ocr_nomatch'); out.innerHTML = ''; return; }
   rxPaint(hits, note);
 }
+/* v24: القراءة عمرها ما تعلّق — مهلة قصوى، وبعدها رسالة واضحة وزرار «جرّب تاني».
+   الـworker بيتعمل من الأول كل محاولة وبيتقفل بعدها، وأي خطأ بيتلقط. */
+var RXTO = 18000;
+function withTimeout(p, ms){
+  return new Promise(function(res, rej){
+    var done = false;
+    var tm = setTimeout(function(){ if (done) return; done = true; rej(new Error('rx-timeout')); }, ms);
+    p.then(function(v){ if (done) return; clearTimeout(tm); done = true; res(v); },
+           function(e){ if (done) return; clearTimeout(tm); done = true; rej(e); });
+  });
+}
+function rxFail(msg){
+  var st = el('rxStatus'), out = el('rxOut');
+  if (st) st.textContent = msg;
+  if (!out) return;
+  out.innerHTML = '<p class="rxrev"><b>' + t('ocr_retry_h') + '</b></p>' +
+    '<p><button type="button" class="btn small" id="rxRetry">' + t('ocr_retry') + '</button></p>';
+  var b = el('rxRetry');
+  if (b) b.addEventListener('click', function(){ if (OCR.lastFile) runOCR(OCR.lastFile); });
+}
+function ocrWorker(){
+  return loadScript(OCR_CDN).then(function(){
+    if (!window.Tesseract) throw new Error('no-tesseract');
+    return Tesseract.createWorker(OCR.lang, 1, {errorHandler: function(){}});
+  });
+}
 function runOCR(file){
   var st = el('rxStatus'), out = el('rxOut'), btn = el('rxPick');
   if (!st || !out) return Promise.resolve();
@@ -1675,28 +1714,31 @@ function runOCR(file){
   if (!file) return Promise.resolve();
   if (!/^image\//.test(file.type || '')){ st.textContent = t('ocr_img_only'); return Promise.resolve(); }
   if (OCR.busy) return Promise.resolve();
-  OCR.busy = true; if (btn) btn.disabled = true;
+  OCR.busy = true; OCR.lastFile = file; if (btn) btn.disabled = true;
   st.textContent = t('ocr_wait');
-  return rxVision(file).catch(function(){ return null; }).then(function(v){
+  var worker = null;
+  if (!(window.Worker && window.WebAssembly)){ OCR.busy = false; if (btn) btn.disabled = false; rxFail(t('ocr_nosupport')); return Promise.resolve(); }
+  return withTimeout(rxVision(file).catch(function(){ return null; }).then(function(v){
     if (v){
       var vh = rxHitsFromVision(v);
       if (vh.length){ rxPaint(vh, t('rx_ai_ok')); return; }
     }
     var note = RXV.url ? t('rx_vision_fail') : t('rx_vision_off');
-    return loadScript(OCR_CDN).then(function(){
-      if (!window.Tesseract) throw new Error('no-tesseract');
-      if (OCR.worker) return OCR.worker;
-      return Tesseract.createWorker(OCR.lang, 1).then(function(w){ OCR.worker = w; return w; });
-    }).then(function(w){
+    return ocrWorker().then(function(w){
+      worker = w;
       return w.recognize(file);
     }).then(function(res){
       var txt = (res && res.data && res.data.text) || '';
       OCR.lastText = txt;
+      if (!String(txt).trim()){ rxFail(t('ocr_none')); return; }
       ocrPaint(txt, note);
     });
-  }).catch(function(){
-    st.textContent = t('ocr_fail');
+  }), RXTO).catch(function(e){
+    var m = String((e && e.message) || '');
+    rxFail(m === 'rx-timeout' ? t('ocr_timeout') : t('ocr_fail'));
   }).then(function(){
+    if (worker){ try { worker.terminate(); } catch(e){} worker = null; }
+    OCR.worker = null;
     OCR.busy = false; if (btn) btn.disabled = false;
   });
 }
@@ -1895,7 +1937,8 @@ PAGES.home = {
     var cityOut = !!city && (st.in + st.low) === 0;
     var badCity = cityOut && st.total === 0;
     var cls = st.in > 0 ? 'ok' : (st.low > 0 ? 'warn' : 'bad');
-    var sumTxt = sumLine(st.in > 0 ? 'ok' : (st.low > 0 ? 'low' : 'bad'), st.in > 0 ? (st.in + st.low) : st.low, st.total);
+    var qtyCity = totalQty(m.id, city);
+    var sumTxt = sumLine(st.in > 0 ? 'ok' : (st.low > 0 ? 'low' : 'bad'), st.in > 0 ? (st.in + st.low) : st.low, st.total, qtyCity);
     if (cityOut){
       var cw = citiesWith(m.id);
       sumTxt = t(badCity ? 'out_city' : 'out_city2', {c:cityName}) + (cw.length ? ' · ' + t('out_city_where', {c:cw.slice(0, 3).join('، ')}) : '');
@@ -2094,7 +2137,7 @@ PAGES.short = {
     if (P.page > pages - 1) P.page = pages - 1;
     var slice = rows.slice(P.page * P.PER, P.page * P.PER + P.PER);
     el('shBody').innerHTML = slice.length ? slice.map(function(r){
-      return '<tr><td data-l="'+t('col_name')+'"><b>'+nm(r.m)+'</b><div class="muted small">'+ingName(r.m)+' · '+fs(r.m)+'</div></td><td data-l="'+t('col_stock')+'">'+pill(r.st)+'<div class="muted small">'+t('qty_total', {n:packTxt(r.q)})+'</div></td>'+
+      return '<tr><td data-l="'+t('col_name')+'"><b>'+nm(r.m)+'</b><div class="muted small">'+ingName(r.m)+' · '+fs(r.m)+'</div></td><td data-l="'+t('col_stock')+'">'+pill(r.st)+'<div class="muted small">'+t('short_qty_ph', {q:packPhrase(r.q), p:phWord(r.n)})+'</div></td>'+
         '<td data-l="'+t('col_pharm')+'">'+num(r.n)+'</td><td data-l="'+t('col_alt')+'"><span class="pill '+(r.alts?'in':'out')+'">'+num(r.alts)+'</span></td>'+
         '<td><a class="btn small" href="finder.html?m='+esc(r.m.id)+(LANG==='en'?'&lang=en':'')+'">'+t('view')+'</a></td></tr>';
     }).join('') : '<tr><td colspan="5" class="muted">'+t('sh_empty')+'</td></tr>';
