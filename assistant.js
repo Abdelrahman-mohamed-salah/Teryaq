@@ -48,6 +48,16 @@ var TXT = {
   gosearch:['افتح صفحة البحث','Open the search page'],
   didy:['قصدك {x}؟','Did you mean {x}?'],
   didyAny:['قصدك أي واحد من دول؟','Did you mean one of these?'],
+  didyHead:['مش لاقيين الاسم ده بالظبط. دي أقرب حاجة عندنا، شوف المادة الفعالة قبل ما تختار:','We do not have that exact name. Here is the closest we have, check the active ingredient before choosing:'],
+  formNo:['الشكل اللي طلبته مش متوفر دلوقتي، دي أشكال تانية لنفس المادة. اسأل الصيدلي قبل ما تغيّر الشكل.','The form you asked for is not in stock right now. These are other forms of the same ingredient. Ask a pharmacist before switching form.'],
+  help:['اكتب اسم الدوا اللي بتدور عليه، أو العَرَض اللي عندك (صداع، حرارة، حساسية…)، وأنا أقولك المتوفر وسعره وأقرب صيدلية.','Type the medicine name you are looking for, or your symptom (headache, fever, allergy…), and I will show what is in stock, the price and the nearest pharmacy.'],
+  nameNo:['مفيش دوا بالاسم ده في البيانات اللي عندنا. جرّب اسم المادة الفعالة (زي باراسيتامول) أو اسم تاني للدوا، أو اسأل الصيدلي.','There is no medicine with that name in our data. Try the active ingredient (for example paracetamol) or another brand name, or ask a pharmacist.'],
+  nearAsk:['حدد موقعك وأنا أوريك أقرب الصيدليات ليك.','Set your location and I will show the pharmacies nearest to you.'],
+  nearH:['أقرب الصيدليات ليك:','Pharmacies nearest to you:'],
+  nearNone:['مفيش صيدلية مسجلة إحداثياتها، فمقدرناش نحسب المسافة. تقدر تشوف كل الصيدليات من صفحة الخريطة.','No pharmacy has coordinates saved, so the distance cannot be worked out. You can see every pharmacy on the map page.'],
+  mapAll:['كل الصيدليات على الخريطة','All pharmacies on the map'],
+  upd_lbl:['آخر تحديث','Last update'],
+  stale_tag:['البيانات ممكن تكون قديمة','Data may be out of date'],
   brandEq:['الاسم ده مش عندنا بالظبط، بس دي نفس المادة الفعالة: {x}. المتاح عندنا:','That name is not in our list, but this is the same active ingredient: {x}. Available with us:'],
   mic:['اتكلم بصوتك','Speak'],
   mic_on:['بيسمع… اتكلم','Listening… speak'],
@@ -110,6 +120,9 @@ var KID = ['طفل','طفله','اطفال','رضيع','رضيعه','عيل','ا
 var CHRONIC = ['سكر','السكر','سكري','ضغط','ضغطي','الضغط','كوليسترول','غده','الغده','قلب','قلبي','diabetes','blood pressure','cholesterol','thyroid','sokkar','da8t'];
 var ABX = ['مضاد حيوي','مضادات حيويه','التهاب حلق','التهاب لوز','التهاب في الحلق','التهاب في الاذن','التهاب في العين','التهاب','عدوي','عدوى','صديد','antibiotic','infection','eltehab'];
 var PAINANY = ['وجع','الم','بتوجعني','بيوجعني','بوجعني','وجعني','بتوجع','waga3','wga3','pain','ache'];
+var NEARPH = ['اقرب صيدليه','اقرب صيدلية','اقرب صيدليات','صيدليه قريبه','صيدلية قريبة','فين صيدليه','فين صيدلية','صيدليات قريبه','nearest pharmacy'];
+var GREET = ['ازيك','ازيكم','هاي','هلا','مرحبا','السلام عليكم','hello','hi','hey','صباح الخير','مساء الخير','good morning'];
+var ASKD = ['عايز دوا','عاوز دوا','محتاج دوا','عايز دواء','محتاج دواء','عايز علاج','help'];
 var STOP = ['عندي','عايز','عاوز','عايزه','محتاج','محتاجه','دوا','دواء','ادويه','علاج','لو','سمحت','من','فضلك','في','فيه','عند','انا','اي','ايه','ممكن','اشتري','ادور','دور','على','علي','ل','لل','للـ','بتاع','بتاعت','ده','دي','هل','ازاي','اخد','اكل','ياريت','لازم','موجود','متوفر','عندكم','حاسس','حاسه','بقيت','بقالي','فجاءه','النهارده','امبارح','الصبح','بالليل','كتير','شويه','اوي','جدا','جدا'];
 
 /* ---- text helpers (v18: لهجة مصرية أوسع، فرانكو، وأخطاء كتابة) ---- */
@@ -200,19 +213,27 @@ function bestPh(mid, city){
   if (!c.length) return null;
   var byDist = !!USERLOC && c.some(function(p){ return phDist(p) !== null; });
   c.sort(function(a, b){
+    /* 1) داخل نطاق التوصيل  2) سعر حاطّته الصيدلية نفسها  3) الأقرب  4) الأرخص */
+    var oa = dlvCheck(a.id).ok ? 0 : 1, ob = dlvCheck(b.id).ok ? 0 : 1;
+    if (oa !== ob) return oa - ob;
+    var pa = priceInfo(a.id, mid).src === 'ph' ? 0 : 1, pb = priceInfo(b.id, mid).src === 'ph' ? 0 : 1;
+    if (pa !== pb) return pa - pb;
     if (byDist){ var da = phDist(a), db = phDist(b); if (da !== db) return (da === null ? 1e9 : da) - (db === null ? 1e9 : db); }
     return priceAt(a.id, mid) - priceAt(b.id, mid);
   });
   return {p:c[0], byDist:byDist};
 }
+function catTag(){ return ' <span class="catsrc">' + t('cat_short') + '</span>'; }
 function medCard(m, city){
-  var n = availCount(m.id, city), mp = minPrice(m.id, city), b = n ? bestPh(m.id, city) : null;
+  var n = availCount(m.id, city), mi = minPriceInfo(m.id, city), mp = mi.v, b = n ? bestPh(m.id, city) : null;
   var h = '<div class="ai-med"><div class="ai-mh"><b>' + nm(m) + '</b><span>' + fs(m) + ' · ' + formName(m) + '</span></div>' +
     '<div class="ai-mr">' + (n ? '<span class="pill in">' + availN(n) + '</span>' : '<span class="pill out">' + T('out') + '</span>') +
-    (mp !== null ? ' <b>' + num(mp) + ' ' + t('egp') + '</b>' : '') + (RX_ING[m.ing] ? ' <span class="ai-rx">' + T('rxn') + '</span>' : '') + '</div>';
+    (mp !== null ? ' <b>' + num(mp) + ' ' + t('egp') + '</b>' + (mi.src === 'cat' ? catTag() : '') : '') + (RX_ING[m.ing] ? ' <span class="ai-rx">' + T('rxn') + '</span>' : '') + '</div>';
   if (b){
-    var km = phDist(b.p);
-    h += '<div class="ai-mp">' + (b.byDist ? T('near') : T('cheap')) + ': <b>' + nm(b.p) + '</b> · ' + nm(b.p, 'area') + (km !== null ? ' · ' + kmText(km) : '') + ' · ' + num(priceAt(b.p.id, m.id)) + ' ' + t('egp') + '</div>';
+    var km = phDist(b.p), pi = priceInfo(b.p.id, m.id), dc = dlvCheck(b.p.id), sdB = staleDays(b.p.id, m.id);
+    h += '<div class="ai-mp">' + (dc.ok === false ? t('rad_out') : (b.byDist ? T('near') : T('cheap'))) + ': <b>' + nm(b.p) + '</b> · ' + nm(b.p, 'area') + (km !== null ? ' · ' + kmText(km) : '') +
+      ' · ' + num(pi.v) + ' ' + t('egp') + (pi.src === 'cat' ? catTag() : '') +
+      ' · ' + T('upd_lbl') + ' ' + agoText(agoMin(b.p.id, m.id)) + (sdB !== null && sdB > 7 ? ' <span class="ai-stale">' + T('stale_tag') + '</span>' : '') + '</div>';
   }
   return h + '<div class="ai-ma"><button type="button" class="btn small ghost" data-id="' + esc(m.id) + '">' + T('details') + '</button></div></div>';
 }
@@ -236,7 +257,7 @@ function pickForCat(cat, kid, city){
   return groups;
 }
 function answerCat(cat, kid, city){
-  if (!CATS[cat].ing.length) return say(T('nocat'));   /* فئة مفيش لها دوا عندنا: نقول الحقيقة */
+  if (!CATS[cat].ing.length) return (kid ? '<p class="ai-warn">' + esc(T('kid')) + '</p>' : '') + say(T('nocat'));   /* فئة مفيش لها دوا عندنا: نقول الحقيقة */
   var h = say(T('intro', {x: CATS[cat].label[LANGI()]}));
   if (kid) h += '<p class="ai-warn">' + esc(T('kid')) + '</p>';
   var groups = pickForCat(cat, kid, city);
@@ -247,6 +268,37 @@ function answerCat(cat, kid, city){
   });
   return h + locBtn();
 }
+function ingOfQuery(text){
+  var tk = text.split(' ').filter(function(w){ return w && w.length >= 4; }), map = {}, k, i, w;
+  Object.keys(ING).forEach(function(kk){ map[norm(ING[kk].ar)] = kk; map[norm(ING[kk].en)] = kk; map[norm(kk)] = kk; });
+  for (i = 0; i < tk.length; i++){
+    if (map[tk[i]]) return map[tk[i]];
+    if (tk[i].indexOf('ال') === 0 && map[tk[i].slice(2)]) return map[tk[i].slice(2)];
+  }
+  for (i = 0; i < tk.length; i++){
+    w = tk[i];
+    for (k in map){ if (k.length >= 6 && w.length >= 6 && (k.indexOf(w) === 0 || w.indexOf(k) === 0)) return map[k]; }
+  }
+  return null;
+}
+function formAskOf(text){
+  var F = [['syrup',['شراب','شرب','syrup','suspension','معلق']],['supp',['لبوس','لبوسه','تحاميل','suppos','supp']],
+           ['drops',['نقط','قطره','drops']],['inj',['حقن','امبول','فيال','injection','vial','ampoule']],
+           ['capsule',['كبسول','كبسولات','capsule','caps']],['tablet',['قرص','اقراص','tab','tablet']],
+           ['inhaler',['بخاخ','استنشاق','inhaler','spray']],['cream',['كريم','مرهم','cream','ointment','gel']]];
+  for (var i = 0; i < F.length; i++){ for (var j = 0; j < F[i][1].length; j++){ if (hasKw(text, F[i][1][j])) return F[i][0]; } }
+  return null;
+}
+function wordHas(name, q){
+  var n = norm(name), i = n.indexOf(q);
+  if (!q) return false;
+  while (i > -1){
+    var before = i === 0 ? ' ' : n.charAt(i - 1);
+    if (!/[a-z0-9\u0600-\u06FF]/.test(before)) return true;
+    i = n.indexOf(q, i + 1);
+  }
+  return false;
+}
 function nameHits(text){
   var tk = text.split(' ').filter(function(w){ return w && STOP.indexOf(w) < 0 && STOP.indexOf(w.replace(/^ال/, '')) < 0; });
   var q = tk.join(' '), out = [], seen = {};
@@ -256,10 +308,19 @@ function nameHits(text){
   return out;
 }
 function answerNames(hits, kid, city, text){
-  var h = say(T('match')), list = hits.slice(0, 3);
   var q = norm(String(text || '')).split(' ').filter(function(w){ return w && STOP.indexOf(w) < 0; }).join(' ');
-  var exact = q ? hits.filter(function(m){ return norm(m.en + ' ' + m.ar).indexOf(q) > -1; }) : [];
-  if (exact.length) list = exact.slice(0, 3);
+  var ing = ingOfQuery(q), form = formAskOf(q), pool = hits.slice(), formMissed = false, same, fm;
+  if (ing){
+    same = pool.filter(function(m){ return m.ing === ing; });
+    if (same.length) pool = same;
+    else { same = MEDS.filter(function(m){ return m.ing === ing; }); if (same.length) pool = same; }
+  }
+  if (form){ fm = pool.filter(function(m){ return m.form === form; }); if (fm.length) pool = fm; else formMissed = true; }
+  var exact = q ? pool.filter(function(m){ return wordHas(m.en + ' ' + m.ar, q); }) : [];
+  var list = (exact.length ? exact : pool).slice(0, 3);
+  var confident = !!exact.length || !!ing || (!!form && !formMissed);
+  var h = say(confident ? T('match') : T('didyHead'));
+  if (formMissed) h += '<p class="ai-warn">' + esc(T('formNo')) + '</p>';
   if (kid) h += '<p class="ai-warn">' + esc(T('kid')) + '</p>';
   list.forEach(function(m){ h += medCard(m, city); });
   var first = list.filter(function(m){ return !inStock(m, city); })[0];
@@ -357,6 +418,25 @@ function answerBrand(ing, kid, city){
   return {html: h + ms.slice(0, 3).map(function(m){ return medCard(m, city); }).join('') + locBtn()};
 }
 
+function answerNearest(city){
+  var list = phList(city).slice(), h;
+  if (!USERLOC){
+    return {html: say(T('nearAsk')) + '<p><button type="button" class="btn small ghost" data-ai-loc="1">' + T('loc') + '</button></p>' +
+      '<p><a class="btn small ghost" href="map.html">' + T('mapAll') + '</a></p>'};
+  }
+  list = list.filter(function(p){ return phDist(p) !== null; });
+  if (!list.length) return {html: say(T('nearNone'))};
+  list.sort(function(a, b){ return phDist(a) - phDist(b); });
+  h = say(T('nearH'));
+  h += list.slice(0, 3).map(function(p){
+    var km = phDist(p), dc = dlvCheck(p.id), fe = dlvFee(p.id);
+    return '<div class="ai-med ai-prow"><div class="ai-mh"><b>' + nm(p) + '</b><span>' + nm(p, 'area') + '</span></div><div class="ai-mr">' +
+      '<span class="pill ' + (dc.ok ? 'in' : 'out') + '">' + (dc.ok ? kmText(km) : t('rad_out')) + '</span>' +
+      (dc.ok && fe !== null ? ' <b>' + t('dlv_fee_short', {n:num(fe)}) + '</b>' : '') + '</div>' +
+      '<div class="ai-src">' + T('upd_lbl') + ' ' + (phLastUpd(p.id) === null ? '-' : agoText(phLastUpd(p.id))) + '</div></div>';
+  }).join('');
+  return {html: h};
+}
 function localRead(text){
   text = fnorm(text);
   var kid = anyKw(text, KID), city = curCity(), cat, hits, g, br;
@@ -364,6 +444,8 @@ function localRead(text){
   if (anyKw(text, PREG)) return answerCategory('pregnancy', kid, city);
   if (anyKw(text, ABX)) return answerCategory('antibiotic', kid, city);
   if (anyKw(text, CHRONIC)) return answerCategory('chronic', kid, city);
+  if (anyKw(text, NEARPH)) return answerNearest(city);
+  if (anyKw(text, GREET)) return {html: say(T('hello'))};
   hits = nameHits(text);
   cat = catOf(text);
   if (hits.length && !cat) return {html:answerNames(hits, kid, city, text)};
@@ -374,6 +456,8 @@ function localRead(text){
   if (hits.length) return {html:answerNames(hits, kid, city, text)};
   g = guessMeds(text);
   if (g.length) return answerGuess(g, kid, city);
+  if (anyKw(text, ASKD)) return {html: say(T('help'))};
+  if (text.replace(/\s+/g, '').length >= 3) return {html: say(T('nameNo')) + '<p><a class="btn small ghost" href="finder.html">' + T('gosearch') + '</a></p>'};
   return null;
 }
 function aiRead(raw, text){
