@@ -1839,9 +1839,9 @@ function ocrChip(m, exact){
   var sub = LANG === 'ar' ? en : ar;
   var meta = medMeta(m);
   return '<button type="button" class="chip medchip" data-id="'+esc(m.id)+'">'+
-    '<b class="cn">'+esc(top)+'</b>'+
-    (meta ? '<span class="cm">'+meta+'</span>' : '')+
-    ((sub && sub !== top) ? '<span class="ce" dir="ltr">'+esc(sub)+'</span>' : '')+
+    '<b class="mcn">'+esc(top)+'</b>'+
+    (meta ? '<span class="mcm">'+meta+'</span>' : '')+
+    ((sub && sub !== top) ? '<span class="mce" dir="ltr">'+esc(sub)+'</span>' : '')+
     (exact ? '<b class="ocrok">\u2713 '+t('ocr_exact')+'</b>' : '')+'</button>';
 }
 /* v23: قراءة الروشتة بموديل رؤية، وإلا قراءة نص عادية.
