@@ -1631,10 +1631,12 @@ function rxBlockLines(text){
     var l = String(lines[i] || '').replace(/[^\u0600-\u06FFA-Za-z\/\s:.]/g, ' ').trim();
     if (!l) continue;
     if (RX_MARK.test(String(lines[i] || '').trim())){
+      /* v32: السطور اللي بعد علامة الروشتة الأول، وبعدها اللي فوقها — مش بنرمي حاجة،
+         لأن علامة زي "Rx:" ممكن تيجي في آخر روشتة أجنبية والدوا فوقها */
       var head = String(lines[i]).replace(RX_MARK, ' ').replace(/\s+/g, ' ').trim();
       var rest = lines.slice(i + 1);
       if (/[A-Za-z\u0600-\u06FF]{4}/.test(head)) rest.unshift(head);
-      return rest;
+      return rest.concat(lines.slice(0, i));
     }
   }
   return lines;
