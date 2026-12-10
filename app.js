@@ -1630,7 +1630,12 @@ function rxBlockLines(text){
   for (var i = 0; i < lines.length; i++){
     var l = String(lines[i] || '').replace(/[^\u0600-\u06FFA-Za-z\/\s:.]/g, ' ').trim();
     if (!l) continue;
-    if (RX_MARK.test(String(lines[i] || '').trim()) && i < lines.length - 1) return lines.slice(i + 1);
+    if (RX_MARK.test(String(lines[i] || '').trim())){
+      var head = String(lines[i]).replace(RX_MARK, ' ').replace(/\s+/g, ' ').trim();
+      var rest = lines.slice(i + 1);
+      if (/[A-Za-z\u0600-\u06FF]{4}/.test(head)) rest.unshift(head);
+      return rest;
+    }
   }
   return lines;
 }
@@ -1719,16 +1724,19 @@ function rxIngTable(){
   return tab;
 }
 function rxIngFind(nc){
-  var out = [];
+  /* المطابقة الكاملة الأول (نفس المادة لوحدها)، وبعدها المركبات اللي فيها المادة دي مع حاجة تانية */
+  var full = [], part = [];
   rxIngTable().forEach(function(row){
+    var got = 0;
     for (var i = 0; i < row.parts.length; i++){
       var keys = row.parts[i], ok = false;
       for (var j = 0; j < keys.length; j++){ if (nc.indexOf(keys[j]) > -1){ ok = true; break; } }
-      if (!ok) return;
+      if (ok) got++;
     }
-    out.push(row.key);
+    if (got === row.parts.length) full.push(row.key);
+    else if (got > 0 && row.parts.length > 1) part.push(row.key);
   });
-  return out;
+  return full.concat(part);
 }
 function rxIngLabel(k){
   var o = ING[k];
