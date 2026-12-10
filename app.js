@@ -1781,8 +1781,12 @@ function ocrScan(text){
     }
     var ings = rxIngFind(nc);
     if (ings.length){
-      var ik = ings[0];
-      if (!seen['i:' + ik]){ seen['i:' + ik] = 1; ing.push({key: ik, label: rxIngLabel(ik), meds: rxIngMeds(ik, qs, qf)}); }
+      for (var gi = 0; gi < ings.length && ing.length < 3; gi++){
+        var ik = ings[gi];
+        if (seen['i:' + ik]) continue;
+        seen['i:' + ik] = 1;
+        ing.push({key: ik, label: rxIngLabel(ik), meds: rxIngMeds(ik, qs, qf)});
+      }
       return;
     }
     var tokens = nc.split(' ').filter(function(x){ return x.length >= 5 && !RX_NOISE[x]; });
