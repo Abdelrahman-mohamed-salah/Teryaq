@@ -26,7 +26,7 @@
           <label><span data-i18n="f_name"></span><input id="fName" required></label>
           <label><span data-i18n="f_ing"></span><input id="fIng"></label>
           <label><span data-i18n="f_strength"></span><input id="fStr" dir="ltr" placeholder="500 mg"></label>
-          <label><span data-i18n="f_form"></span><select id="fForm"><option value="tab">Tablets</option><option value="cap">Capsules</option><option value="syrup">Syrup</option><option value="inj">Injection</option><option value="cream">Cream</option><option value="drops">Drops</option><option value="other">Other</option></select></label>
+          <label><span data-i18n="f_form"></span><select id="fForm"><option value="tab" data-i18n="frm_tab">Tablets</option><option value="cap" data-i18n="frm_cap">Capsules</option><option value="syrup" data-i18n="frm_syr">Syrup</option><option value="inj" data-i18n="frm_inj">Injection</option><option value="cream" data-i18n="frm_cre">Cream</option><option value="drops" data-i18n="frm_drp">Drops</option><option value="other" data-i18n="frm_oth">Other</option></select></label>
           <label><span data-i18n="f_price"></span><input id="fPrice" type="number" min="0" step="0.5"></label>
           <label><span data-i18n="f_qty"></span><input id="fQty" type="number" min="0" step="1" value="10"></label>
         </div><div class="acts"><button class="btn" type="submit" data-i18n="ph_add_btn"></button></div>
@@ -36,7 +36,7 @@
     </div>
     <div id="phImport" class="card" style="display:none">
       <h3 data-i18n="im_h"></h3><p data-i18n="im_sub"></p>
-      <input type="file" id="imFile" accept=".csv,.tsv,.txt,.xlsx,.xlsm">
+      <div class="filepick"><input type="file" id="imFile" accept=".csv,.tsv,.txt,.xlsx,.xlsm"><label class="btn ghost small" for="imFile" data-i18n="im_file_btn"></label><span class="muted small" id="imFileName" data-i18n="im_file_none"></span></div>
       <p class="err" id="imMsg"></p>
       <div id="imPreview" style="display:none"></div>
       <div class="acts"><button type="button" class="btn ghost small" id="tplBtn" data-i18n="im_tpl"></button><button type="button" class="btn ghost small" id="csvBtn" data-i18n="im_csv"></button></div>
