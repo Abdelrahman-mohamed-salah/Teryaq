@@ -1807,8 +1807,42 @@ function ocrScan(text){
   });
   return {hits: out.slice(0, 6), weak: weak.slice(0, 3), ing: ing.slice(0, 3)};
 }
+/* v29: كارت الدوا في نتايج الروشتة — اسم البراند عربي، سطر واحد للجرعة والشكل والعدد، وبعده الاسم الإنجليزي */
+var MED_FORMS_AR = {};
+('نقط قطرة قطره قطرات فموية فموي لبوس اقماع أقماع شراب معلق اقراص أقراص قرص كبسول كبسولة اكياس أكياس كيس امبولات أمبولات امبول فيال زجاجة زجاجه مرهم كريم بخاخ تحاميل فوار كابلت مسحوق بودرة باودر').split(' ').forEach(function(w){ MED_FORMS_AR[w] = 1; });
+function medNameBits(m){
+  var bits = String((m && (m.ar || m.en)) || '').split(/\s*[\u00b7|]\s*/);
+  var ar = (bits[0] || '').trim(), en = (bits[1] || '').trim();
+  if (!en && ar && !/[\u0600-\u06FF]/.test(ar)){ en = ar; ar = ''; }
+  return {ar: ar, en: en};
+}
+function medBrand(m){
+  var b = medNameBits(m);
+  var s = String(b.ar || '').split(/[\d\u0660-\u0669]/)[0].replace(/\s+/g, ' ').trim();
+  var w = s.split(' ');
+  while (w.length > 1 && MED_FORMS_AR[w[w.length - 1]]) w.pop();
+  return w.join(' ').trim() || String(b.ar || b.en || '').trim();
+}
+function medCount(m){
+  var s = String(medNameBits(m).ar || '');
+  var re = /([\d\u0660-\u0669]+)\s*(قرص|اقراص|أقراص|كبسول|كبسولة|كيس|اكياس|أكياس|زجاجة|زجاجه|مل|امبول|امبولات|أمبولات|اقماع|أقماع|كابلت|فيال)/g;
+  var last = null, x;
+  while ((x = re.exec(s))) last = x;
+  return last ? (num(last[1]) + ' ' + last[2]) : '';
+}
+function medMeta(m){
+  return [fs(m), formName(m), medCount(m)].filter(function(x){ return !!x; }).join(' \u00b7 ');
+}
 function ocrChip(m, exact){
-  return '<button type="button" class="chip" data-id="'+esc(m.id)+'">'+nm(m)+' \u00b7 '+fs(m)+' \u00b7 '+formName(m)+(exact ? ' <b class="ocrok">\u2713 '+t('ocr_exact')+'</b>' : '')+'</button>';
+  var b = medNameBits(m), ar = medBrand(m), en = b.en;
+  var top = LANG === 'ar' ? (ar || en) : (en || ar);
+  var sub = LANG === 'ar' ? en : ar;
+  var meta = medMeta(m);
+  return '<button type="button" class="chip medchip" data-id="'+esc(m.id)+'">'+
+    '<b class="cn">'+esc(top)+'</b>'+
+    (meta ? '<span class="cm">'+meta+'</span>' : '')+
+    ((sub && sub !== top) ? '<span class="ce" dir="ltr">'+esc(sub)+'</span>' : '')+
+    (exact ? '<b class="ocrok">\u2713 '+t('ocr_exact')+'</b>' : '')+'</button>';
 }
 /* v23: قراءة الروشتة بموديل رؤية، وإلا قراءة نص عادية.
    العقد لو حبيت تظبط موديل: POST <url> بالجسم {image: dataURL, lang} ويرجّع
