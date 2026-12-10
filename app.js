@@ -349,6 +349,13 @@ fc_none:['مفيش بيانات كفاية لسه. أول ما الناس تدو
 fc_sql:['لازم تشغّل ملف teryaq_v18.sql في Supabase الأول.','Run teryaq_v18.sql in Supabase first.'],
 fc_fail:['مقدرناش نجيب التوقع دلوقتي.','Could not load the forecast right now.']
 });
+/* v25: new copy */
+Object.assign(TX, {
+  ct_need:['اكتب رسالتك الأول.','Write your message first.'],
+  od_file_btn:['اختار صورة','Choose photo'],
+  od_file_none:['مفيش صورة مختارة','No photo chosen']
+});
+
 function t(k, v){
   var a = TX[k]; var s = a ? a[LANG === 'ar' ? 0 : 1] : k;
   if (v) for (var x in v) s = s.split('{'+x+'}').join(v[x]);
@@ -365,7 +372,10 @@ function arPlural(n, one, two, few, many){
   if (m >= 3 && m <= 10) return few;
   return many;
 }
-function phWord(n){ return arPlural(n, t('ar_one_ph'), t('ar_two_ph'), num(n) + ' صيدليات', num(n) + ' صيدلية'); }
+function phWord(n){
+  if (LANG !== 'ar') return num(n) + ' ' + enPlural(n, 'pharmacy', 'pharmacies');
+  return arPlural(n, t('ar_one_ph'), t('ar_two_ph'), num(n) + ' صيدليات', num(n) + ' صيدلية');
+}
 /* جمع العبوات صح: ١ عبوة / عبوتين / ٣ عبوات / ٦٧ عبوة */
 function packPhrase(n){
   n = Math.round(+n || 0);
@@ -1821,6 +1831,8 @@ PAGES.home = {
     }
     el('q').addEventListener('input', function(){ curMed = null; P.render(); });
     el('city').addEventListener('change', P.render);
+    var oF = el('odFile');
+    if (oF) oF.addEventListener('change', function(){ var f1 = oF.files && oF.files[0], lab = el('odFileName'); if (lab) lab.textContent = f1 ? f1.name : t('od_file_none'); });
     el('searchForm').addEventListener('submit', function(e){ e.preventDefault(); var qv = el('q').value, r = search(qv), pick = bestPick(qv, r); if (pick) P.pick(pick.id); else P.render(); });
     document.addEventListener('click', function(e){
       var T = function(sel){ return e.target.closest ? e.target.closest(sel) : null; }, b;
@@ -2137,7 +2149,7 @@ PAGES.short = {
     if (P.page > pages - 1) P.page = pages - 1;
     var slice = rows.slice(P.page * P.PER, P.page * P.PER + P.PER);
     el('shBody').innerHTML = slice.length ? slice.map(function(r){
-      return '<tr><td data-l="'+t('col_name')+'"><b>'+nm(r.m)+'</b><div class="muted small">'+ingName(r.m)+' · '+fs(r.m)+'</div></td><td data-l="'+t('col_stock')+'">'+pill(r.st)+'<div class="muted small">'+t('short_qty_ph', {q:packPhrase(r.q), p:phWord(r.n)})+'</div></td>'+
+      return '<tr><td data-l="'+t('col_name')+'"><b>'+nm(r.m)+'</b><div class="muted small">'+ingName(r.m)+' · '+fs(r.m)+'</div></td><td data-l="'+t('col_stock')+'">'+pill(r.st)+'<div class="muted small">'+(r.q === 0 ? t('sum_bad') : t('short_qty_ph', {q:packPhrase(r.q), p:phWord(r.n)}))+'</div></td>'+
         '<td data-l="'+t('col_pharm')+'">'+num(r.n)+'</td><td data-l="'+t('col_alt')+'"><span class="pill '+(r.alts?'in':'out')+'">'+num(r.alts)+'</span></td>'+
         '<td><a class="btn small" href="finder.html?m='+esc(r.m.id)+(LANG==='en'?'&lang=en':'')+'">'+t('view')+'</a></td></tr>';
     }).join('') : '<tr><td colspan="5" class="muted">'+t('sh_empty')+'</td></tr>';
@@ -2155,7 +2167,7 @@ PAGES.contact = {
   init: function(){
     el('ctForm').addEventListener('submit', function(e){
       e.preventDefault();
-      var txt = el('ctMsg').value.trim(); if (!txt){ el('ctMsg').focus(); return; }
+      var txt = el('ctMsg').value.trim(); if (!txt){ el('ctMsg').focus(); toast(t('ct_need')); return; }
       var btn = el('ctForm').querySelector('button[type=submit]'); btn.disabled = true;
       rest('messages', '', {method:'POST', prefer:'return=minimal', body:{name:cleanStr(el('ctName').value, 60) || '-', reach:cleanStr(el('ctReach').value, 80), text:txt.slice(0, 1000)}}).then(function(){ btn.disabled = false; el('ctOk').style.display = ''; }).catch(function(e){ btn.disabled = false; syncErr(e); });
       el('ctForm').reset();
