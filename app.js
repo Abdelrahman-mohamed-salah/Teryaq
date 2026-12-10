@@ -1645,6 +1645,19 @@ var RX_NOISE = {};
   var w = 'قرص اقراص كبسول كبسوله كبسولة اكياس كيس فوار شراب نقطه نقط مرهم كريم امبول لبوس فيال بخاخ قطره قطرة جرعه جرعة محلول معلق لوشن تحاميل tablet tablets capsule capsules syrup sachet sachets drops cream ointment suspension solution spray vial injection gel lotion';
   w.split(' ').forEach(function(x){ var k = norm(x); if (k) RX_NOISE[k] = 1; });
 })();
+/* v30: مرادفات الأسماء الشائعة -> المادة الفعالة في الداتا */
+var RX_SYN = {
+  acetaminophen:'paracetamol', tylenol:'paracetamol', tempra:'paracetamol', paracetamol:'paracetamol',
+  albuterol:'salbutamol', ventolin:'salbutamol',
+  coamoxiclav:'amoxclav', augmentin:'amoxclav', clavulanate:'amoxclav', amoxclav:'amoxclav',
+  glucophage:'metformin', metformin:'metformin',
+  thyroxine:'levothyroxine', synthroid:'levothyroxine', eltroxin:'levothyroxine',
+  lipitor:'atorvastatin', concor:'bisoprolol',
+  controloc:'pantoprazole', nexium:'esomeprazole',
+  voltaren:'diclofenac', cataflam:'diclofenac',
+  zyrtec:'cetirizine', claritine:'loratadine', telfast:'fexofenadine',
+  ercefuryl:'nifuroxazide', acetylsalicylic:'aspirin'
+};
 var RX_KEYS = {};
 function rxNameKeys(m){
   var id = (m && m.id) || '';
@@ -1738,6 +1751,15 @@ function rxIngFind(nc){
   });
   return full.concat(part);
 }
+function rxSynFind(nc){
+  var out = [];
+  for (var k in RX_SYN){
+    var target = RX_SYN[k];
+    if (!ING[target]) continue;
+    if (hasWord(nc, k)) out.push(target);
+  }
+  return out;
+}
 function rxIngLabel(k){
   var o = ING[k];
   if (!o) return String(k);
@@ -1779,7 +1801,7 @@ function ocrScan(text){
       if (!seen[m.id]){ seen[m.id] = 1; out.push({m: m, raw: shown, qs: qs, exact: true, alts: []}); }
       return;
     }
-    var ings = rxIngFind(nc);
+    var ings = rxIngFind(nc).concat(rxSynFind(nc)).filter(function(k, i, a){ return a.indexOf(k) === i; });
     if (ings.length){
       for (var gi = 0; gi < ings.length && ing.length < 3; gi++){
         var ik = ings[gi];
@@ -1923,7 +1945,9 @@ function ocrPaint(text, note){
 }
 /* v24: القراءة عمرها ما تعلّق — مهلة قصوى، وبعدها رسالة واضحة وزرار «جرّب تاني».
    الـworker بيتعمل من الأول كل محاولة وبيتقفل بعدها، وأي خطأ بيتلقط. */
-var RXTO = 18000;
+var RXTO = 50000;
+var RXTRY = 15000;
+var RXTRIES = 3;
 function withTimeout(p, ms){
   return new Promise(function(res, rej){
     var done = false;
@@ -1931,6 +1955,15 @@ function withTimeout(p, ms){
     p.then(function(v){ if (done) return; clearTimeout(tm); done = true; res(v); },
            function(e){ if (done) return; clearTimeout(tm); done = true; rej(e); });
   });
+}
+function ocrTry(file){
+  var w = null;
+  function kill(){ if (w){ try { w.terminate(); } catch(e){} w = null; } }
+  return withTimeout(ocrWorker().then(function(x){ w = x; return x.recognize(file); }).then(function(res){
+    var txt = (res && res.data && res.data.text) || '';
+    kill();
+    return txt;
+  }).catch(function(e){ kill(); throw e; }), RXTRY);
 }
 function rxFail(msg){
   var st = el('rxStatus'), out = el('rxOut');
@@ -1964,11 +1997,15 @@ function runOCR(file){
       if (vh.length){ rxPaint(vh, t('rx_ai_ok')); return; }
     }
     var note = RXV.url ? t('rx_vision_fail') : t('rx_vision_off');
-    return ocrWorker().then(function(w){
-      worker = w;
-      return w.recognize(file);
-    }).then(function(res){
-      var txt = (res && res.data && res.data.text) || '';
+    var txt = '', tries = 0;
+    function go(){
+      tries++;
+      return ocrTry(file).then(function(x){ txt = x; }).catch(function(e){
+        if (tries < RXTRIES) return new Promise(function(r){ setTimeout(r, 500); }).then(go);
+        throw e;
+      });
+    }
+    return go().then(function(){
       OCR.lastText = txt;
       if (!String(txt).trim()){ rxFail(t('ocr_none')); return; }
       ocrPaint(txt, note);
