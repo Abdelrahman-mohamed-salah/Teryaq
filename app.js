@@ -210,7 +210,7 @@ ph_h1:['شاشة الصيدلية','Pharmacy stock'],
 au_h1:['أهلًا بيك في ترياق','Welcome to Teryaq'], au_sub:['سجّل دخولك، أو اعمل حساب جديد لو أنت عميل.','Sign in, or create an account if you are a customer.'],
 au_in:['دخول','Sign in'], au_up:['حساب جديد','Create account'], au_go_in:['دخول','Sign in'], au_go_up:['إنشاء الحساب','Create account'],
 au_user:['اسم المستخدم','Username'], au_pass:['كلمة المرور','Password'],
-au_bad:['اسم المستخدم أو كلمة المرور غلط.','Wrong username or password.'], au_short:['اسم المستخدم حرفين على الأقل وكلمة المرور 6 على الأقل.','Username needs 2+ characters and password 6+.'], au_taken:['الاسم ده مستخدم قبل كده.','That username is taken.'],
+au_bad:['اسم المستخدم أو كلمة المرور غلط.','Wrong username or password.'], au_short:['اسم المستخدم حرفين على الأقل وكلمة المرور 6 على الأقل.','Username needs 2+ characters and password 6+.'], au_taken:['الاسم ده مستخدم قبل كده.','That username is taken.'], au_ph_taken:['رقم الموبايل ده مستخدم بالفعل في حساب تاني. جرّب رقم تاني أو سجّل دخول.','This mobile number is already registered. Use another number or sign in.'],
 au_guest:['كمّل بدون حساب (بحث فقط)','Continue without an account (search only)'],
 f_name:['اسم الدواء','Medicine name'], f_ing:['المادة الفعالة','Active ingredient'], f_strength:['التركيز','Strength'], f_form:['الشكل','Form'], f_price:['السعر','Price'], f_qty:['الكمية','Qty'],
 ph_add:['إضافة دواء','Add a medicine'], ph_add_btn:['أضف','Add'], ph_remove:['حذف','Remove'], ph_empty:['لسه مفيش أدوية. أضف دواء أو ارفع ملف.','No medicines yet. Add one or upload a file.'],
@@ -2477,6 +2477,7 @@ PAGES.auth = {
         else if (/already|registered|exists/.test(m)) err.textContent = t('au_taken');
         else if (/password/.test(m) && /least|short|weak/.test(m)) err.textContent = t('au_short');
         else if (/not confirmed|confirm/.test(m)) err.textContent = t('au_confirm');
+        else if (/مستخدم بالفعل|23505/.test(m)) err.textContent = t('au_ph_taken');
         else if (/failed to fetch|network/.test(m)) err.textContent = t('au_net');
         else err.textContent = t('au_err') + ' ' + (e && e.message ? e.message : '');
       }
