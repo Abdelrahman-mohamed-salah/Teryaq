@@ -365,6 +365,18 @@ Object.assign(TX, {
   ocr_above_rx:['بيقرا بس السطور اللي تحت Rx، وبيتجاهل التشخيص والكلام اللي فوق.','Reads only the lines under Rx and ignores the diagnosis and anything above it.']
 });
 
+/* v27: مفيش نص إنجليزي من المتصفح في الوضع العربي (زرار رفع الملف + أسماء الأشكال) */
+Object.assign(TX, {
+  im_file_btn:['اختار ملف الاستيراد','Choose import file'],
+  im_file_none:['مفيش ملف مختار','No file chosen'],
+  frm_tab:['أقراص','Tablets'],
+  frm_cap:['كبسولات','Capsules'],
+  frm_syr:['شراب','Syrup'],
+  frm_inj:['حقن','Injection'],
+  frm_cre:['كريم / جل','Cream'],
+  frm_drp:['نقط','Drops'],
+  frm_oth:['أخرى','Other']
+});
 function t(k, v){
   var a = TX[k]; var s = a ? a[LANG === 'ar' ? 0 : 1] : k;
   if (v) for (var x in v) s = s.split('{'+x+'}').join(v[x]);
@@ -2511,6 +2523,7 @@ PAGES.pharm = {
     });
     el('imFile').addEventListener('change', function(){
       var f = el('imFile').files[0]; if (!f) return;
+      var lab = el('imFileName'); if (lab) lab.textContent = f.name;
       var msg = el('imMsg'); msg.textContent = '';
       readFileRows(f).then(function(rows){
         var r = rowsToItems(rows);
