@@ -596,3 +596,8 @@ body:has(.cartbar.show) main{padding-bottom:70px}
 /* v26: approximate OCR matches sit in their own dashed box */
 .rxweak{margin-top:10px;padding:10px 12px;border:1.5px dashed var(--line,#e3e6ea);border-radius:12px;background:#fffdf6}
 .rxweak .ocrchips{margin-top:6px}
+
+/* v28: active-ingredient fallback box */
+.rxing{background:#f2fbf6;border-color:#bfe3cf}
+.rxingg{margin-top:8px}
+.rxingg .ocrchips{margin-top:4px}
