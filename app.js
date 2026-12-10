@@ -356,6 +356,15 @@ Object.assign(TX, {
   od_file_none:['مفيش صورة مختارة','No photo chosen']
 });
 
+/* v26: OCR reads only the Rx block, weak matches go in a separate box */
+Object.assign(TX, {
+  rx_conf_name:['الاسم موجود في الصورة','name found in the photo'],
+  ocr_weak_h:['اقتراحات (مطابقة تقريبية)','Suggestions (approximate match)'],
+  ocr_weak_n:['دي مش متقريّة من الروشتة. أسماء اتطابقت تقريبًا وممكن تكون غلط. راجعها بنفسك أو اكتب الاسم.','These were not read from the prescription. They are approximate matches and may be wrong. Check them yourself or type the name.'],
+  ocr_onlyweak:['مفيش اسم دوا واضح في الصورة. فيه اقتراحات تقريبية تحت.','No clear medicine name in the photo. There are approximate suggestions below.'],
+  ocr_above_rx:['بيقرا بس السطور اللي تحت Rx، وبيتجاهل التشخيص والكلام اللي فوق.','Reads only the lines under Rx and ignores the diagnosis and anything above it.']
+});
+
 function t(k, v){
   var a = TX[k]; var s = a ? a[LANG === 'ar' ? 0 : 1] : k;
   if (v) for (var x in v) s = s.split('{'+x+'}').join(v[x]);
@@ -1597,9 +1606,20 @@ function ocrPick(r, qs, qf){
   var alts = r.filter(function(m){ return m.id !== best.id; }).slice(0, 2);
   return {best: best, exact: exact, alts: alts};
 }
+/* v26: بنقرا من تحت Rx بس، وبنفصل المطابقة القوية عن التقريبية */
+var RX_MARK = /^[\s\u2022\-.]*(rx|r\/x|r x|prescription|medicines?|medications?|treatment|plan|drugs?)\b|^[\s\u2022\-.]*(الادوية|الأدوية|الروشتة|الروشته|العلاج)\b/i;
+function rxBlockLines(text){
+  var lines = String(text || '').split(/[\n\r]+/);
+  for (var i = 0; i < lines.length; i++){
+    var l = String(lines[i] || '').replace(/[^\u0600-\u06FFA-Za-z\/\s:.]/g, ' ').trim();
+    if (!l) continue;
+    if (RX_MARK.test(String(lines[i] || '').trim()) && i < lines.length - 1) return lines.slice(i + 1);
+  }
+  return lines;
+}
 function ocrScan(text){
-  var out = [], seen = {};
-  String(text || '').split(/[\n\r]+/).forEach(function(line){
+  var out = [], weak = [], seen = {};
+  rxBlockLines(text).forEach(function(line){
     var qs = parseStrength(line), qf = formKeyFor(line);
     var clean = line.replace(/[0-9\u0660-\u0669]/g, ' ').replace(/[^\u0600-\u06FFa-zA-Z\s.\-]/g, ' ').replace(/\s+/g, ' ').trim();
     if (clean.replace(/\s/g, '').length < 4) return;
@@ -1608,20 +1628,25 @@ function ocrScan(text){
       if (w[i].length >= 4) tries.push(w[i]);
       if (i + 1 < w.length && w[i].length >= 3 && w[i + 1].length >= 3) tries.push(w[i] + ' ' + w[i + 1]);
     }
+    var strong = null, loose = null;
     for (var j = 0; j < tries.length; j++){
       var t0 = tries[j]; if (t0.replace(/\s/g, '').length < 4) continue;
       var r = search(t0);
-      if (r && r.length){
-        var pick = ocrPick(r, qs, qf);
-        if (pick && pick.best && !seen[pick.best.id]){
-          seen[pick.best.id] = 1;
-          out.push({m: pick.best, raw: t0, qs: qs, exact: pick.exact, alts: pick.alts});
-        }
-        break;
-      }
+      if (!r || !r.length) continue;
+      var pick = ocrPick(r, qs, qf);
+      if (!pick || !pick.best) continue;
+      var m = pick.best;
+      /* قوي = اسم الدوا نفسه مكتوب في السطر (عربي أو إنجليزي) */
+      var nameIn = hasWord(clean, nmRaw(m, 'en')) || hasWord(clean, nmRaw(m, 'ar'));
+      var rec = {m: m, raw: t0, qs: qs, exact: pick.exact, alts: pick.alts};
+      if (nameIn && !strong) strong = rec;
+      if (!nameIn && !loose) loose = rec;
+      if (strong) break;
     }
+    if (strong){ if (!seen[strong.m.id]){ seen[strong.m.id] = 1; out.push(strong); } }
+    else if (loose && !seen[loose.m.id]){ seen[loose.m.id] = 1; weak.push(loose); }
   });
-  return out.slice(0, 6);
+  return {hits: out.slice(0, 6), weak: weak.slice(0, 3)};
 }
 function ocrChip(m, exact){
   return '<button type="button" class="chip" data-id="'+esc(m.id)+'">'+nm(m)+' \u00b7 '+fs(m)+' \u00b7 '+formName(m)+(exact ? ' <b class="ocrok">\u2713 '+t('ocr_exact')+'</b>' : '')+'</button>';
@@ -1659,22 +1684,27 @@ function rxHitsFromVision(v){
   var hi = v.confidence >= 0.8 && nameOk && strOk;
   return [{m: pick.best, raw: v.brand, qs: v.strength || '', form: v.form || '', conf: hi ? 'hi' : 'lo', alts: pick.alts || []}];
 }
+function ocrWeakBox(weak){
+  if (!weak || !weak.length) return '';
+  return '<div class="rxweak"><b>' + t('ocr_weak_h') + '</b><p class="muted small">' + t('ocr_weak_n') + '</p><div class="ocrchips">' +
+    weak.map(function(x){ return ocrChip(x.m, false); }).join('') + '</div></div>';
+}
 function rxPaint(hits, note){
   var st = el('rxStatus'), out = el('rxOut');
   if (!st || !out) return;
   if (!hits.length){ st.textContent = t('ocr_nomatch'); out.innerHTML = ''; return; }
   st.textContent = '';
   var sel = null;
-  hits.forEach(function(x){ if (!sel && x.conf === 'hi') sel = x.m.id; });
+  hits.forEach(function(x){ if (!sel && (x.conf === 'hi' || x.conf === 'name')) sel = x.m.id; });
   var h = '<div class="rxreadbox"><b>' + t('rx_read') + '</b>' + (note ? '<p class="muted small">' + note + '</p>' : '') +
     '<table class="tbl rxtbl"><thead><tr><th>' + t('rx_brand') + '</th><th>' + t('rx_str') + '</th><th>' + t('rx_form') + '</th><th>' + t('rx_conf') + '</th></tr></thead><tbody>' +
     hits.map(function(x){
       return '<tr><td data-l="' + t('rx_brand') + '"><b>' + esc(x.raw || nmRaw(x.m)) + '</b>' + (x.m.id === sel ? ' <span class="tag ok">' + t('rx_sel') + '</span>' : '') + '</td>' +
         '<td data-l="' + t('rx_str') + '"><span dir="auto">' + esc(x.qs || fs(x.m)) + '</span></td>' +
         '<td data-l="' + t('rx_form') + '">' + esc(x.form || formName(x.m)) + '</td>' +
-        '<td data-l="' + t('rx_conf') + '"><span class="tag ' + (x.conf === 'hi' ? 'ok' : 'off') + '">' + t(x.conf === 'hi' ? 'rx_conf_hi' : 'rx_conf_lo') + '</span></td></tr>';
+        '<td data-l="' + t('rx_conf') + '"><span class="tag ' + (x.conf === 'lo' ? 'off' : 'ok') + '">' + t(x.conf === 'hi' ? 'rx_conf_hi' : (x.conf === 'name' ? 'rx_conf_name' : 'rx_conf_lo')) + '</span></td></tr>';
     }).join('') + '</tbody></table></div>';
-  if (hits.some(function(x){ return x.conf !== 'hi'; })) h += '<p class="rxrev"><b>' + t('rx_review') + '</b> <span class="muted small">' + t('ocr_check') + '</span></p>';
+  if (hits.some(function(x){ return x.conf === 'lo'; })) h += '<p class="rxrev"><b>' + t('rx_review') + '</b> <span class="muted small">' + t('ocr_check') + '</span></p>';
   h += '<div class="ocrchips">' + hits.map(function(x){
     var one = '<button type="button" class="chip' + (x.m.id === sel ? ' on' : '') + '" aria-pressed="' + (x.m.id === sel ? 'true' : 'false') + '" data-id="' + esc(x.m.id) + '">' + nm(x.m) + ' \u00b7 ' + fs(x.m) + ' \u00b7 ' + formName(x.m) + (x.conf === 'hi' ? ' <b class="ocrok">\u2713 ' + t('ocr_exact') + '</b>' : '') + '</button>';
     if (x.conf !== 'hi' && x.alts && x.alts.length) one += x.alts.map(function(a){ return ocrChip(a, false); }).join('');
@@ -1686,10 +1716,15 @@ function ocrPaint(text, note){
   var st = el('rxStatus'), out = el('rxOut');
   if (!st || !out) return;
   if (!String(text || '').trim()){ st.textContent = t('ocr_none'); out.innerHTML = ''; return; }
-  /* قراءة نص بس (مفيش موديل رؤية): الثقة دايمًا قليلة، والصيدلي هو اللي يراجع */
-  var hits = ocrScan(text).map(function(h){ return {m: h.m, raw: nmRaw(h.m), qs: h.m.strength || '', form: formName(h.m), conf: 'lo', alts: h.alts}; });
-  if (!hits.length){ st.textContent = t('ocr_nomatch'); out.innerHTML = ''; return; }
+  /* قراءة نص بس: القايمة الأساسية فيها بس اللي اسمه مكتوب في الصورة، والباقي اقتراحات منفصلة */
+  var res = ocrScan(text);
+  var hits = (res.hits || []).map(function(h){ return {m: h.m, raw: nmRaw(h.m), qs: h.m.strength || '', form: formName(h.m), conf: 'name', alts: []}; });
+  var weak = (res.weak || []).map(function(h){ return {m: h.m, raw: nmRaw(h.m), qs: h.m.strength || '', form: formName(h.m)}; });
+  if (!hits.length && !weak.length){ st.textContent = t('ocr_nomatch'); out.innerHTML = ''; return; }
+  if (!hits.length){ st.textContent = t('ocr_onlyweak'); out.innerHTML = ocrWeakBox(weak); return; }
+  st.textContent = '';
   rxPaint(hits, note);
+  if (weak.length) out.innerHTML += ocrWeakBox(weak);
 }
 /* v24: القراءة عمرها ما تعلّق — مهلة قصوى، وبعدها رسالة واضحة وزرار «جرّب تاني».
    الـworker بيتعمل من الأول كل محاولة وبيتقفل بعدها، وأي خطأ بيتلقط. */
