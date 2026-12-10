@@ -377,6 +377,11 @@ Object.assign(TX, {
   frm_drp:['نقط','Drops'],
   frm_oth:['أخرى','Other']
 });
+/* v28: active-ingredient fallback copy */
+Object.assign(TX, {
+  ocr_ing_h:['الدوا مش موجود بالاسم ده','That exact name is not in our data'],
+  ocr_ing_n:['بس دي الأدوية اللي فيها نفس المادة الفعالة. مش بديل طبي، والصيدلي لازم يراجع.','These are the medicines with the same active ingredient. Not a medical substitute, and the pharmacist must review.']
+});
 function t(k, v){
   var a = TX[k]; var s = a ? a[LANG === 'ar' ? 0 : 1] : k;
   if (v) for (var x in v) s = s.split('{'+x+'}').join(v[x]);
@@ -1694,8 +1699,68 @@ function rxLooseOk(m, tokens){
   }
   return false;
 }
+var RX_INGTAB = null;
+function rxIngOk(q){ return q && q.length >= 5 && !RX_NOISE[q]; }
+function rxIngTable(){
+  if (RX_INGTAB) return RX_INGTAB;
+  var tab = [];
+  for (var k in ING){
+    var en = String(ING[k].en || '').split('+');
+    var ar = String(ING[k].ar || '').split('+');
+    var parts = [];
+    en.forEach(function(comp, i){
+      var keys = norm(comp).split(' ').filter(rxIngOk);
+      if (ar[i]) keys = keys.concat(norm(ar[i]).split(' ').filter(rxIngOk));
+      if (keys.length) parts.push(keys);
+    });
+    if (parts.length) tab.push({key: k, parts: parts});
+  }
+  RX_INGTAB = tab;
+  return tab;
+}
+function rxIngFind(nc){
+  var out = [];
+  rxIngTable().forEach(function(row){
+    for (var i = 0; i < row.parts.length; i++){
+      var keys = row.parts[i], ok = false;
+      for (var j = 0; j < keys.length; j++){ if (nc.indexOf(keys[j]) > -1){ ok = true; break; } }
+      if (!ok) return;
+    }
+    out.push(row.key);
+  });
+  return out;
+}
+function rxIngLabel(k){
+  var o = ING[k];
+  if (!o) return String(k);
+  return LANG === 'ar' ? String(o.ar || o.en) : String(o.en || o.ar);
+}
+function rxIngMeds(key, qs, qf){
+  var rows = [];
+  MEDS.forEach(function(m){
+    if (m.ing !== key) return;
+    var sc = 0;
+    if (qs){ var qm = strengthMatch(qs, parseStrength(m.strength || '')); sc += qm === 2 ? 100 : (qm === 1 ? 30 : 0); }
+    if (qf && formKeyFor(String(m.form || '') + ' ' + String(m.formLabel || '')) === qf) sc += 20;
+    var st = stats(m.id);
+    if (st.in > 0) sc += 10; else if (st.low > 0) sc += 5;
+    rows.push({m: m, sc: sc, price: (m.price === null || m.price === undefined) ? 1e9 : m.price});
+  });
+  rows.sort(function(a, b){ return b.sc - a.sc || a.price - b.price; });
+  return rows.slice(0, 4).map(function(r){ return r.m; });
+}
+function ocrIngBox(ing){
+  if (!ing || !ing.length) return '';
+  var h = '<div class="rxweak rxing"><b>' + t('ocr_ing_h') + '</b><p class="muted small">' + t('ocr_ing_n') + '</p>';
+  ing.forEach(function(g){
+    if (!g.meds || !g.meds.length) return;
+    h += '<div class="rxingg"><span class="muted small">' + esc(g.label) + '</span><div class="ocrchips">' +
+      g.meds.map(function(m){ return ocrChip(m, false); }).join('') + '</div></div>';
+  });
+  return h + '</div>';
+}
 function ocrScan(text){
-  var out = [], weak = [], seen = {};
+  var out = [], weak = [], ing = [], seen = {};
   rxBlockLines(text).forEach(function(line){
     var qs = parseStrength(line), qf = formKeyFor(line);
     var clean = line.replace(/[0-9\u0660-\u0669]/g, ' ').replace(/[^\u0600-\u06FFa-zA-Z\s.\-]/g, ' ').replace(/\s+/g, ' ').trim();
@@ -1704,6 +1769,12 @@ function ocrScan(text){
     var m = rxStrongPick(line, nc);
     if (m){
       if (!seen[m.id]){ seen[m.id] = 1; out.push({m: m, raw: shown, qs: qs, exact: true, alts: []}); }
+      return;
+    }
+    var ings = rxIngFind(nc);
+    if (ings.length){
+      var ik = ings[0];
+      if (!seen['i:' + ik]){ seen['i:' + ik] = 1; ing.push({key: ik, label: rxIngLabel(ik), meds: rxIngMeds(ik, qs, qf)}); }
       return;
     }
     var tokens = nc.split(' ').filter(function(x){ return x.length >= 5 && !RX_NOISE[x]; });
@@ -1722,7 +1793,7 @@ function ocrScan(text){
       break;
     }
   });
-  return {hits: out.slice(0, 6), weak: weak.slice(0, 3)};
+  return {hits: out.slice(0, 6), weak: weak.slice(0, 3), ing: ing.slice(0, 3)};
 }
 function ocrChip(m, exact){
   return '<button type="button" class="chip" data-id="'+esc(m.id)+'">'+nm(m)+' \u00b7 '+fs(m)+' \u00b7 '+formName(m)+(exact ? ' <b class="ocrok">\u2713 '+t('ocr_exact')+'</b>' : '')+'</button>';
@@ -1796,10 +1867,12 @@ function ocrPaint(text, note){
   var res = ocrScan(text);
   var hits = (res.hits || []).map(function(h){ return {m: h.m, raw: nmRaw(h.m), qs: h.m.strength || '', form: formName(h.m), conf: 'name', alts: []}; });
   var weak = (res.weak || []).map(function(h){ return {m: h.m, raw: nmRaw(h.m), qs: h.m.strength || '', form: formName(h.m)}; });
-  if (!hits.length && !weak.length){ st.textContent = t('ocr_nomatch'); out.innerHTML = ''; return; }
-  if (!hits.length){ st.textContent = t('ocr_onlyweak'); out.innerHTML = ocrWeakBox(weak); return; }
+  var ing = (res.ing || []).filter(function(g){ return g.meds && g.meds.length; });
+  if (!hits.length && !weak.length && !ing.length){ st.textContent = t('ocr_nomatch'); out.innerHTML = ''; return; }
+  if (!hits.length && !ing.length){ st.textContent = t('ocr_onlyweak'); out.innerHTML = ocrWeakBox(weak); return; }
   st.textContent = '';
-  rxPaint(hits, note);
+  if (hits.length) rxPaint(hits, note); else out.innerHTML = '';
+  if (ing.length) out.innerHTML += ocrIngBox(ing);
   if (weak.length) out.innerHTML += ocrWeakBox(weak);
 }
 /* v24: القراءة عمرها ما تعلّق — مهلة قصوى، وبعدها رسالة واضحة وزرار «جرّب تاني».
