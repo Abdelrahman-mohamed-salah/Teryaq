@@ -1617,34 +1617,98 @@ function rxBlockLines(text){
   }
   return lines;
 }
+/* v26: مطابقة قوية = اسم الدوا نفسه موجود في السطر */
+var RX_NOISE = {};
+(function(){
+  var w = 'قرص اقراص كبسول كبسوله كبسولة اكياس كيس فوار شراب نقطه نقط مرهم كريم امبول لبوس فيال بخاخ قطره قطرة جرعه جرعة محلول معلق لوشن تحاميل tablet tablets capsule capsules syrup sachet sachets drops cream ointment suspension solution spray vial injection gel lotion';
+  w.split(' ').forEach(function(x){ var k = norm(x); if (k) RX_NOISE[k] = 1; });
+})();
+var RX_KEYS = {};
+function rxNameKeys(m){
+  var id = (m && m.id) || '';
+  if (id && RX_KEYS[id]) return RX_KEYS[id];
+  var out = [], seen = {};
+  var raw = String((m && m.en) || '') + ' \u00b7 ' + String((m && m.ar) || '');
+  raw.split(/[\u00b7|]/).forEach(function(p){
+    String(p).replace(/[\d\u0660-\u0669]/g, ' ').split(/[^A-Za-z\u0600-\u06FF]+/).forEach(function(tk){
+      var k = norm(tk);
+      if (!k || k.length < 4 || RX_NOISE[k] || seen[k]) return;
+      seen[k] = 1; out.push(k);
+    });
+  });
+  if (id) RX_KEYS[id] = out;
+  return out;
+}
+function rxLev1(a, b){
+  if (Math.abs(a.length - b.length) > 1) return false;
+  var i = 0, j = 0, ed = 0;
+  while (i < a.length && j < b.length){
+    if (a.charAt(i) === b.charAt(j)){ i++; j++; continue; }
+    if (++ed > 1) return false;
+    if (a.length > b.length) i++; else if (a.length < b.length) j++; else { i++; j++; }
+  }
+  if (i < a.length || j < b.length) ed++;
+  return ed <= 1;
+}
+function rxNameIn(nc, keys){
+  for (var i = 0; i < keys.length; i++){
+    var k = keys[i];
+    if (k.length >= 5 ? nc.indexOf(k) > -1 : hasWord(nc, k)) return k.length;
+  }
+  return 0;
+}
+function rxStrongPick(line, nc){
+  var all = (typeof MEDS !== 'undefined' && MEDS) ? MEDS : [];
+  var qs = parseStrength(line), qf = formKeyFor(line), best = null, bs = -1;
+  all.forEach(function(m){
+    var hit = rxNameIn(nc, rxNameKeys(m));
+    if (!hit) return;
+    var sc = hit;
+    if (qs){ var qm = strengthMatch(qs, parseStrength(m.strength || '')); if (qm === 2) sc += 100; else if (qm === 1) sc += 30; }
+    if (qf && formKeyFor(String(m.form || '') + ' ' + String(m.formLabel || '')) === qf) sc += 15;
+    if (sc > bs){ bs = sc; best = m; }
+  });
+  return best;
+}
+function rxLooseOk(m, tokens){
+  var keys = rxNameKeys(m);
+  for (var i = 0; i < tokens.length; i++){
+    var tk = tokens[i];
+    for (var j = 0; j < keys.length; j++){
+      var k = keys[j];
+      if (k.indexOf(tk) > -1 || tk.indexOf(k) > -1) return true;
+      if (rxLev1(tk, k)) return true;
+    }
+  }
+  return false;
+}
 function ocrScan(text){
   var out = [], weak = [], seen = {};
   rxBlockLines(text).forEach(function(line){
     var qs = parseStrength(line), qf = formKeyFor(line);
     var clean = line.replace(/[0-9\u0660-\u0669]/g, ' ').replace(/[^\u0600-\u06FFa-zA-Z\s.\-]/g, ' ').replace(/\s+/g, ' ').trim();
     if (clean.replace(/\s/g, '').length < 4) return;
+    var nc = norm(clean), shown = String(line).replace(/\s+/g, ' ').trim().slice(0, 60);
+    var m = rxStrongPick(line, nc);
+    if (m){
+      if (!seen[m.id]){ seen[m.id] = 1; out.push({m: m, raw: shown, qs: qs, exact: true, alts: []}); }
+      return;
+    }
+    var tokens = nc.split(' ').filter(function(x){ return x.length >= 5 && !RX_NOISE[x]; });
+    if (!tokens.length) return;
     var tries = [clean], w = clean.split(' ');
     for (var i = 0; i < w.length; i++){
       if (w[i].length >= 4) tries.push(w[i]);
       if (i + 1 < w.length && w[i].length >= 3 && w[i + 1].length >= 3) tries.push(w[i] + ' ' + w[i + 1]);
     }
-    var strong = null, loose = null;
     for (var j = 0; j < tries.length; j++){
       var t0 = tries[j]; if (t0.replace(/\s/g, '').length < 4) continue;
-      var r = search(t0);
-      if (!r || !r.length) continue;
+      var r = search(t0); if (!r || !r.length) continue;
       var pick = ocrPick(r, qs, qf);
-      if (!pick || !pick.best) continue;
-      var m = pick.best;
-      /* قوي = اسم الدوا نفسه مكتوب في السطر (عربي أو إنجليزي) */
-      var nameIn = hasWord(clean, nmRaw(m, 'en')) || hasWord(clean, nmRaw(m, 'ar'));
-      var rec = {m: m, raw: t0, qs: qs, exact: pick.exact, alts: pick.alts};
-      if (nameIn && !strong) strong = rec;
-      if (!nameIn && !loose) loose = rec;
-      if (strong) break;
+      if (!pick || !pick.best || !rxLooseOk(pick.best, tokens)) continue;
+      if (!seen[pick.best.id]){ seen[pick.best.id] = 1; weak.push({m: pick.best, raw: t0, qs: qs, exact: pick.exact, alts: pick.alts}); }
+      break;
     }
-    if (strong){ if (!seen[strong.m.id]){ seen[strong.m.id] = 1; out.push(strong); } }
-    else if (loose && !seen[loose.m.id]){ seen[loose.m.id] = 1; weak.push(loose); }
   });
   return {hits: out.slice(0, 6), weak: weak.slice(0, 3)};
 }
