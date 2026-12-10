@@ -422,7 +422,7 @@ function loadData(){
   MEDS = DBC.meds.slice();
   PHARMACIES = DBC.phs.slice();
   CITY = copy(CITIES);
-  DBC.phs.forEach(function(p){ if (!CITY[p.city]) CITY[p.city] = {en: p.cityLabel || p.city, ar: p.cityLabel || p.city}; });
+  DBC.phs.forEach(function(p){ if (!CITY[p.city]) CITY[p.city] = {en: p.cityLabelEn || p.cityLabel || p.city, ar: p.cityLabel || p.city}; });
 }
 function cityKeyFor(label){
   var n = norm(label), k, i;
@@ -831,13 +831,13 @@ function signOut(){
   try { var s = sess(); if (s) authCall('/logout', {}).catch(function(){}); } catch(e){}
   localStorage.removeItem('ty_sess'); localStorage.removeItem('ty_user');
 }
-var PH_COLS = 'id,owner,name,city,area,map_url,lat,lng,delivery,phone,open_time,close_time,closed_days,h24,delivery_fee,delivery_radius_km';
+var PH_COLS = 'id,owner,name,city,area,map_url,lat,lng,delivery,phone,open_time,close_time,closed_days,h24,delivery_fee,delivery_radius_km,name_en,area_en,city_en';
 function phObj(p){
   var days = [];
   if (p.closed_days !== null && p.closed_days !== undefined && String(p.closed_days) !== ''){
     String(p.closed_days).split(',').forEach(function(x){ var d = parseInt(x, 10); if (!isNaN(d) && d >= 0 && d <= 6 && days.indexOf(d) < 0) days.push(d); });
   }
-  return {id:p.id, owner:p.owner, en:p.name, ar:p.name, areaEn:p.area || '', areaAr:p.area || '', city:cityKeyFor(p.city), cityLabel:p.city,
+  return {id:p.id, owner:p.owner, en:(p.name_en || p.name), ar:p.name, areaEn:(p.area_en || p.area || ''), areaAr:(p.area || ''), city:cityKeyFor(p.city), cityLabel:p.city, cityLabelEn:(p.city_en || p.city),
     map:p.map_url || '', lat:numOrNull(p.lat), lng:numOrNull(p.lng), delivery:(p.delivery === false ? false : true),
     phone:p.phone || '', open:(p.open_time ? String(p.open_time).slice(0, 5) : ''), close:(p.close_time ? String(p.close_time).slice(0, 5) : ''),
     closed:days, h24:!!p.h24, fee:numOrNull(p.delivery_fee), radius:numOrNull(p.delivery_radius_km)};
