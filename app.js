@@ -2180,8 +2180,18 @@ PAGES.home = {
     });
     if (el('rxPick')) el('rxPick').addEventListener('click', function(){ el('rxFile').click(); });
     if (el('rxFile')) el('rxFile').addEventListener('change', function(){
-      var f = el('rxFile').files[0]; el('rxFile').value = '';
-      runOCR(f);
+      var inp = el('rxFile'), f = inp.files[0];
+      if (!f) return;
+      /* v31: ناخد نسخة من بايتات الصورة قبل ما نفضّي الحقل — بعض المتصفحات بتفضّي الملف
+         بعد تفريغ الحقل، وده كان بيخلي القراءة تفشل أول مرة وتنجح من تاني */
+      var fr = new FileReader();
+      fr.onload = function(){
+        inp.value = '';
+        var blob = new Blob([fr.result], {type: f.type || 'image/png'});
+        runOCR(new File([blob], f.name || 'rx.png', {type: blob.type}));
+      };
+      fr.onerror = function(){ inp.value = ''; runOCR(f); };
+      fr.readAsArrayBuffer(f);
     });
     var m = /[?&]m=([a-z0-9-]+)/.exec(location.search);
     if (m && medById(m[1])) curMed = m[1];
