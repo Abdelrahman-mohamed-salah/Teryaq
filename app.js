@@ -1833,12 +1833,12 @@ function medCount(m){
 function medMeta(m){
   return [fs(m), formName(m), medCount(m)].filter(function(x){ return !!x; }).join(' \u00b7 ');
 }
-function ocrChip(m, exact){
+function ocrChip(m, exact, on){
   var b = medNameBits(m), ar = medBrand(m), en = b.en;
   var top = LANG === 'ar' ? (ar || en) : (en || ar);
   var sub = LANG === 'ar' ? en : ar;
   var meta = medMeta(m);
-  return '<button type="button" class="chip medchip" data-id="'+esc(m.id)+'">'+
+  return '<button type="button" class="chip medchip'+(on ? ' on' : '')+'" aria-pressed="'+(on ? 'true' : 'false')+'" data-id="'+esc(m.id)+'">'+
     '<b class="mcn">'+esc(top)+'</b>'+
     (meta ? '<span class="mcm">'+meta+'</span>' : '')+
     ((sub && sub !== top) ? '<span class="mce" dir="ltr">'+esc(sub)+'</span>' : '')+
@@ -1899,7 +1899,7 @@ function rxPaint(hits, note){
     }).join('') + '</tbody></table></div>';
   if (hits.some(function(x){ return x.conf === 'lo'; })) h += '<p class="rxrev"><b>' + t('rx_review') + '</b> <span class="muted small">' + t('ocr_check') + '</span></p>';
   h += '<div class="ocrchips">' + hits.map(function(x){
-    var one = '<button type="button" class="chip' + (x.m.id === sel ? ' on' : '') + '" aria-pressed="' + (x.m.id === sel ? 'true' : 'false') + '" data-id="' + esc(x.m.id) + '">' + nm(x.m) + ' \u00b7 ' + fs(x.m) + ' \u00b7 ' + formName(x.m) + (x.conf === 'hi' ? ' <b class="ocrok">\u2713 ' + t('ocr_exact') + '</b>' : '') + '</button>';
+    var one = ocrChip(x.m, x.conf === 'hi', x.m.id === sel);
     if (x.conf !== 'hi' && x.alts && x.alts.length) one += x.alts.map(function(a){ return ocrChip(a, false); }).join('');
     return one;
   }).join('') + '</div>';
